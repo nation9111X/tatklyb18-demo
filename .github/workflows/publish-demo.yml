@@ -1,0 +1,32 @@
+name: Publish TatClub demo
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.release.tag_name == 'v0.1.0-demo'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Fetch and verify the demo archive
+        run: |
+          curl --fail --location --retry 4 --output demo.zip 'https://github.com/nation9111X/tatklyb18-demo/releases/download/v0.1.0-demo/tatklyb18-github-pages-demo.zip'
+          echo 'c92b6683a8da0ee4a5517c1779cfab41a7f5b6e7423db0275de6b624872ad027  demo.zip' | sha256sum --check
+          unzip -q demo.zip -d public
+          test -f public/index.html && test -f public/admin.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v4

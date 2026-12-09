@@ -1,0 +1,60 @@
+name: Deploy TatClub demo to Pages
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/deploy-site.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Prepare uploaded release for Pages
+        run: |
+          curl --fail --location --retry 4 --output demo.zip 'https://github.com/nation9111X/tatklyb18-demo/releases/download/v0.1.0-demo/tatklyb18-site-mobile-v3.zip'
+          echo 'f24616bbdc19b2e67c179e95c09632aba8cf9249876179fe3c8daf019a09cd0f  demo.zip' | sha256sum --check
+          unzip -q demo.zip -d unpacked
+          mv unpacked/tatklyb18-site public
+          cd public
+          python3 - <<'PY'
+          import hashlib, json, re
+          from pathlib import Path
+
+          Path('.nojekyll').touch()
+          Path('robots.txt').write_text('User-agent: *\nDisallow: /\n')
+          manifest = Path('manifest.webmanifest')
+          data = json.loads(manifest.read_text())
+          data.update(start_url='./index.html', scope='./')
+          manifest.write_text(json.dumps(data, ensure_ascii=False))
+          for page in Path('.').glob('*.html'):
+              html = page.read_text()
+              if 'name="robots"' not in html:
+                  html = html.replace('<meta charset="UTF-8" />', '<meta charset="UTF-8" />\n  <meta name="robots" content="noindex, nofollow" />', 1)
+              if page.name == 'admin.html':
+                  html = html.replace('ЗАКРЫТЫЙ ДОСТУП', 'ДЕМО · ДАННЫЕ В ЭТОМ БРАУЗЕРЕ', 1)
+                  html = html.replace('<form id="adminLoginForm"', '<p>Демо-доступ: <strong>demo</strong> / <strong>TatClub-Demo26</strong>. Правки сохраняются в этом браузере.</p>\n      <form id="adminLoginForm"', 1)
+              page.write_text(html)
+          auth = Path('js/adminAuth.js')
+          digest = hashlib.sha256(b'tdk18::demo::TatClub-Demo26').hexdigest()
+          text, count = re.subn(r"login: 'admin',\s*hash: '[0-9a-f]{64}',", f"login: 'demo', hash: '{digest}',", auth.read_text(), count=1)
+          assert count == 1
+          auth.write_text(text)
+          with Path('css/phone.css').open('a') as css:
+              css.write('\n@media (max-width: 640px) { .cms-tip::after { display: none; } .cms-tip:is(:focus, :hover)::after { display: block; position: fixed; inset: auto var(--phone-gutter) 16px auto; width: min(260px, calc(100vw - 2 * var(--phone-gutter))); } }\n')
+          assert Path('index.html').is_file() and Path('admin.html').is_file()
+          PY
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v4

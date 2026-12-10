@@ -1,0 +1,525 @@
+--- a/entrepreneurs.html
++++ b/entrepreneurs.html
+@@ -140,19 +140,6 @@
+         </div>
+ 
+         <div class="biz-showcase-grid" id="bizGrid"></div>
+-
+-        <!-- Conversion CTA Banner for Entrepreneurs Wanting to Join the Directory -->
+-        <div class="biz-join-banner">
+-          <div class="biz-join-banner__copy">
+-            <span class="section-index" style="margin-bottom:6px">ДЛЯ УЧАСТНИКОВ И НОВЫХ ПРЕДПРИНИМАТЕЛЕЙ</span>
+-            <h3>Хотите разместить свою компанию в деловой витрине клуба?</h3>
+-            <p>Напишите правлению клуба во ВКонтакте — подготовим ваш индивидуальный профиль с товарами, услугами, фото и прямыми контактами для клиентов и партнёров.</p>
+-          </div>
+-          <div class="biz-join-banner__actions">
+-            <button type="button" class="btn btn--primary btn--lg" id="bizApplyCatalogBtn">Подать заявку в ВК ↗</button>
+-            <span class="biz-join-banner__hint">Шаблон заявки скопируется автоматически — останется вставить в чат ВК</span>
+-          </div>
+-        </div>
+       </div>
+     </section>
+   </main>
+--- a/js/entrepreneursPage.js
++++ b/js/entrepreneursPage.js
+@@ -30,8 +30,7 @@
+ import { initAmbientBirds } from './ambientBirds.js';
+ import { initPageTransitions, navigateWithSharedPortrait } from './pageTransition.js';
+ import { initSmartSearch } from './smartSearch.js';
+-import { showCartToast, syncAllCartBadges } from './cart.js';
+-import { VK_COMMUNITY_CHAT_URL } from './cartStore.js';
++import { syncAllCartBadges } from './cart.js';
+ import { guardPublicCms, isAdminAuthenticated } from './adminAuth.js';
+ import { initMobileNavigation } from './mobileNavigation.js';
+ 
+@@ -1094,40 +1093,6 @@
+   }
+ 
+   initMobileNavigation();
+-
+-  // Apply to join the Entrepreneurs Showcase -> auto-copy template + open VK community chat
+-  document.getElementById('bizApplyCatalogBtn')?.addEventListener('click', async () => {
+-    const msg =
+-      lang === 'tt'
+-        ? 'Исәнмесез! Мин Удмуртия эшкуары, үз компаниямне Татар эшлекле клубының эшкуарлар витринасына урнаштырырга телим.'
+-        : 'Здравствуйте! Я предприниматель из Удмуртии, хочу разместить профиль своей компании в деловой витрине Татарского делового клуба. Подскажите, какие данные и фото направить?';
+-    let copied = false;
+-    try {
+-      if (navigator.clipboard && window.isSecureContext) {
+-        await navigator.clipboard.writeText(msg);
+-        copied = true;
+-      }
+-    } catch { /* fallback */ }
+-    if (!copied) {
+-      try {
+-        const ta = document.createElement('textarea');
+-        ta.value = msg;
+-        ta.setAttribute('readonly', '');
+-        ta.style.position = 'fixed';
+-        ta.style.opacity = '0';
+-        document.body.appendChild(ta);
+-        ta.select();
+-        copied = Boolean(document.execCommand('copy'));
+-        ta.remove();
+-      } catch { /* ignore */ }
+-    }
+-    showCartToast(
+-      copied
+-        ? 'Шаблон заявки скопирован — вставьте его в открывшемся чате ВК и отправьте'
+-        : 'Чат ВК открыт — напишите правлению клуба о размещении компании'
+-    );
+-    window.open(VK_COMMUNITY_CHAT_URL, '_blank', 'noopener');
+-  });
+ }
+ 
+ boot();
+--- a/css/phone.css
++++ b/css/phone.css
+@@ -297,7 +297,7 @@
+   .hero-fact { min-width: 0; }
+   .hero-fact__value { font-size: clamp(1.25rem, 6.4vw, 1.85rem); }
+   .biz-scenario-cards { grid-template-columns: minmax(0, 1fr); }
+-  .merch-grid, .events-grid, .opp-grid, .biz-showcase-grid { grid-template-columns: minmax(0, 1fr); }
++  .events-grid, .opp-grid, .biz-showcase-grid { grid-template-columns: minmax(0, 1fr); }
+   .admin-page .brand__sub { display: none; }
+   .admin-page .header__actions .btn { padding-inline: 8px; font-size: .74rem; }
+   .cms-modal { align-items: stretch; }
+@@ -347,3 +347,27 @@
+     width: min(260px, calc(100vw - 2 * var(--phone-gutter)));
+   }
+ }
++
++@media (max-width: 640px) {
++  .merch-grid { gap: clamp(8px, 2.8vw, 16px); }
++  .merch-grid > .cms-empty { grid-column: 1 / -1; }
++  .merch-grid .merch-card { border-radius: 14px; }
++  .merch-grid .merch-card__media { aspect-ratio: 4 / 5; }
++  .merch-grid .merch-card__body {
++    padding: clamp(8px, 2.6vw, 14px);
++    overflow-wrap: anywhere;
++  }
++  .merch-grid .merch-card__title { font-size: clamp(1.05rem, 3.8vw, 1.35rem); }
++  .merch-grid :is(.merch-card__meta-line, .merch-card__price-row, .cms-card-actions) {
++    flex-wrap: wrap;
++    justify-content: flex-start;
++    gap: 4px 8px;
++  }
++  .merch-grid .merch-card__actions { margin-top: auto; gap: 5px; }
++  .merch-grid .merch-card__actions .btn {
++    min-height: 44px;
++    padding-inline: 5px;
++    text-align: center;
++    white-space: normal;
++  }
++}
+--- a/css/style.css
++++ b/css/style.css
+@@ -3927,7 +3927,6 @@
+ 
+ @media (max-width: 640px) {
+   .merch-hero__grid,
+-  .merch-grid,
+   .merch-teaser__grid,
+   .footer-grid,
+   .footer-grid--compact {
+--- a/css/tree-scene.css
++++ b/css/tree-scene.css
+@@ -1,5 +1,10 @@
+ .tree-scroll {
+   --tree-height: max(540px, 100svh);
++  background-color: #09191c;
++}
++
++.tree-scroll + .orn-divider--split-from-dark {
++  background: linear-gradient(#09191c 50%, var(--bg-light) 50%);
+ }
+ 
+ .tree-story {
+--- a/events.html
++++ b/events.html
+@@ -259,7 +259,7 @@
+             <label class="cms-field">
+               <span class="cms-lbl-row">
+                 Координаты
+-                <span class="cms-tip" tabindex="0" data-tip="Заполняются сами после выбора адреса или клика на карте. Также можно вставить ссылку с Яндекс.Карт.">?</span>
++                <span class="cms-tip" tabindex="0" data-tip="Подставляются из подсказки адреса. Можно вставить координаты или полную ссылку с Яндекс Карт.">?</span>
+               </span>
+               <input name="mapCoords" id="evMapCoordsInput" class="cms-input" placeholder="56.8515, 53.2194" />
+             </label>
+@@ -270,16 +270,20 @@
+               <input type="checkbox" name="showMap" id="evShowMapCheck" checked />
+               <span>Показывать карту в событии</span>
+             </label>
+-            <button type="button" class="cms-mini-btn" id="evTogglePickerBtn">📍 Выбрать точку на Яндекс.Карте</button>
++            <button type="button" class="cms-mini-btn" id="evTogglePickerBtn">📍 Показать Яндекс Карту</button>
+             <button type="button" class="cms-mini-btn" id="evPreviewMapBtn">👁 Проверить карту</button>
+           </div>
+ 
+           <div class="cms-picker-box" id="evPickerWrap" style="display:none">
+             <div class="cms-picker-box__head">
+-              <strong>Яндекс.Карта — кликните для установки точки</strong>
++              <strong>Место проведения</strong>
+               <span id="evPickerStatus" class="cms-picker-status"></span>
+             </div>
+             <div id="evMapPickerCanvas" class="cms-picker-canvas"></div>
++            <div class="cms-picker-help">
++              <a data-picker-yandex href="https://yandex.ru/maps/" target="_blank" rel="noopener" class="ev-map-pill ev-map-pill--ya">Выбрать точку в Яндекс Картах ↗</a>
++              <p>Скопируйте координаты точки и вставьте их в поле «Координаты».</p>
++            </div>
+           </div>
+ 
+           <div id="evPreviewWrap" style="display:none">
+--- a/js/eventsPage.js
++++ b/js/eventsPage.js
+@@ -483,9 +483,6 @@
+     const idx = CMS_TAB_ORDER.indexOf(tabId);
+     nextBtn.style.display = idx < CMS_TAB_ORDER.length - 1 ? '' : 'none';
+   }
+-  if (tabId === 'location') {
+-    mapPickerApi?.invalidateSize();
+-  }
+ }
+ 
+ function syncCountdownFieldsVisibility() {
+--- a/js/cmsMapPicker.js
++++ b/js/cmsMapPicker.js
+@@ -5,7 +5,7 @@
+ // - Умный автопоиск адреса: локальные площадки + геопоиск с приоритетом Удмуртии
+ // =============================================================================
+ 
+-import { renderEventLocationMapHtml, parseCoordinates } from './eventMap.js';
++import { renderEventLocationMapHtml, parseCoordinates, resolveEventLocation } from './eventMap.js';
+ 
+ export const QUICK_CLUB_PLACES = [
+   {
+@@ -106,33 +106,8 @@
+   },
+ ];
+ 
+-let leafletLoadPromise = null;
+-
+ function esc(s = '') {
+   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+-}
+-
+-export function loadLeafletAssets() {
+-  if (typeof window === 'undefined') return Promise.resolve(null);
+-  if (window.L && typeof window.L.map === 'function') return Promise.resolve(window.L);
+-  if (leafletLoadPromise) return leafletLoadPromise;
+-
+-  leafletLoadPromise = new Promise((resolve) => {
+-    if (!document.getElementById('leaflet-css-cdn')) {
+-      const link = document.createElement('link');
+-      link.id = 'leaflet-css-cdn';
+-      link.rel = 'stylesheet';
+-      link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+-      document.head.appendChild(link);
+-    }
+-    const script = document.createElement('script');
+-    script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+-    script.async = true;
+-    script.onload = () => resolve(window.L || null);
+-    script.onerror = () => resolve(null);
+-    document.head.appendChild(script);
+-  });
+-  return leafletLoadPromise;
+ }
+ 
+ export function searchLocalPlaces(query = '') {
+@@ -176,23 +151,6 @@
+   }
+ }
+ 
+-async function reverseGeocode(lat, lon) {
+-  const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&accept-language=ru&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}`;
+-  try {
+-    const res = await fetch(url, { headers: { Accept: 'application/json' } });
+-    if (!res.ok) return null;
+-    const item = await res.json();
+-    const a = item.address || {};
+-    const city = a.city || a.town || a.village || a.municipality || 'Ижевск';
+-    const road = [a.road, a.house_number].filter(Boolean).join(', ');
+-    const placeName = item.name && item.name !== a.road ? item.name : '';
+-    const label = [placeName, road, city].filter(Boolean).join(', ') || item.display_name || '';
+-    return { label, city };
+-  } catch {
+-    return null;
+-  }
+-}
+-
+ export function createCmsMapPicker({
+   venueInput,
+   cityInput,
+@@ -208,8 +166,6 @@
+   statusEl,
+   getLang = () => 'ru',
+ }) {
+-  let map = null;
+-  let marker = null;
+   let pickerOpen = false;
+   let previewOpen = false;
+   let debounceTimer = null;
+@@ -239,28 +195,13 @@
+     );
+   }
+ 
+-  async function placePoint(lat, lon, { fly = true, reverse = false, zoom = 16 } = {}) {
+-    if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+-    const fLat = Number(lat.toFixed(5));
+-    const fLon = Number(lon.toFixed(5));
+-    if (coordsInput) coordsInput.value = `${fLat}, ${fLon}`;
+-
+-    if (map && marker) {
+-      marker.setLatLng([fLat, fLon]);
+-      if (fly) map.setView([fLat, fLon], Math.max(map.getZoom(), zoom), { animate: true });
+-    }
+-
+-    setStatus(`Точка: ${fLat}, ${fLon}`, 'ok');
++  function placePoint(lat, lon) {
++    if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return;
++    const point = [Number(lat.toFixed(5)), Number(lon.toFixed(5))].join(', ');
++    if (coordsInput) coordsInput.value = point;
++    setStatus(`Точка: ${point}`, 'ok');
++    if (pickerOpen) renderPickerMap();
+     if (previewOpen) renderYandexPreview();
+-
+-    if (reverse) {
+-      setStatus(`Определяем адрес...`, 'loading');
+-      const rev = await reverseGeocode(fLat, fLon);
+-      if (rev?.label && venueInput) venueInput.value = rev.label;
+-      if (rev?.city && cityInput) cityInput.value = rev.city;
+-      setStatus(rev?.label ? `Выбрано: ${rev.label}` : `Точка: ${fLat}, ${fLon}`, 'ok');
+-      if (previewOpen) renderYandexPreview();
+-    }
+   }
+ 
+   function closeSuggestions() {
+@@ -291,14 +232,14 @@
+     suggestBox.classList.add('is-open');
+ 
+     suggestBox.querySelectorAll('[data-idx]').forEach((btn) => {
+-      btn.addEventListener('mousedown', (e) => {
+-        e.preventDefault();
++      btn.addEventListener('pointerdown', (event) => event.preventDefault());
++      btn.addEventListener('click', () => {
+         const picked = items[Number(btn.dataset.idx)];
+         if (!picked) return;
+         if (venueInput) venueInput.value = picked.label;
+         if (cityInput && picked.city) cityInput.value = picked.city;
+         closeSuggestions();
+-        placePoint(picked.lat, picked.lon, { fly: true, reverse: false, zoom: 16 });
++        placePoint(picked.lat, picked.lon);
+       });
+     });
+   }
+@@ -310,8 +251,8 @@
+     renderSuggestions(localHits);
+ 
+     clearTimeout(debounceTimer);
++    const reqId = ++requestCounter;
+     if (q.length < 3) return;
+-    const reqId = ++requestCounter;
+     debounceTimer = setTimeout(async () => {
+       const remote = await searchRemoteAddresses(q, cityInput?.value?.trim() || 'Ижевск');
+       if (reqId !== requestCounter) return;
+@@ -326,73 +267,36 @@
+ 
+   coordsInput?.addEventListener('change', () => {
+     const parsed = parseCoordinates(coordsInput.value);
+-    if (parsed) placePoint(parsed.lat, parsed.lon, { fly: true, reverse: false, zoom: 16 });
+-    else if (previewOpen) renderYandexPreview();
++    if (parsed) placePoint(parsed.lat, parsed.lon);
++    else {
++      setStatus(coordsInput.value.trim() ? 'Проверьте формат координат.' : '');
++      if (pickerOpen) renderPickerMap();
++      if (previewOpen) renderYandexPreview();
++    }
+   });
+ 
+   showMapCheckbox?.addEventListener('change', () => {
+     if (previewOpen) renderYandexPreview();
+   });
+ 
+-  async function ensureYandexPickerMounted() {
++  function renderPickerMap() {
+     if (!pickerCanvasHost) return;
+-    const coords = parseCoordinates(coordsInput?.value || '') || { lat: 56.8519, lon: 53.2045 };
+-
+-    if (map) {
+-      setTimeout(() => {
+-        map.invalidateSize();
+-        marker?.setLatLng([coords.lat, coords.lon]);
+-        map.setView([coords.lat, coords.lon], coordsInput?.value ? 15 : 13);
+-      }, 90);
+-      return;
+-    }
+-
+-    pickerCanvasHost.innerHTML = `<div class="cms-picker-loading">Загружаем Яндекс.Карту...</div>`;
+-    const L = await loadLeafletAssets();
+-    if (!L) {
+-      pickerCanvasHost.innerHTML = `<div class="cms-picker-fallback">Карта временно недоступна офлайн — введите адрес или координаты вручную.</div>`;
+-      return;
+-    }
+-
+-    pickerCanvasHost.innerHTML = '';
+-    const mapDiv = document.createElement('div');
+-    mapDiv.className = 'cms-picker-leaflet';
+-    pickerCanvasHost.appendChild(mapDiv);
+-
+-    // Native Yandex Maps tiles with exact Elliptical Mercator CRS (EPSG:3395)!
+-    map = L.map(mapDiv, {
+-      crs: L.CRS.EPSG3395,
+-      center: [coords.lat, coords.lon],
+-      zoom: coordsInput?.value ? 15 : 13,
+-      scrollWheelZoom: true,
++    const location = resolveEventLocation({
++      venue: venueInput?.value,
++      city: cityInput?.value,
++      mapCoords: coordsInput?.value,
+     });
+-
+-    L.tileLayer('https://core-renderer-tiles.maps.yandex.net/tiles?l=map&x={x}&y={y}&z={z}&scale=2&lang=ru_RU', {
+-      attribution: '&copy; Яндекс.Карты',
+-      maxZoom: 19,
+-      tileSize: 256,
+-    }).addTo(map);
+-
+-    const pinIcon = L.divIcon({
+-      className: 'cms-club-pin',
+-      html: `<span class="cms-club-pin__dot"></span><span class="cms-club-pin__pulse"></span>`,
+-      iconSize: [28, 28],
+-      iconAnchor: [14, 14],
+-    });
+-
+-    marker = L.marker([coords.lat, coords.lon], { draggable: true, icon: pinIcon }).addTo(map);
+-
+-    map.on('click', (e) => {
+-      placePoint(e.latlng.lat, e.latlng.lng, { fly: false, reverse: true });
+-    });
+-
+-    marker.on('dragend', () => {
+-      const pos = marker.getLatLng();
+-      placePoint(pos.lat, pos.lng, { fly: false, reverse: true });
+-    });
+-
+-    setTimeout(() => map.invalidateSize(), 140);
+-    setStatus('Кликните по Яндекс.Карте или перетащите маркер', 'info');
++    let frame = pickerCanvasHost.querySelector('iframe');
++    if (!frame) {
++      frame = document.createElement('iframe');
++      frame.className = 'cms-picker-map';
++      frame.title = 'Яндекс Карты — место проведения';
++      frame.loading = 'lazy';
++      pickerCanvasHost.append(frame);
++    }
++    if (frame.src !== location.embedUrl) frame.src = location.embedUrl;
++    const link = pickerWrap?.querySelector('[data-picker-yandex]');
++    if (link) link.href = location.yandexUrl;
+   }
+ 
+   function setPickerOpen(next) {
+@@ -400,9 +304,15 @@
+     if (pickerWrap) pickerWrap.style.display = pickerOpen ? '' : 'none';
+     pickerToggleBtn?.classList.toggle('is-active', pickerOpen);
+     if (pickerToggleBtn) {
+-      pickerToggleBtn.textContent = pickerOpen ? '✕ Скрыть выбор точки' : '📍 Выбрать точку на Яндекс.Карте';
+-    }
+-    if (pickerOpen) ensureYandexPickerMounted();
++      pickerToggleBtn.textContent = pickerOpen ? '✕ Скрыть Яндекс Карту' : '📍 Показать Яндекс Карту';
++    }
++    if (pickerOpen) {
++      const point = parseCoordinates(coordsInput?.value);
++      setStatus(point ? `Точка: ${point.lat}, ${point.lon}` : '', point ? 'ok' : 'info');
++      renderPickerMap();
++    } else {
++      pickerCanvasHost?.replaceChildren();
++    }
+   }
+ 
+   function setPreviewOpen(next) {
+@@ -422,10 +332,10 @@
+     resetPanels() {
+       setPickerOpen(false);
+       setPreviewOpen(false);
++      yandexPreviewHost?.replaceChildren();
++      clearTimeout(debounceTimer);
++      requestCounter++;
+       closeSuggestions();
+-    },
+-    invalidateSize() {
+-      if (map && pickerOpen) setTimeout(() => map.invalidateSize(), 80);
+     },
+   };
+ }
+--- a/css/club-features.css
++++ b/css/club-features.css
+@@ -427,7 +427,7 @@
+ }
+ 
+ /* -----------------------------------------------------------------------------
+-   2. SMART ADDRESS AUTOCOMPLETE & INTERACTIVE LEAFLET MAP PICKER (CMS)
++   2. SMART ADDRESS AUTOCOMPLETE & ON-DEMAND YANDEX MAP (CMS)
+    ----------------------------------------------------------------------------- */
+ .cms-quick-places {
+   display: flex;
+@@ -545,42 +545,28 @@
+   background: #E7F3F5;
+   border: 1px solid rgba(24, 87, 102, 0.18);
+ }
+-.cms-picker-leaflet {
++.cms-picker-map {
++  display: block;
+   width: 100%;
+-  height: 260px;
+-  z-index: 1;
+-}
+-.cms-picker-loading,
+-.cms-picker-fallback,
++  height: clamp(250px, 42vh, 360px);
++  border: 0;
++}
++.cms-picker-help {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  gap: 8px 12px;
++  margin-top: 10px;
++}
++.cms-picker-help p,
++.cms-map-hidden-note {
++  margin: 0;
++  font-size: 0.84rem;
++  color: #365C68;
++}
+ .cms-map-hidden-note {
+   padding: 20px;
+   text-align: center;
+-  font-size: 0.84rem;
+-  color: #365C68;
+-}
+-
+-/* Custom club pulsing pin on Leaflet picker */
+-.cms-club-pin {
+-  position: relative;
+-}
+-.cms-club-pin__dot {
+-  position: absolute;
+-  inset: 5px;
+-  border-radius: 50%;
+-  background: linear-gradient(135deg, #1E7685, #AE4A84);
+-  border: 2.5px solid #FFFFFF;
+-  box-shadow: 0 4px 12px rgba(14, 45, 56, 0.45);
+-}
+-.cms-club-pin__pulse {
+-  position: absolute;
+-  inset: 0;
+-  border-radius: 50%;
+-  border: 2px solid #EE789A;
+-  animation: clubPinPulse 1.8s ease-out infinite;
+-}
+-@keyframes clubPinPulse {
+-  0% { transform: scale(0.75); opacity: 0.9; }
+-  100% { transform: scale(1.75); opacity: 0; }
+ }
+ 
+ /* -----------------------------------------------------------------------------

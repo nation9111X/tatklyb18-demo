@@ -75,7 +75,15 @@
  boot();
 --- a/css/phone.css
 +++ b/css/phone.css
-@@ -297,7 +297,7 @@
+@@ -210,7 +210,6 @@
+     max-height: 88%; padding: 0; border-radius: 0; background: none; filter: none;
+   }
+   #act-pillars { padding-bottom: clamp(38px, 8vw, 64px); }
+-  #ornamentCanvas { display: none; }
+   .pillars-layout { gap: 26px; }
+   .deck-wrap[data-reveal] { width: min(100%, 535px); margin-inline: auto; transform: none; }
+   .liquid-stage { width: 100%; }
+@@ -297,7 +296,7 @@
    .hero-fact { min-width: 0; }
    .hero-fact__value { font-size: clamp(1.25rem, 6.4vw, 1.85rem); }
    .biz-scenario-cards { grid-template-columns: minmax(0, 1fr); }
@@ -84,28 +92,82 @@
    .admin-page .brand__sub { display: none; }
    .admin-page .header__actions .btn { padding-inline: 8px; font-size: .74rem; }
    .cms-modal { align-items: stretch; }
-@@ -339,3 +339,27 @@
+@@ -339,3 +338,81 @@
  }
  
  @media (max-width: 640px) { .cms-tip::after { display: none; } .cms-tip:is(:focus, :hover)::after { display: block; position: fixed; inset: auto var(--phone-gutter) 16px auto; width: min(260px, calc(100vw - 2 * var(--phone-gutter))); } }
 +
-+@media (max-width: 640px) {
-+  .merch-grid { gap: clamp(8px, 2.8vw, 16px); }
++.merch-view { display: none; }
++
++@media (max-width: 640px), (max-width: 960px) and (pointer: coarse) and (orientation: landscape) {
++  .merch-search-row {
++    display: grid;
++    grid-template-columns: minmax(0, 1fr) auto;
++    gap: 7px 8px;
++  }
++  .merch-search-row :is(.smart-search, .dir-search) { min-width: 0; }
++  .merch-search-row .dir-search { width: 100%; }
++  .merch-search-row .dir-count { grid-column: 1 / -1; }
++  .merch-view {
++    display: flex;
++    border: 1px solid var(--line-light);
++    border-radius: 12px;
++    background: var(--bg-light-elev);
++  }
++  .merch-view__button {
++    display: grid;
++    place-items: center;
++    width: 44px;
++    height: 44px;
++    padding: 0;
++    border: 0;
++    border-radius: 11px;
++    background: transparent;
++    color: var(--teal-deep);
++    cursor: pointer;
++  }
++  .merch-view__button[aria-pressed="true"] { color: white; background: var(--teal-deep); }
++  .merch-view__button:focus-visible { outline: 2px solid var(--berry); outline-offset: -2px; }
++  .merch-view__icon {
++    width: 16px;
++    height: 14px;
++    border: 1.5px solid currentColor;
++    border-radius: 3px;
++  }
++  .merch-view__icon--two {
++    border: 0;
++    border-radius: 0;
++    display: flex;
++    gap: 3px;
++  }
++  .merch-view__icon--two::before,
++  .merch-view__icon--two::after {
++    content: "";
++    flex: 1;
++    border: 1.5px solid currentColor;
++    border-radius: 2px;
++  }
++  .merch-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 +  .merch-grid > .cms-empty { grid-column: 1 / -1; }
-+  .merch-grid .merch-card { border-radius: 14px; }
-+  .merch-grid .merch-card__media { aspect-ratio: 4 / 5; }
-+  .merch-grid .merch-card__body {
++  .merch-grid .merch-card__media { background: #e8e3dc; }
++  .merch-grid .merch-card--wb .merch-card__media img { object-fit: contain; transform: none; }
++  .merch-grid[data-columns="2"] {
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++    gap: clamp(8px, 2.8vw, 16px);
++  }
++  .merch-grid[data-columns="2"] .merch-card { border-radius: 14px; }
++  .merch-grid[data-columns="2"] .merch-card__body {
 +    padding: clamp(8px, 2.6vw, 14px);
 +    overflow-wrap: anywhere;
 +  }
-+  .merch-grid .merch-card__title { font-size: clamp(1.05rem, 3.8vw, 1.35rem); }
-+  .merch-grid :is(.merch-card__meta-line, .merch-card__price-row, .cms-card-actions) {
++  .merch-grid[data-columns="2"] .merch-card__title { font-size: clamp(1.05rem, 3.8vw, 1.35rem); }
++  .merch-grid[data-columns="2"] :is(.merch-card__meta-line, .merch-card__price-row, .cms-card-actions) {
 +    flex-wrap: wrap;
 +    justify-content: flex-start;
 +    gap: 4px 8px;
 +  }
-+  .merch-grid .merch-card__actions { margin-top: auto; gap: 5px; }
-+  .merch-grid .merch-card__actions .btn {
++  .merch-grid[data-columns="2"] .merch-card__actions { margin-top: auto; gap: 5px; }
++  .merch-grid[data-columns="2"] .merch-card__actions .btn {
 +    min-height: 44px;
 +    padding-inline: 5px;
 +    text-align: center;
@@ -114,7 +176,17 @@
 +}
 --- a/css/style.css
 +++ b/css/style.css
-@@ -3927,7 +3927,6 @@
+@@ -1718,7 +1718,8 @@
+ /* =============================================================================
+    ACT 6: OPEN DOOR CONVERSION ROUTER + LIVE PULSE
+    ============================================================================= */
+-.door-section {
++.door-section,
++.pillars-section {
+   background:
+     radial-gradient(circle at 82% 18%, rgba(46, 139, 153, 0.2), transparent 44%),
+     radial-gradient(circle at 18% 82%, rgba(158, 56, 116, 0.18), transparent 44%),
+@@ -3927,7 +3928,6 @@
  
  @media (max-width: 640px) {
    .merch-hero__grid,
@@ -523,3 +595,487 @@
  }
  
  /* -----------------------------------------------------------------------------
+--- a/merch.html
++++ b/merch.html
+@@ -123,8 +123,16 @@
+       <div class="container">
+         <div class="dir-controls">
+           <div class="people-filters" id="merchCatFilters"></div>
+-          <div class="dir-search-row">
+-            <input type="search" id="merchSearch" class="cms-input dir-search" placeholder="Поиск по названию, ткани или фасону..." />
++          <div class="dir-search-row merch-search-row">
++            <input type="search" id="merchSearch" class="cms-input dir-search" aria-label="Поиск по мерчу" placeholder="Поиск по названию, ткани или фасону..." />
++            <div class="merch-view" id="merchView" role="group" aria-label="Вид каталога">
++              <button type="button" class="merch-view__button" data-merch-columns="1" aria-controls="merchGrid" aria-pressed="true" aria-label="Одна карточка в ряд">
++                <span class="merch-view__icon" aria-hidden="true"></span>
++              </button>
++              <button type="button" class="merch-view__button" data-merch-columns="2" aria-controls="merchGrid" aria-pressed="false" aria-label="Две карточки в ряд">
++                <span class="merch-view__icon merch-view__icon--two" aria-hidden="true"></span>
++              </button>
++            </div>
+             <span class="dir-count" id="merchCount">Моделей: 18</span>
+           </div>
+         </div>
+--- a/js/merchPage.js
++++ b/js/merchPage.js
+@@ -43,6 +43,7 @@
+ let searchQuery = '';
+ let cmsMode = false;
+ let editingId = null;
++const merchViewMedia = matchMedia('(max-width: 640px), (max-width: 960px) and (pointer: coarse) and (orientation: landscape)');
+ 
+ const MERCH_I18N = {
+   ru: {
+@@ -57,7 +58,10 @@
+     howTitle: 'Как заказать',
+     howText: 'Нажмите на любую модель для выбора размера и количества — можно оформить сразу через кнопку «Купить» или собрать несколько вещей в корзину.',
+     searchPh: 'Поиск по названию, ткани или фасону...',
++    shortSearchPh: 'Поиск по мерчу',
+     modelsPrefix: 'Моделей',
++    catalogView: 'Вид каталога',
++    columns: ['Одна карточка в ряд', 'Две карточки в ряд'],
+     addCart: 'В корзину',
+     buy: 'Купить',
+     more: 'Подробнее →',
+@@ -82,7 +86,10 @@
+     howTitle: 'Ничек заказ бирергә',
+     howText: 'Үлчәм һәм санны сайлау өчен модельгә басыгыз — «Сатып алу» аша шунда ук яки берничә әйберне кәрзингә җыеп заказ бирергә мөмкин.',
+     searchPh: 'Атамасы, тукыма яки фасон буенча эзләү...',
++    shortSearchPh: 'Мерч буенча эзләү',
+     modelsPrefix: 'Модельләр',
++    catalogView: 'Каталог күренеше',
++    columns: ['Рәттә бер карточка', 'Рәттә ике карточка'],
+     addCart: 'Кәрзингә',
+     buy: 'Сатып алу',
+     more: 'Тулырак →',
+@@ -105,7 +112,14 @@
+     if (t[k]) el.textContent = t[k];
+   });
+   const searchEl = document.getElementById('merchSearch');
+-  if (searchEl) searchEl.placeholder = t.searchPh;
++  if (searchEl) {
++    searchEl.placeholder = merchViewMedia.matches ? t.shortSearchPh : t.searchPh;
++    searchEl.setAttribute('aria-label', t.shortSearchPh);
++  }
++  document.getElementById('merchView')?.setAttribute('aria-label', t.catalogView);
++  document.querySelectorAll('[data-merch-columns]').forEach((button, index) => {
++    button.setAttribute('aria-label', t.columns[index]);
++  });
+   document.querySelectorAll('[data-merch-lang]').forEach((btn) => {
+     btn.classList.toggle('is-active', btn.dataset.merchLang === lang);
+   });
+@@ -496,7 +510,31 @@
+   modal.setAttribute('aria-hidden', 'true');
+ }
+ 
++function initMerchView() {
++  const grid = document.getElementById('merchGrid');
++  const buttons = document.querySelectorAll('[data-merch-columns]');
++  const storageKey = 'tatklyb18_merch_columns';
++
++  function showColumns(columns) {
++    grid.dataset.columns = columns;
++    buttons.forEach((button) => {
++      button.setAttribute('aria-pressed', String(button.dataset.merchColumns === columns));
++    });
++  }
++
++  showColumns(localStorage.getItem(storageKey) === '2' ? '2' : '1');
++  buttons.forEach((button) => {
++    button.addEventListener('click', () => {
++      const columns = button.dataset.merchColumns;
++      showColumns(columns);
++      localStorage.setItem(storageKey, columns);
++    });
++  });
++}
++
+ function boot() {
++  initMerchView();
++  merchViewMedia.addEventListener('change', applyMerchLang);
+   initPageTransitions();
+   applyMerchLang();
+   renderFilters();
+--- a/js/app.js
++++ b/js/app.js
+@@ -5,7 +5,7 @@
+ import { CLUB_LINKS, DEFAULT_EVENTS, I18N, VK_PHOTOS } from '../data/content.js';
+ import { DEFAULT_MERCH, hydrateProduct } from '../data/merchData.js';
+ import { loadCmsItems } from './cmsStore.js';
+-import { initTreeCinema } from './treeCinema.js';
++import { initTreeCinema, TREE_TOUCH_QUERY } from './treeCinema.js';
+ import { showCartToast, syncAllCartBadges } from './cart.js';
+ import { VK_COMMUNITY_CHAT_URL } from './cartStore.js';
+ import { initUnityGraph, playTatarChime, speakTatarWord } from './unityGraph.js';
+@@ -771,6 +771,7 @@
+   const fill = document.getElementById('genesisProgressFill');
+   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+   const compact = window.matchMedia('(max-width: 869px)');
++  const touchLayout = window.matchMedia(TREE_TOUCH_QUERY);
+   const { gsap, ScrollTrigger } = window;
+   if (gsap && ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+   let timeline;
+@@ -816,7 +817,7 @@
+       return;
+     }
+ 
+-    if (!gsap || !ScrollTrigger) {
++    if (touchLayout.matches || !gsap || !ScrollTrigger) {
+       wrapper.classList.add('is-native');
+       window.addEventListener('scroll', queueNativeScroll, { passive: true });
+       window.addEventListener('resize', queueNativeScroll, { passive: true });
+@@ -845,6 +846,7 @@
+ 
+   setup();
+   reduced.addEventListener('change', setup);
++  touchLayout.addEventListener('change', setup);
+ }
+ 
+ function initHorizontalDrag(el) {
+@@ -966,19 +968,15 @@
+     } finally {
+       mapLoading = false;
+     }
+-    if (!phoneLayout.matches && !ornamentScene) {
+-      ornamentScene = initOrnamentScene(document.getElementById('ornamentCanvas'));
+-      ornamentScene.setPillar(I18N[state.lang].pillars.items[state.activePillarIdx].id);
+-    }
+   }
+   initWideScenes();
+   phoneLayout.addEventListener('change', initWideScenes);
+-  // Living generative Tatar ornament background behind Act 7 "Тёплый маршрут" too! (Req #8)
+-  const navOrnCanvas = document.getElementById('navigatorOrnamentCanvas');
+-  if (navOrnCanvas) {
+-    const navOrn = initOrnamentScene(navOrnCanvas);
+-    navOrn?.setPillar?.('culture');
+-  }
++  ornamentScene = initOrnamentScene(document.getElementById('ornamentCanvas'), {
++    initial: I18N[state.lang].pillars.items[state.activePillarIdx].id,
++    palette: 'culture',
++    mobileCenter: 0.29,
++  });
++  initOrnamentScene(document.getElementById('navigatorOrnamentCanvas'), { initial: 'culture' });
+   liquidStage = initLiquidStage(document.getElementById('liquidStage'), {
+     onZoom: (photos, idx) => openLightbox(photos, idx),
+   });
+--- a/js/ornamentScene.js
++++ b/js/ornamentScene.js
+@@ -11,63 +11,72 @@
+   charity:  { petals: 12, radius: 0.36, twist: 0.25, c1: [200, 155, 84], c2: [58, 182, 198] },
+ };
+ 
+-export function initOrnamentScene(canvas) {
+-  if (!canvas) return { setPillar: () => {} };
+-  const ctx = canvas.getContext('2d');
++export function initOrnamentScene(canvas, { initial = 'business', palette, mobileCenter = 0.5 } = {}) {
++  const ctx = canvas?.getContext('2d');
++  if (!ctx) return { setPillar() {} };
+ 
+-  let width = 1000;
+-  let height = 700;
++  const compact = matchMedia('(max-width: 960px)');
++  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
++  let width = 0;
++  let height = 0;
+   let isVisible = false;
+   let rafId = 0;
++  let lastTime = 0;
++  let t = 0;
+ 
+-  let target = PRESETS.business;
++  let target = PRESETS[initial];
++  const initialColors = PRESETS[palette] || target;
+   const cur = {
+     petals: target.petals,
+     radius: target.radius,
+     twist: target.twist,
+-    c1: [...target.c1],
+-    c2: [...target.c2],
++    c1: [...initialColors.c1],
++    c2: [...initialColors.c2],
+   };
+ 
+-  function resize() {
+-    const rect = canvas.parentElement.getBoundingClientRect();
+-    width = Math.max(320, rect.width);
+-    height = Math.max(400, rect.height);
+-    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+-    canvas.width = width * dpr;
+-    canvas.height = height * dpr;
+-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
++  function requestFrame() {
++    if (isVisible && width && height && !rafId) rafId = requestAnimationFrame(draw);
+   }
+ 
+-  resize();
+-  window.addEventListener('resize', resize);
++  function resize() {
++    const rect = canvas.getBoundingClientRect();
++    width = Math.round(rect.width);
++    height = Math.round(rect.height);
++    if (!width || !height) return;
++    const dpr = Math.min(devicePixelRatio || 1, compact.matches ? 1 : 1.75, Math.sqrt(1500000 / (width * height)));
++    canvas.width = Math.round(width * dpr);
++    canvas.height = Math.round(height * dpr);
++    ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
++    requestFrame();
++  }
+ 
+-  const io = new IntersectionObserver((entries) => {
+-    isVisible = entries[0].isIntersecting;
+-  }, { threshold: 0.02 });
+-  io.observe(canvas);
++  function draw(now) {
++    rafId = 0;
++    if (!isVisible || !width || !height) return;
++    const elapsed = lastTime ? now - lastTime : 16;
++    if (lastTime && compact.matches && !reduced.matches && elapsed < 31) {
++      requestFrame();
++      return;
++    }
++    lastTime = now;
+ 
+-  let t = 0;
++    const dt = Math.min(elapsed, 50);
++    if (!reduced.matches) t += dt * 0.00048;
+ 
+-  function draw() {
+-    rafId = requestAnimationFrame(draw);
+-    if (!isVisible) return;
+-
+-    t += 0.008;
+-
+-    // Smoothly interpolate parameters
+-    cur.petals += (target.petals - cur.petals) * 0.04;
+-    cur.radius += (target.radius - cur.radius) * 0.04;
+-    cur.twist += (target.twist - cur.twist) * 0.04;
++    const blend = reduced.matches ? 1 : 1 - Math.exp(-dt * 0.0025);
++    const colors = PRESETS[palette] || target;
++    cur.petals += (target.petals - cur.petals) * blend;
++    cur.radius += (target.radius - cur.radius) * blend;
++    cur.twist += (target.twist - cur.twist) * blend;
+     for (let i = 0; i < 3; i++) {
+-      cur.c1[i] += (target.c1[i] - cur.c1[i]) * 0.04;
+-      cur.c2[i] += (target.c2[i] - cur.c2[i]) * 0.04;
++      cur.c1[i] += (colors.c1[i] - cur.c1[i]) * blend;
++      cur.c2[i] += (colors.c2[i] - cur.c2[i]) * blend;
+     }
+ 
+     ctx.clearRect(0, 0, width, height);
+ 
+     const cx = width * 0.72;
+-    const cy = height * 0.5;
++    const cy = height * (compact.matches ? mobileCenter : 0.5);
+     const baseR = Math.min(width, height) * cur.radius;
+ 
+     // Soft ambient radial glow behind ornament
+@@ -86,7 +95,7 @@
+       const col = layer === 1 ? cur.c2 : cur.c1;
+ 
+       ctx.beginPath();
+-      const steps = 220;
++      const steps = compact.matches ? 144 : 220;
+       for (let i = 0; i <= steps; i++) {
+         const a = (i / steps) * Math.PI * 2;
+         const harmonic =
+@@ -117,13 +126,27 @@
+       ctx.fillStyle = `rgba(${cur.c2[0] | 0}, ${cur.c2[1] | 0}, ${cur.c2[2] | 0}, 0.45)`;
+       ctx.fill();
+     }
++    if (!reduced.matches) requestFrame();
+   }
+ 
+-  draw();
++  new ResizeObserver(resize).observe(canvas);
++  new IntersectionObserver(([entry]) => {
++    isVisible = entry.isIntersecting;
++    lastTime = 0;
++    if (isVisible) {
++      requestFrame();
++    } else {
++      cancelAnimationFrame(rafId);
++      rafId = 0;
++    }
++  }).observe(canvas);
++  reduced.addEventListener('change', requestFrame);
+ 
+   return {
+     setPillar(id) {
+-      if (PRESETS[id]) target = PRESETS[id];
++      if (!PRESETS[id]) return;
++      target = PRESETS[id];
++      requestFrame();
+     },
+   };
+ }
+--- a/js/treeCinema.js
++++ b/js/treeCinema.js
+@@ -6,6 +6,7 @@
+ // =============================================================================
+ 
+ const asset = (name) => new URL(`../assets/tree-scene/${name}`, import.meta.url).href;
++export const TREE_TOUCH_QUERY = '(max-width: 869px) and (pointer: coarse)';
+ const HEIGHT = 667;
+ const WIDTH = 1000;
+ const clamp = (value) => Math.min(1, Math.max(0, value));
+@@ -124,23 +125,25 @@
+   return canvas;
+ }
+ 
+-function prepareWood(bark, growth) {
+-  const canvas = buffer(bark.width, bark.height);
++function prepareWood(bark, growth, touch) {
++  const resolution = touch ? 0.5 : 1;
++  const canvas = buffer(Math.round(bark.width * resolution), Math.round(bark.height * resolution));
+   const ctx = canvas.getContext('2d');
+-  const matte = buffer(growth.width, growth.height);
++  const matte = buffer(Math.round(growth.width * resolution), Math.round(growth.height * resolution));
+   const matteCtx = matte.getContext('2d', { willReadFrequently: true });
+-  matteCtx.drawImage(growth, 0, 0);
+-  const arrival = matteCtx.getImageData(0, 0, growth.width, growth.height).data;
+-  const pixels = matteCtx.createImageData(growth.width, growth.height);
++  matteCtx.drawImage(growth, 0, 0, matte.width, matte.height);
++  const arrival = matteCtx.getImageData(0, 0, matte.width, matte.height).data;
++  const pixels = matteCtx.createImageData(matte.width, matte.height);
+   const alphaAtTime = new Uint8ClampedArray(256);
+   let frame = -1;
+ 
+   return (progress) => {
+-    const cue = Math.round(progress * 512);
++    const steps = touch ? 256 : 512;
++    const cue = progress >= 0.87 ? steps : Math.min(Math.round(progress * steps), steps - 1);
+     if (frame === cue) return canvas;
+     frame = cue;
+     ctx.clearRect(0, 0, canvas.width, canvas.height);
+-    ctx.drawImage(bark, 0, 0);
++    ctx.drawImage(bark, 0, 0, canvas.width, canvas.height);
+     if (progress < 0.87) {
+       // Textured growth front follows the hand-mapped root and branch routes.
+       for (let i = 0; i < 256; i++) alphaAtTime[i] = 255 * ease((progress - i / 255 + 0.026) / 0.052);
+@@ -166,7 +169,8 @@
+   ctx.restore();
+ }
+ 
+-function makePainter(ctx, art, woodAt) {
++function makePainter(ctx, art, touch) {
++  const woodAt = prepareWood(art['bark.webp'], art['growth-map.webp'], touch);
+   function plant(shoot, p, time, wind, dark = false) {
+     const growth = reveal(p, shoot.start, 0.18);
+     if (!growth) return;
+@@ -238,18 +242,23 @@
+     ctx.restore();
+ 
+     const wood = woodAt(p);
+-    // Warp bark in narrow horizontal bands, anchored where roots meet the earth.
+-    const bands = 42;
+-    for (let i = 0; i < bands; i++) {
+-      const row = Math.round((i * wood.height) / bands);
+-      const next = Math.round(((i + 1) * wood.height) / bands);
+-      const atY = (HEIGHT * row) / wood.height;
+-      const lean = wind(atY);
+-      const flex = Math.sin(time * 0.67 + atY * 0.006) * (1 - Math.min(1, atY / 420)) ** 2 * 2.4;
+-      const seam = Math.round(wood.width * 0.49);
+-      const bandHeight = (HEIGHT * (next - row)) / wood.height + 0.21;
+-      ctx.drawImage(wood, 0, row, seam, next - row, lean - flex, atY, 490 + flex, bandHeight);
+-      ctx.drawImage(wood, seam, row, wood.width - seam, next - row, 490 + lean, atY, 510 + flex, bandHeight);
++    if (touch) {
++      // A single, continuous surface avoids visible slice edges when zoomed on phones.
++      ctx.drawImage(wood, 0, 0, WIDTH, HEIGHT);
++    } else {
++      // Warp bark in narrow horizontal bands, anchored where roots meet the earth.
++      const bands = 42;
++      for (let i = 0; i < bands; i++) {
++        const row = Math.round((i * wood.height) / bands);
++        const next = Math.round(((i + 1) * wood.height) / bands);
++        const atY = (HEIGHT * row) / wood.height;
++        const lean = wind(atY);
++        const flex = Math.sin(time * 0.67 + atY * 0.006) * (1 - Math.min(1, atY / 420)) ** 2 * 2.4;
++        const seam = Math.round(wood.width * 0.49);
++        const bandHeight = (HEIGHT * (next - row)) / wood.height + 0.21;
++        ctx.drawImage(wood, 0, row, seam, next - row, lean - flex, atY, 490 + flex, bandHeight);
++        ctx.drawImage(wood, seam, row, wood.width - seam, next - row, 490 + lean, atY, 510 + flex, bandHeight);
++      }
+     }
+ 
+     // Tatar tulip inlay carved smoothly into the living trunk
+@@ -274,7 +283,7 @@
+     // 1. Gently falling turquoise leaves from the rich canopy (stage 02 -> 03 -> finale)
+     const leafFall = reveal(p, 0.64, 0.18);
+     if (leafFall > 0) {
+-      for (let i = 0; i < 12; i++) {
++      for (let i = 0; i < (touch ? 6 : 12); i++) {
+         const cycle = (time * (0.048 + (i % 3) * 0.009) + i * 0.2937) % 1;
+         const startX = 120 + ((i * 227) % 780);
+         const driftX = startX + Math.sin(cycle * 6.2 + i * 1.4) * 58 + cycle * 38;
+@@ -298,7 +307,7 @@
+     // 2. Drifting pink & berry blossom petals during full flowering + extended finale hold
+     const petalFall = reveal(p, 0.79, 0.16);
+     if (petalFall > 0) {
+-      for (let i = 0; i < 18; i++) {
++      for (let i = 0; i < (touch ? 9 : 18); i++) {
+         const spiral = (time * (0.062 + (i % 4) * 0.008) + i * 0.38197) % 1;
+         const petalX = 52 + ((i * 193) % 915) + Math.sin(spiral * 7 + i) * 46;
+         const petalY = 215 + 435 * spiral;
+@@ -328,6 +337,7 @@
+ 
+   const media = matchMedia('(prefers-reduced-motion: reduce)');
+   const pointer = matchMedia('(hover: hover) and (pointer: fine)');
++  const touchLayout = matchMedia(TREE_TOUCH_QUERY);
+   const section = host.closest('section');
+   let visible = false;
+   let scrollProgress = 0;
+@@ -342,6 +352,7 @@
+   let parallaxX = 0;
+   let parallaxY = 0;
+   let paint;
++  let art;
+   let requested = false;
+ 
+   function requestFrame() {
+@@ -353,8 +364,10 @@
+     width = Math.round(rect.width);
+     height = Math.round(rect.height);
+     dpr = Math.min(window.devicePixelRatio || 1, width <= 680 ? 1.5 : 1.8);
+-    canvas.width = width * dpr;
+-    canvas.height = height * dpr;
++    const pixelWidth = Math.round(width * dpr);
++    const pixelHeight = Math.round(height * dpr);
++    if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
++    if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
+     requestFrame();
+   }
+ 
+@@ -362,6 +375,10 @@
+     frame = 0;
+     if (!visible || !width || !height) return;
+     const reduced = media.matches;
++    if (touchLayout.matches && !reduced && lastTime && now - lastTime < 30) {
++      requestFrame();
++      return;
++    }
+     if (!reduced) {
+       if (lastTime) time += Math.min(48, now - lastTime) * 0.001;
+       parallaxX += (aimX - parallaxX) * 0.056;
+@@ -413,6 +430,11 @@
+ 
+   new ResizeObserver(size).observe(host);
+   media.addEventListener('change', requestFrame);
++  touchLayout.addEventListener('change', () => {
++    if (art) paint = makePainter(ctx, art, touchLayout.matches);
++    lastTime = 0;
++    requestFrame();
++  });
+ 
+   section?.addEventListener(
+     'pointermove',
+@@ -444,8 +466,8 @@
+     ];
+     Promise.all(files.map(async (file) => [file, await loadImage(file)]))
+       .then((entries) => {
+-        const art = Object.fromEntries(entries);
+-        paint = makePainter(ctx, art, prepareWood(art['bark.webp'], art['growth-map.webp']));
++        art = Object.fromEntries(entries);
++        paint = makePainter(ctx, art, touchLayout.matches);
+         host.append(canvas);
+         size();
+       })

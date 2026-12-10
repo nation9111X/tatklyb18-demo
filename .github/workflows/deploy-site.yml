@@ -2,7 +2,9 @@ name: Deploy TatClub demo to Pages
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/deploy-site.yml']
+    paths:
+      - '.github/workflows/deploy-site.yml'
+      - '.github/workflows/tatklyb18-github-update/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,12 +20,17 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Prepare uploaded release for Pages
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Apply site updates and prepare the demo
         run: |
+          set -o pipefail
           curl --fail --location --retry 4 --output demo.zip 'https://github.com/nation9111X/tatklyb18-demo/releases/download/v0.1.0-demo/tatklyb18-site-mobile-v3.zip'
           echo 'f24616bbdc19b2e67c179e95c09632aba8cf9249876179fe3c8daf019a09cd0f  demo.zip' | sha256sum --check
           unzip -q demo.zip -d unpacked
           mv unpacked/tatklyb18-site public
+          git archive HEAD .github/workflows/tatklyb18-github-update | tar -x --strip-components=3 -C public
           cd public
           python3 - <<'PY'
           import hashlib, json, re
@@ -48,6 +55,18 @@ jobs:
           text, count = re.subn(r"login: 'admin',\s*hash: '[0-9a-f]{64}',", f"login: 'demo', hash: '{digest}',", auth.read_text(), count=1)
           assert count == 1
           auth.write_text(text)
+          app = Path('js/app.js')
+          source = app.read_text()
+          listener = "  window.addEventListener('pageshow', renderHomeCountdown);"
+          before_boot = source.partition('function boot() {')[0]
+          if listener in before_boot:
+              begin = source.index(listener)
+              end = source.index('\n\n', begin)
+              listeners = source[begin:end]
+              source = source[:begin] + source[end + 1:]
+              boot_start = '  const fromTransition = initPageTransitions();\n'
+              assert source.count(boot_start) == 1
+              app.write_text(source.replace(boot_start, boot_start + listeners + '\n', 1))
           with Path('css/phone.css').open('a') as css:
               css.write('\n@media (max-width: 640px) { .cms-tip::after { display: none; } .cms-tip:is(:focus, :hover)::after { display: block; position: fixed; inset: auto var(--phone-gutter) 16px auto; width: min(260px, calc(100vw - 2 * var(--phone-gutter))); } }\n')
           assert Path('index.html').is_file() and Path('admin.html').is_file()

@@ -84,10 +84,10 @@
    .admin-page .brand__sub { display: none; }
    .admin-page .header__actions .btn { padding-inline: 8px; font-size: .74rem; }
    .cms-modal { align-items: stretch; }
-@@ -347,3 +347,27 @@
-     width: min(260px, calc(100vw - 2 * var(--phone-gutter)));
-   }
+@@ -339,3 +339,27 @@
  }
+ 
+ @media (max-width: 640px) { .cms-tip::after { display: none; } .cms-tip:is(:focus, :hover)::after { display: block; position: fixed; inset: auto var(--phone-gutter) 16px auto; width: min(260px, calc(100vw - 2 * var(--phone-gutter))); } }
 +
 +@media (max-width: 640px) {
 +  .merch-grid { gap: clamp(8px, 2.8vw, 16px); }

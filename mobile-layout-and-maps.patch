@@ -707,7 +707,7 @@
  import { showCartToast, syncAllCartBadges } from './cart.js';
  import { VK_COMMUNITY_CHAT_URL } from './cartStore.js';
  import { initUnityGraph, playTatarChime, speakTatarWord } from './unityGraph.js';
-@@ -771,6 +771,7 @@
+@@ -771,10 +771,13 @@
    const fill = document.getElementById('genesisProgressFill');
    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
    const compact = window.matchMedia('(max-width: 869px)');
@@ -715,7 +715,54 @@
    const { gsap, ScrollTrigger } = window;
    if (gsap && ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
    let timeline;
-@@ -816,7 +817,7 @@
+   let nativeFrame = 0;
++  let nativeProgress = 0;
++  let lastNativeFrame = 0;
+   let activeChapter = -1;
+ 
+   function update(progress) {
+@@ -792,9 +795,30 @@
+ 
+   const getDistance = () => Math.round(section.offsetHeight * (compact.matches ? 2.15 : 3.20));
+ 
+-  function readNativeScroll() {
++  function nativeTarget() {
++    return Math.max(0, Math.min(1, -wrapper.getBoundingClientRect().top / getDistance()));
++  }
++
++  function readNativeScroll(now) {
+     nativeFrame = 0;
+-    update(Math.max(0, Math.min(1, -wrapper.getBoundingClientRect().top / getDistance())));
++    const target = nativeTarget();
++    if (touchLayout.matches) {
++      // Smooth the tree artwork, captions and progress bar together.
++      const elapsed = lastNativeFrame ? Math.min(50, now - lastNativeFrame) : 16;
++      const remaining = target - nativeProgress;
++      nativeProgress = Math.abs(remaining) < 0.001
++        ? target
++        : nativeProgress + remaining * (1 - Math.exp(-elapsed / 85));
++    } else {
++      nativeProgress = target;
++    }
++    update(nativeProgress);
++    if (nativeProgress !== target) {
++      lastNativeFrame = now;
++      queueNativeScroll();
++    } else {
++      lastNativeFrame = 0;
++    }
+   }
+ 
+   function queueNativeScroll() {
+@@ -809,6 +833,7 @@
+     window.removeEventListener('resize', queueNativeScroll);
+     cancelAnimationFrame(nativeFrame);
+     nativeFrame = 0;
++    lastNativeFrame = 0;
+     wrapper.classList.remove('is-native');
+     section.dataset.treeMode = reduced.matches ? 'still' : 'scroll';
+     if (reduced.matches) {
+@@ -816,11 +841,12 @@
        return;
      }
  
@@ -724,7 +771,13 @@
        wrapper.classList.add('is-native');
        window.addEventListener('scroll', queueNativeScroll, { passive: true });
        window.addEventListener('resize', queueNativeScroll, { passive: true });
-@@ -845,6 +846,7 @@
+-      readNativeScroll();
++      nativeProgress = nativeTarget();
++      update(nativeProgress);
+       return;
+     }
+ 
+@@ -845,6 +871,7 @@
  
    setup();
    reduced.addEventListener('change', setup);
@@ -732,7 +785,7 @@
  }
  
  function initHorizontalDrag(el) {
-@@ -966,19 +968,15 @@
+@@ -966,19 +993,15 @@
      } finally {
        mapLoading = false;
      }
@@ -1016,7 +1069,7 @@
          const spiral = (time * (0.062 + (i % 4) * 0.008) + i * 0.38197) % 1;
          const petalX = 52 + ((i * 193) % 915) + Math.sin(spiral * 7 + i) * 46;
          const petalY = 215 + 435 * spiral;
-@@ -328,6 +337,7 @@
+@@ -328,9 +337,11 @@
  
    const media = matchMedia('(prefers-reduced-motion: reduce)');
    const pointer = matchMedia('(hover: hover) and (pointer: fine)');
@@ -1024,7 +1077,11 @@
    const section = host.closest('section');
    let visible = false;
    let scrollProgress = 0;
-@@ -342,6 +352,7 @@
++  let lastProgressChange = -Infinity;
+   let frame = 0;
+   let lastTime = 0;
+   let time = 0;
+@@ -342,6 +353,7 @@
    let parallaxX = 0;
    let parallaxY = 0;
    let paint;
@@ -1032,7 +1089,7 @@
    let requested = false;
  
    function requestFrame() {
-@@ -353,8 +364,10 @@
+@@ -353,8 +365,10 @@
      width = Math.round(rect.width);
      height = Math.round(rect.height);
      dpr = Math.min(window.devicePixelRatio || 1, width <= 680 ? 1.5 : 1.8);
@@ -1045,18 +1102,20 @@
      requestFrame();
    }
  
-@@ -362,6 +375,10 @@
+@@ -362,6 +376,12 @@
      frame = 0;
      if (!visible || !width || !height) return;
      const reduced = media.matches;
-+    if (touchLayout.matches && !reduced && lastTime && now - lastTime < 30) {
++    // Give scrolling priority over the idle leaf and petal animation.
++    const interval = now - lastProgressChange < 150 ? 15 : 30;
++    if (touchLayout.matches && !reduced && lastTime && now - lastTime < interval) {
 +      requestFrame();
 +      return;
 +    }
      if (!reduced) {
        if (lastTime) time += Math.min(48, now - lastTime) * 0.001;
        parallaxX += (aimX - parallaxX) * 0.056;
-@@ -413,6 +430,11 @@
+@@ -413,6 +433,11 @@
  
    new ResizeObserver(size).observe(host);
    media.addEventListener('change', requestFrame);
@@ -1068,7 +1127,7 @@
  
    section?.addEventListener(
      'pointermove',
-@@ -444,8 +466,8 @@
+@@ -444,8 +469,8 @@
      ];
      Promise.all(files.map(async (file) => [file, await loadImage(file)]))
        .then((entries) => {
@@ -1079,3 +1138,14 @@
          host.append(canvas);
          size();
        })
+@@ -467,7 +492,9 @@
+ 
+   return {
+     setProgress(value) {
+-      scrollProgress = clamp(value);
++      const next = clamp(value);
++      if (next !== scrollProgress) lastProgressChange = performance.now();
++      scrollProgress = next;
+       requestFrame();
+     },
+   };

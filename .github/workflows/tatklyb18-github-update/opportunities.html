@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Бизнес-возможности — Татарский деловой клуб Удмуртии</title>
+  <meta name="description" content="Деловая витрина возможностей Татарского делового клуба Удмуртии: поиск партнёров, поставщиков, подрядчиков, совместные проекты, помещения и предложения участников." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Бизнес-возможности — Татарский деловой клуб Удмуртии" />
+  <meta property="og:description" content="Находите партнёров, поставщиков и совместные деловые проекты внутри сообщества предпринимателей Удмуртии." />
+  <meta property="og:image" content="assets/transitions/entrepreneurs.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0E232A" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/club-features.css" />
+  <link rel="stylesheet" href="css/phone.css" />
+  <script src="js/transitionBoot.js"></script>
+</head>
+<body class="subpage opp-page">
+
+  <header class="site-header is-scrolled">
+    <div class="container header__row">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="Логотип клуба" class="brand__img" />
+        <span class="brand__text">
+          <span class="brand__name" data-opp-i18n="brandShort">Татарский деловой клуб</span>
+          <span class="brand__sub" data-opp-i18n="brandSub">Удмуртская Республика</span>
+        </span>
+      </a>
+
+      <nav class="header__nav">
+        <a href="index.html" data-opp-i18n="navHome">Главная</a>
+        <a href="entrepreneurs.html" data-opp-i18n="navBiz">Предприниматели</a>
+        <a href="opportunities.html" class="is-current" data-opp-i18n="navOpp">Возможности</a>
+        <a href="events.html" data-opp-i18n="navEvents">События</a>
+        <a href="merch.html" class="nav-merch-link"><span data-opp-i18n="navMerch">Мерч</span><span class="nav-cart-badge" data-cart-badge>0</span></a>
+      </nav>
+
+      <div class="header__actions">
+        <div class="lang-switch" role="group" aria-label="Переключение языка">
+          <button type="button" class="lang-switch__btn is-active" data-opp-lang="ru">РУС</button>
+          <button type="button" class="lang-switch__btn" data-opp-lang="tt">ТАТ</button>
+        </div>
+        <button type="button" class="btn btn--ghost btn--sm" id="toggleOppCmsBtn" style="display:none">⚙ CMS</button>
+        <a href="https://vk.com/tatklyb18" target="_blank" rel="noopener" class="btn btn--primary btn--sm header__vk-desktop" data-opp-i18n="navJoin">Вступить в ВК ↗</a>
+        <button type="button" class="burger" id="navBurger" aria-label="Открыть меню" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" inert>
+    <nav class="mobile-menu__items" aria-label="Основная навигация">
+      <a href="index.html" data-menu-page="home"><span class="mobile-menu__icon" aria-hidden="true"></span><span data-opp-i18n="navHome">Главная</span></a>
+      <a href="entrepreneurs.html" data-menu-page="people"><span class="mobile-menu__icon" aria-hidden="true"></span><span data-opp-i18n="navBiz">Предприниматели</span></a>
+      <a href="events.html" data-menu-page="events"><span class="mobile-menu__icon" aria-hidden="true"></span><span data-opp-i18n="navEvents">События</span></a>
+      <a href="merch.html" data-menu-page="merch"><span class="mobile-menu__icon" aria-hidden="true"></span><span data-opp-i18n="navMerch">Мерч</span><span class="nav-cart-badge" data-cart-badge>0</span></a>
+      <a href="opportunities.html" data-menu-page="opportunities" aria-current="page"><span class="mobile-menu__icon" aria-hidden="true"></span><span data-opp-i18n="navOpp">Возможности</span></a>
+    </nav>
+    <div class="mobile-menu__lang" role="group" aria-label="Переключение языка">
+      <button type="button" class="lang-switch__btn is-active" data-opp-lang="ru">РУС</button>
+      <button type="button" class="lang-switch__btn" data-opp-lang="tt">ТАТ</button>
+    </div>
+  </div>
+
+  <main>
+    <!-- Editorial Hero Showcase -->
+    <section class="subpage-hero opp-hero">
+      <img src="assets/ornaments/floral-medallion.svg" alt="" class="opp-hero__orn" aria-hidden="true" />
+      <div class="container">
+        <div class="opp-hero__grid">
+          <div>
+            <div class="section-index" data-opp-i18n="eyebrow">ДЕЛОВАЯ ВИТРИНА СООБЩЕСТВА · ТДК УДМУРТИИ</div>
+            <h1 class="section-title" data-opp-i18n="title">Бизнес-возможности</h1>
+            <p class="section-lead" data-opp-i18n="lead">Проверенные запросы, предложения и совместные проекты предпринимателей клуба. Выбирайте направление, изучайте условия и откликайтесь напрямую через ВКонтакте.</p>
+          </div>
+        </div>
+
+        <!-- Dedicated CMS Bar for Business Opportunities -->
+        <div class="cms-admin-bar" id="oppCmsBar">
+          <div class="cms-admin-bar__info">
+            <div class="cms-suite-nav" aria-label="Разделы CMS">
+              <a href="entrepreneurs.html" class="cms-suite-pill">Предприниматели</a>
+              <span class="cms-suite-pill is-current">Бизнес-возможности</span>
+              <a href="events.html" class="cms-suite-pill">События и таймеры</a>
+              <a href="merch.html" class="cms-suite-pill">Мерч</a>
+            </div>
+            <strong>CMS «Бизнес-возможности»</strong>
+            <span>Создавайте, публикуйте, закрепляйте и архивируйте объявления, управляйте категориями и привязывайте профили предпринимателей. Истёкшие объявления скрываются автоматически, но остаются здесь.</span>
+          </div>
+          <div class="cms-admin-bar__actions">
+            <button type="button" class="btn btn--primary btn--sm" id="cmsNewOppBtn">+ Новое объявление</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="cmsOppCatsBtn">🏷 Категории</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="cmsExportOppBtn">↓ Экспорт JSON</button>
+            <label class="btn btn--ghost btn--sm">
+              ↑ Импорт JSON
+              <input type="file" accept="application/json" id="cmsImportOppInput" hidden />
+            </label>
+            <button type="button" class="btn btn--ghost btn--sm" id="cmsResetOppBtn">Сбросить</button>
+          </div>
+        </div>
+
+        <!-- CMS Status Filter Strip (visible only in CMS mode) -->
+        <div class="opp-cms-status-bar" id="oppCmsStatusBar" style="display:none"></div>
+      </div>
+    </section>
+
+    <section class="section subpage-body">
+      <div class="container">
+        <!-- Joint Search & Multi-Facet Filters Panel -->
+        <div class="opp-filter-panel">
+          <div class="opp-filter-panel__top">
+            <div class="opp-search-wrap">
+              <span class="opp-search-wrap__ico" aria-hidden="true">⌕</span>
+              <input type="search" id="oppSearchInput" class="cms-input opp-search-input" placeholder="Поиск по заголовку, номеру БВ-..., описанию или компании..." />
+            </div>
+
+            <div class="opp-selects-row">
+              <select id="oppCityFilter" class="cms-input opp-select" aria-label="Город"></select>
+              <select id="oppIndustryFilter" class="cms-input opp-select" aria-label="Отрасль"></select>
+              <select id="oppCompanyFilter" class="cms-input opp-select" aria-label="Компания"></select>
+              <select id="oppSortSelect" class="cms-input opp-select" aria-label="Сортировка">
+                <option value="default">Рекомендуемый порядок</option>
+                <option value="newest">Сначала новые</option>
+                <option value="oldest">Сначала ранние</option>
+                <option value="urgent">Сначала срочные</option>
+                <option value="expiring">По сроку актуальности</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="opp-filter-panel__bottom">
+            <div class="opp-toggles-row">
+              <label class="opp-toggle-pill">
+                <input type="checkbox" id="oppOnlyActiveCheck" checked />
+                <span data-opp-i18n="onlyActive">Только актуальные</span>
+              </label>
+              <label class="opp-toggle-pill">
+                <input type="checkbox" id="oppOnlyFavsCheck" />
+                <span>★ <span data-opp-i18n="onlyFavorites">Только избранные</span></span>
+              </label>
+            </div>
+
+            <div class="opp-filter-meta">
+              <span class="opp-found-badge" id="oppFoundCount">Найдено: 0</span>
+              <button type="button" class="cms-mini-btn" id="oppResetFiltersBtn" data-opp-i18n="resetFilters">↺ Сбросить фильтры</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Showcase Cards Grid -->
+        <div class="opp-grid" id="oppGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/logo.png" alt="Логотип клуба" />
+            <div>
+              <strong>Татарский деловой клуб</strong>
+              <div class="brand__sub">Основан 25 мая 2023</div>
+            </div>
+          </div>
+          <p class="footer-motto">Бердәмлектә — көч. В единстве — сила.</p>
+          <p class="footer-official">Удмуртская региональная общественная организация по сохранению и развитию национальной татарской культуры «Татарский деловой клуб».</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Страницы</h4>
+          <div class="footer-links">
+            <a href="index.html">Главная</a>
+            <a href="entrepreneurs.html">Предприниматели</a>
+            <a href="opportunities.html">Бизнес-возможности</a>
+            <a href="events.html">События и календарь</a>
+            <a href="merch.html">Мерч клуба</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Контакты</h4>
+          <div class="footer-links">
+            <span>г. Ижевск, ул. Азина, д. 84</span>
+            <a href="tel:+79630649484">+7 (963) 064-94-84</a>
+            <a href="https://vk.com/tatklyb18" target="_blank" rel="noopener">vk.com/tatklyb18 ↗</a>
+          </div>
+        </div>
+
+        <div class="footer-qr-card">
+          <img src="assets/vk-qr.svg" alt="QR-код сообщества ВК" class="footer-qr-card__img" />
+          <div class="footer-qr-card__meta">
+            <strong>Наш ВКонтакте</strong>
+            <span>Официальный канал откликов и заявок клуба</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2023–2026 УРОО «Татарский деловой клуб» · Удмуртская Республика</span>
+        <a href="privacy.html" class="text-link" style="color:var(--brass-soft)">Политика конфиденциальности</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Smooth Quick-View Opportunity Drawer/Modal -->
+  <div class="cms-modal" id="oppQuickModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="cms-modal__backdrop" id="oppQuickBackdrop"></div>
+    <div class="cms-modal__panel cms-modal__panel--article">
+      <button type="button" class="drawer__close" id="oppQuickClose" aria-label="Закрыть">×</button>
+      <div id="oppQuickContent"></div>
+    </div>
+  </div>
+
+  <!-- CMS 4-Tab Opportunity Editor Modal -->
+  <div class="cms-modal" id="oppCmsModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="cms-modal__backdrop" id="oppCmsBackdrop"></div>
+    <div class="cms-modal__panel cms-modal__panel--wide">
+      <div class="cms-modal__head">
+        <div>
+          <h3 id="oppCmsModalTitle">Новое деловое предложение</h3>
+          <p class="cms-modal__sub">Все дополнительные поля опциональны — пустые блоки автоматически скрываются на странице объявления.</p>
+        </div>
+        <button type="button" class="drawer__close" id="oppCmsClose" style="position:static;margin:0">×</button>
+      </div>
+
+      <div class="cms-step-tabs" id="oppCmsTabs" role="tablist">
+        <button type="button" class="cms-step-tab is-active" data-opp-tab="main"><span>1</span> Основное и статус</button>
+        <button type="button" class="cms-step-tab" data-opp-tab="details"><span>2</span> Условия и медиа</button>
+        <button type="button" class="cms-step-tab" data-opp-tab="links"><span>3</span> Предприниматель</button>
+        <button type="button" class="cms-step-tab" data-opp-tab="tt"><span>4</span> Татарча (ТАТ)</button>
+      </div>
+
+      <form id="oppCmsForm" class="cms-form">
+        <!-- TAB 1: MAIN & STATUS -->
+        <div class="cms-tab-pane is-active" data-opp-pane="main">
+          <div class="cms-three-col">
+            <label class="cms-field">
+              <span class="cms-lbl-row">Номер <span class="cms-tip" tabindex="0" data-tip="Присваивается автоматически и используется в сообщении при отклике в ВК.">?</span></span>
+              <input name="code" class="cms-input" readonly />
+            </label>
+            <label class="cms-field">
+              <span>Статус</span>
+              <select name="status" class="cms-input">
+                <option value="published">Опубликовано</option>
+                <option value="draft">Черновик</option>
+                <option value="paused">Приостановлено</option>
+                <option value="completed">Предложение реализовано</option>
+                <option value="expired">Срок актуальности истёк</option>
+                <option value="archived">Архив</option>
+              </select>
+            </label>
+            <label class="cms-field">
+              <span>Категория *</span>
+              <select name="categoryId" id="oppCmsCatSelect" class="cms-input" required></select>
+            </label>
+          </div>
+
+          <label class="cms-field"><span>Заголовок предложения *</span><input name="title" class="cms-input" required placeholder="Например, Поиск поставщика мебельных комплектующих" /></label>
+          <label class="cms-field"><span>Краткое описание для карточки *</span><textarea name="summary" class="cms-input" rows="2" required placeholder="1–2 предложения о сути предложения"></textarea></label>
+
+          <div class="cms-checks-grid">
+            <label class="cms-check-pill"><input type="checkbox" name="isUrgent" /><span>🔥 Срочное предложение</span></label>
+            <label class="cms-check-pill"><input type="checkbox" name="isPinned" /><span>📌 Закрепить сверху</span></label>
+          </div>
+
+          <div class="cms-disclosure" id="oppMainExtraBox">
+            <button type="button" class="cms-disclosure__btn" data-disclosure-toggle="oppMainExtraBox">
+              <span>⚙ Срок актуальности, дата и порядок</span>
+              <span class="cms-disclosure__arrow">▾</span>
+            </button>
+            <div class="cms-disclosure__body">
+              <div class="cms-three-col">
+                <label class="cms-field"><span>Дата публикации</span><input type="date" name="publishedAt" class="cms-input" /></label>
+                <label class="cms-field">
+                  <span class="cms-lbl-row">Актуально до <span class="cms-tip" tabindex="0" data-tip="После этой даты объявление автоматически скроется с витрины, но сохранится в CMS.">?</span></span>
+                  <input type="date" name="expiresAt" class="cms-input" />
+                </label>
+                <label class="cms-field">
+                  <span class="cms-lbl-row">Порядок <span class="cms-tip" tabindex="0" data-tip="Чем меньше число, тем выше карточка в списке.">?</span></span>
+                  <input type="number" name="sortOrder" class="cms-input" value="50" min="1" max="999" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: OPTIONAL DETAILS & PHOTOS -->
+        <div class="cms-tab-pane" data-opp-pane="details">
+          <label class="cms-field"><span>Полное описание предложения</span><textarea name="description" class="cms-input" rows="4" placeholder="Подробно раскройте задачу и формат сотрудничества"></textarea></label>
+
+          <div class="cms-disclosure" id="oppCondExtraBox">
+            <button type="button" class="cms-disclosure__btn" data-disclosure-toggle="oppCondExtraBox">
+              <span>+ Доп. блоки: цель, требования, условия, бюджет, география</span>
+              <span class="cms-disclosure__arrow">▾</span>
+            </button>
+            <div class="cms-disclosure__body">
+              <div class="cms-two-col">
+                <label class="cms-field"><span>Цель сотрудничества</span><textarea name="goal" class="cms-input" rows="2" placeholder="Какой результат хотите получить"></textarea></label>
+                <label class="cms-field"><span>Требования к партнёру</span><textarea name="requirements" class="cms-input" rows="2" placeholder="Опыт, регион, формат работы"></textarea></label>
+              </div>
+              <div class="cms-two-col">
+                <label class="cms-field"><span>Условия сотрудничества</span><textarea name="terms" class="cms-input" rows="2" placeholder="График, договор, объём"></textarea></label>
+                <div class="cms-stack">
+                  <label class="cms-field"><span>Бюджет</span><input name="budget" class="cms-input" placeholder="Например, от 300 000 ₽ или по договорённости" /></label>
+                  <label class="cms-field"><span>География</span><input name="geography" class="cms-input" placeholder="Ижевск, Удмуртия, Поволжье" /></label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cms-fieldset">
+            <span class="cms-fieldset__lbl">Фотографии и материалы</span>
+            <div class="cms-gal-thumbs" id="oppCmsPhotoThumbs"></div>
+            <div class="cms-two-col" style="margin-top:8px">
+              <label class="cms-field"><span>Загрузить с устройства</span><input type="file" accept="image/*" multiple id="oppCmsPhotoFiles" class="cms-file" /></label>
+              <div class="cms-field">
+                <span>Или по ссылке</span>
+                <div style="display:flex;gap:8px">
+                  <input id="oppCmsPhotoUrlAdd" class="cms-input" placeholder="https://..." />
+                  <button type="button" class="cms-mini-btn" id="oppCmsPhotoUrlBtn">+ Добавить</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: LINK ENTREPRENEUR & COMPANY -->
+        <div class="cms-tab-pane" data-opp-pane="links">
+          <div class="cms-two-col">
+            <label class="cms-field">
+              <span class="cms-lbl-row">Предприниматель из каталога <span class="cms-tip" tabindex="0" data-tip="При выборе участника клик по его имени в объявлении откроет его профиль на сайте.">?</span></span>
+              <select name="personId" id="oppCmsPersonSelect" class="cms-input"></select>
+            </label>
+            <label class="cms-field">
+              <span>Компания из базы клуба</span>
+              <select name="companyId" id="oppCmsCompanySelect" class="cms-input"></select>
+            </label>
+          </div>
+          <div class="cms-two-col">
+            <label class="cms-field"><span>Имя (если нет в каталоге)</span><input name="personName" class="cms-input" placeholder="Имя Фамилия" /></label>
+            <label class="cms-field"><span>Компания (если нет в базе)</span><input name="companyName" class="cms-input" placeholder="ООО «...»" /></label>
+          </div>
+          <div class="cms-two-col">
+            <label class="cms-field"><span>Город *</span><input name="city" class="cms-input" required value="Ижевск" /></label>
+            <label class="cms-field">
+              <span>Отрасль бизнеса</span>
+              <select name="industryId" id="oppCmsIndustrySelect" class="cms-input"></select>
+            </label>
+          </div>
+        </div>
+
+        <!-- TAB 4: TATAR VERSION -->
+        <div class="cms-tab-pane" data-opp-pane="tt">
+          <label class="cms-field">
+            <span class="cms-lbl-row">Заголовок (ТАТ) <span class="cms-tip" tabindex="0" data-tip="Все поля на этой вкладке необязательны. Если оставить пустыми, покажется русская версия.">?</span></span>
+            <input name="titleTt" class="cms-input" placeholder="Тәкъдим исеме татарча" />
+          </label>
+          <label class="cms-field"><span>Краткое описание (ТАТ)</span><textarea name="summaryTt" class="cms-input" rows="2"></textarea></label>
+          <label class="cms-field"><span>Полное описание (ТАТ)</span><textarea name="descriptionTt" class="cms-input" rows="3"></textarea></label>
+          <div class="cms-disclosure" id="oppTtExtraBox">
+            <button type="button" class="cms-disclosure__btn" data-disclosure-toggle="oppTtExtraBox">
+              <span>+ Доп. поля на татарском (цель, требования, условия)</span>
+              <span class="cms-disclosure__arrow">▾</span>
+            </button>
+            <div class="cms-disclosure__body">
+              <div class="cms-two-col">
+                <label class="cms-field"><span>Цель сотрудничества (ТАТ)</span><input name="goalTt" class="cms-input" /></label>
+                <label class="cms-field"><span>Требования (ТАТ)</span><input name="requirementsTt" class="cms-input" /></label>
+              </div>
+              <div class="cms-two-col">
+                <label class="cms-field"><span>Условия (ТАТ)</span><input name="termsTt" class="cms-input" /></label>
+                <label class="cms-field"><span>География (ТАТ)</span><input name="geographyTt" class="cms-input" /></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cms-form__foot cms-form__foot--split">
+          <button type="button" class="btn btn--ghost" id="oppPreviewBeforePubBtn">👁 Предпросмотр перед публикацией</button>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn btn--ghost" id="oppSaveDraftBtn">Сохранить черновик</button>
+            <button type="submit" class="btn btn--primary btn--lg">Сохранить объявление ✓</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CMS Categories Manager Modal -->
+  <div class="cms-modal" id="oppCatsModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="cms-modal__backdrop" id="oppCatsBackdrop"></div>
+    <div class="cms-modal__panel">
+      <div class="cms-modal__head">
+        <h3>Категории доски «Бизнес-возможности»</h3>
+        <button type="button" class="drawer__close" id="oppCatsClose" style="position:static;margin:0">×</button>
+      </div>
+      <form id="oppAddCatForm" class="cms-form" style="margin-bottom:18px">
+        <div class="cms-three-col">
+          <label class="cms-field"><span>Название (РУС) *</span><input name="ru" class="cms-input" required placeholder="Напр. Ищу ментора" /></label>
+          <label class="cms-field"><span>Название (ТАТ)</span><input name="tt" class="cms-input" placeholder="Мәсәлән, Остаз эзлим" /></label>
+          <label class="cms-field"><span>Цвет акцента</span><input type="color" name="accent" class="cms-input" value="#2C8A98" style="height:44px;padding:4px" /></label>
+        </div>
+        <button type="submit" class="btn btn--primary btn--sm">+ Добавить категорию</button>
+      </form>
+      <div id="oppCatsList" class="opp-cats-list"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/opportunitiesPage.js"></script>
+</body>
+</html>

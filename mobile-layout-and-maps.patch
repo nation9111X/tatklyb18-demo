@@ -1912,7 +1912,7 @@
    </div>
  
 -  <script type="module" src="js/app.js"></script>
-+  <script type="module" src="js/app.js?v=20261214-flight4"></script>
++  <script type="module" src="js/app.js?v=20261214-flight5"></script>
 +  <script type="module" src="js/club.js?v=20261214-cms4"></script>
  </body>
  </html>
@@ -2857,7 +2857,7 @@
  }
  
  function initHorizontalDrag(el) {
-@@ -905,7 +821,41 @@
+@@ -905,7 +821,48 @@
  // =============================================================================
  // BOOTSTRAP
  // =============================================================================
@@ -2868,10 +2868,14 @@
 +
 +  const motion = matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)');
 +  let visible = false;
++  const repeatInterval = 3000;
 +  let timer;
++  let passStartedAt;
 +
 +  function startPass() {
-+    if (visible && !document.hidden && motion.matches) title.classList.add('is-shimmering');
++    if (!visible || document.hidden || !motion.matches) return;
++    passStartedAt = performance.now();
++    title.classList.add('is-shimmering');
 +  }
 +
 +  function sync() {
@@ -2883,7 +2887,10 @@
 +  lastLine.addEventListener('animationend', event => {
 +    if (event.animationName !== 'club-sheen') return;
 +    title.classList.remove('is-shimmering');
-+    if (visible && !document.hidden && motion.matches) timer = setTimeout(startPass, 3400);
++    if (visible && !document.hidden && motion.matches) {
++      const elapsed = performance.now() - passStartedAt;
++      timer = setTimeout(startPass, Math.max(0, repeatInterval - elapsed));
++    }
 +  });
 +  const observer = new IntersectionObserver(([entry]) => {
 +    visible = entry.intersectionRatio >= 0.6;
@@ -2899,7 +2906,7 @@
    const fromTransition = initPageTransitions();
    window.addEventListener('pageshow', renderHomeCountdown);
    window.addEventListener('storage', (e) => {
-@@ -925,7 +875,7 @@
+@@ -925,7 +882,7 @@
    });
  
    const heroStage = document.getElementById('hero3dStage');
@@ -2908,7 +2915,7 @@
      .then(({ initHero3D }) => initHero3D(heroStage))
      .catch(() => {
        if (heroStage && !heroStage.querySelector('img')) {
-@@ -949,7 +899,7 @@
+@@ -949,7 +906,7 @@
      if (phoneLayout.matches || map3D || mapLoading) return;
      mapLoading = true;
      try {
@@ -2917,7 +2924,7 @@
        if (phoneLayout.matches) return;
        map3D = initUdmurtiaMap3D(
          document.getElementById('map3dStage'),
-@@ -961,24 +911,27 @@
+@@ -961,24 +918,27 @@
            renderMapCities();
          }
        );
@@ -2957,7 +2964,7 @@
    liquidStage = initLiquidStage(document.getElementById('liquidStage'), {
      onZoom: (photos, idx) => openLightbox(photos, idx),
    });
-@@ -1036,62 +989,6 @@
+@@ -1036,62 +996,6 @@
      if (liquidStage) liquidStage.next();
    });
  

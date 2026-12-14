@@ -233,7 +233,7 @@
  /* -----------------------------------------------------------------------------
 --- /dev/null
 +++ b/css/club.css
-@@ -0,0 +1,258 @@
+@@ -0,0 +1,257 @@
 +/* Общие элементы и первый экран */
 +:root {--club-rule: #18495730; --club-green: #124957;}
 +:focus-visible {outline:3px solid #c17a31;outline-offset:4px}
@@ -253,7 +253,6 @@
 +.btn[data-join]:hover,#joinCopy:hover{background:#893764;color:white}
 +.roots-about{font-weight:500;display:inline-flex;gap:10px;align-items:center;color:var(--club-green);padding:10px 0}
 +.roots-about:hover{color:var(--berry)}
-+.hero__stage-wrap:before{content:'';position:absolute;inset:0;background:center/contain no-repeat url('../assets/ornaments/floral-medallion.svg');opacity:.085;pointer-events:none}
 +.hero__canvas-box{height:clamp(365px,58svh,630px)}
 +.hero__loading-bird{width:52%;mix-blend-mode:multiply}
 +.hero__bottom{margin-top:22px}
@@ -1626,7 +1625,7 @@
  
    <script defer src="vendor/gsap/gsap.min.js"></script>
    <script defer src="vendor/gsap/ScrollTrigger.min.js"></script>
-+  <link rel="stylesheet" href="css/club.css" />
++  <link rel="stylesheet" href="css/club.css?v=20261214-bird1" />
  </head>
  <body>
 -
@@ -1772,7 +1771,7 @@
    </div>
  
 -  <script type="module" src="js/app.js"></script>
-+  <script type="module" src="js/app.js?v=20261214-cms4"></script>
++  <script type="module" src="js/app.js?v=20261214-bird1"></script>
 +  <script type="module" src="js/club.js?v=20261214-cms4"></script>
  </body>
  </html>
@@ -2722,7 +2721,7 @@
  
    const heroStage = document.getElementById('hero3dStage');
 -  import('./hero3d.js')
-+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) import('./hero3d.js?v=20261214-cms4')
++  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) import('./hero3d.js?v=20261214-bird1')
      .then(({ initHero3D }) => initHero3D(heroStage))
      .catch(() => {
        if (heroStage && !heroStage.querySelector('img')) {
@@ -4588,7 +4587,20 @@
  
  function createSoftParticleTexture() {
    const size = 64;
-@@ -101,7 +101,7 @@
+@@ -92,16 +92,17 @@
+   try {
+     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+   } catch {
+-    return initHeroFallback(container, onInteraction);
++    return initHeroFallback(container);
+   }
+ 
+   const perf = getPerfProfile();
+-  renderer.setPixelRatio(perf.maxDpr);
+-  renderer.setSize(container.clientWidth || 680, container.clientHeight || 560);
++  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
++  const touchPointer = matchMedia('(hover: none), (pointer: coarse)');
++  const lowPower = perf.tier === 'low';
    renderer.toneMapping = THREE.ACESFilmicToneMapping;
    renderer.toneMappingExposure = 0.98;
    renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -4597,14 +4609,264 @@
    container.appendChild(renderer.domElement);
  
    const scene = new THREE.Scene();
-@@ -166,6 +166,7 @@
+@@ -161,34 +162,27 @@
+             mesh: f,
+             idx: i - 1,
+             baseRot: f.rotation.clone(),
+-            basePos: f.position.clone(),
+           });
          }
        }
        rig.add(root);
++      renderer.domElement.tabIndex = 0;
++      renderer.domElement.setAttribute('role', 'button');
++      renderer.domElement.setAttribute('aria-label', 'Птица клуба. Нажмите, чтобы она взмахнула крыльями.');
++      needsPaint = true;
++      requestFrame();
 +      requestAnimationFrame(() => poster?.remove());
      },
      undefined,
-     () => initHeroFallback(container, onInteraction)
+-    () => initHeroFallback(container, onInteraction)
++    () => {
++      destroy();
++      initHeroFallback(container);
++    }
+   );
+-
+-  // Delicate brass astrolabe rings
+-  const halo1 = new THREE.Mesh(
+-    new THREE.TorusGeometry(2.25, 0.008, 12, 140),
+-    new THREE.MeshStandardMaterial({ color: 0xd4a85c, metalness: 0.85, roughness: 0.22, transparent: true, opacity: 0.45 })
+-  );
+-  halo1.rotation.set(1.18, -0.32, 0);
+-  scene.add(halo1);
+-
+-  const halo2 = new THREE.Mesh(
+-    new THREE.TorusGeometry(2.55, 0.005, 10, 140),
+-    new THREE.MeshBasicMaterial({ color: 0x3ba5b5, transparent: true, opacity: 0.26 })
+-  );
+-  halo2.rotation.set(1.32, 0.42, 0);
+-  scene.add(halo2);
+ 
+   // Adaptive soft circular bokeh particles (scales cleanly on mobile / low-power devices)
+   const particleTex = createSoftParticleTexture();
+-  const particleCount = Math.max(90, Math.round(340 * perf.particleScale));
++  const particleCount = touchPointer.matches ? (lowPower ? 36 : 58) : Math.round(200 * perf.particleScale);
+   const pPos = new Float32Array(particleCount * 3);
+   const pCol = new Float32Array(particleCount * 3);
+   const pData = [];
+@@ -225,75 +219,121 @@
+   );
+ 
+   let targetMouseX = 0, targetMouseY = 0, mouseX = 0, mouseY = 0;
+-  let flapEnergy = 0;
+-  let isVisible = true;
++  let flapStart = -Infinity;
++  let visible = false;
+   let rafId = 0;
+-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+-
+-  function onPointerMove(e) {
++  let lastFrame = 0;
++  let time = 0;
++  let needsPaint = true;
++
++  function requestFrame() {
++    if (!rafId && visible && !document.hidden) rafId = requestAnimationFrame(animate);
++  }
++
++  function onPointerMove(event) {
++    if (touchPointer.matches || event.pointerType !== 'mouse') return;
+     const rect = container.getBoundingClientRect();
+     if (!rect.width || !rect.height) return;
+-    targetMouseX = Math.max(-1, Math.min(1, (e.clientX - (rect.left + rect.width / 2)) / (rect.width * 0.65)));
+-    targetMouseY = Math.max(-1, Math.min(1, (e.clientY - (rect.top + rect.height / 2)) / (rect.height * 0.65)));
++    targetMouseX = Math.max(-1, Math.min(1, (event.clientX - (rect.left + rect.width / 2)) / (rect.width * 0.65)));
++    targetMouseY = Math.max(-1, Math.min(1, (event.clientY - (rect.top + rect.height / 2)) / (rect.height * 0.65)));
+   }
+ 
+   function triggerFlap() {
+-    flapEnergy = 1.0;
+-    pData.forEach((p) => { p.burst = 0.6 + Math.random() * 1.0; });
++    if (!featherNodes.length || motionPreference.matches) return;
++    flapStart = performance.now();
++    pData.forEach(p => { p.burst = 0.4 + Math.random() * 0.65; });
++    needsPaint = true;
++    requestFrame();
+     if (typeof onInteraction === 'function') onInteraction();
++  }
++
++  function onKeyDown(event) {
++    if (event.key !== 'Enter' && event.key !== ' ') return;
++    event.preventDefault();
++    triggerFlap();
+   }
+ 
+   window.addEventListener('pointermove', onPointerMove, { passive: true });
+   renderer.domElement.addEventListener('click', triggerFlap);
+-
+-  const io = new IntersectionObserver((entries) => { isVisible = entries[0].isIntersecting; }, { threshold: 0.01 });
++  renderer.domElement.addEventListener('keydown', onKeyDown);
++
++  function syncVisibility() {
++    lastFrame = 0;
++    if (visible && !document.hidden) {
++      needsPaint = true;
++      requestFrame();
++    } else {
++      cancelAnimationFrame(rafId);
++      rafId = 0;
++    }
++  }
++
++  const io = new IntersectionObserver(([entry]) => {
++    visible = entry.isIntersecting;
++    syncVisibility();
++  }, { threshold: 0.01 });
+   io.observe(container);
++  document.addEventListener('visibilitychange', syncVisibility);
++  motionPreference.addEventListener('change', syncVisibility);
+ 
+   function onResize() {
+     const w = container.clientWidth, h = container.clientHeight;
+     if (!w || !h) return;
++    const touch = touchPointer.matches;
++    const budget = touch ? (lowPower ? 650_000 : 1_050_000) : 2_800_000;
++    const cap = lowPower ? 1.75 : 2.5;
++    const dpr = Math.min(window.devicePixelRatio || 1, cap, 3840 / Math.max(w, h), Math.sqrt(budget / (w * h)));
++    if (renderer.getPixelRatio() !== dpr) renderer.setPixelRatio(dpr);
++    renderer.setSize(w, h, false);
+     camera.aspect = w / h;
++    camera.position.z = perf.isMobile ? 7.1 : 6.2;
+     camera.updateProjectionMatrix();
+-    renderer.setSize(w, h);
+-  }
+-  window.addEventListener('resize', onResize);
+-
+-  const clock = new THREE.Clock();
+-
+-  function animate() {
+-    rafId = requestAnimationFrame(animate);
+-    if (!isVisible) return;
+-
+-    const t = clock.getElapsedTime();
+-    const motion = prefersReduced ? 0.18 : 1.0;
+-
+-    mouseX += (targetMouseX - mouseX) * 0.065;
+-    mouseY += (targetMouseY - mouseY) * 0.065;
+-    flapEnergy *= 0.935;
+-    const flapWave = Math.sin(flapEnergy * Math.PI * 2.4) * flapEnergy;
+-
+-    rig.position.y = Math.sin(t * 1.2) * 0.10 * motion;
+-    rig.rotation.y = -0.14 + mouseX * 0.42 + Math.sin(t * 0.55) * 0.08 * motion;
++    needsPaint = true;
++    requestFrame();
++  }
++  const resizeObserver = new ResizeObserver(onResize);
++  resizeObserver.observe(container);
++  onResize();
++
++  function animate(now) {
++    rafId = 0;
++    if (!visible || document.hidden) return;
++    const touch = touchPointer.matches;
++    const reduced = motionPreference.matches;
++    const flapTime = (now - flapStart) / 1000;
++    const flapping = !reduced && flapTime >= 0 && flapTime < 0.82;
++    const interval = touch && lowPower && !flapping ? 29 : 14;
++    if (!needsPaint && lastFrame && now - lastFrame < interval) {
++      requestFrame();
++      return;
++    }
++    const dt = lastFrame ? Math.min((now - lastFrame) / 1000, 0.05) : 1 / 60;
++    lastFrame = now;
++    needsPaint = false;
++    if (!reduced) time += dt;
++    const t = reduced ? 0 : time;
++    const response = 1 - Math.exp(-dt * 4);
++    mouseX += ((touch || reduced ? 0 : targetMouseX) - mouseX) * response;
++    mouseY += ((touch || reduced ? 0 : targetMouseY) - mouseY) * response;
++    const flapWave = flapping ? Math.sin(flapTime * Math.PI * 8) * (1 - flapTime / 0.82) : 0;
++    const sway = touch ? Math.sin(t * 0.94) : 0;
++
++    rig.position.x = sway * 0.19;
++    rig.position.y = Math.sin(t * 1.2) * 0.08;
++    rig.rotation.y = -0.14 + mouseX * 0.42 + (touch ? sway * 0.13 : Math.sin(t * 0.55) * 0.08);
+     rig.rotation.x = 0.04 + mouseY * 0.22;
+-    rig.rotation.z = -mouseX * 0.08 + flapWave * 0.12;
+-
+-    // Clean in-plane feather flutter ONLY (ZERO rotation.y twisting so feathers NEVER intersect or flip textures!)
++    rig.rotation.z = -mouseX * 0.08 - sway * 0.035 + flapWave * 0.085;
+     featherNodes.forEach(({ mesh, idx, baseRot }) => {
+-      const idle = Math.sin(t * 1.7 + idx * 0.55) * 0.018 * motion;
++      const idle = reduced ? 0 : Math.sin(t * 1.7 + idx * 0.55) * 0.018;
+       const hoverFan = (Math.abs(mouseX) + Math.abs(mouseY)) * 0.032;
+-      mesh.rotation.z = baseRot.z + idle + flapWave * (0.11 + idx * 0.014) + hoverFan * (idx - 2.5) * 0.025;
+-      mesh.rotation.y = baseRot.y;
++      mesh.rotation.z = baseRot.z + idle + flapWave * (0.17 + idx * 0.026) + hoverFan * (idx - 2.5) * 0.025;
+     });
+-
+-    halo1.rotation.z = t * 0.11 * motion;
+-    halo1.rotation.y = -0.32 + mouseX * 0.18;
+-    halo2.rotation.z = -t * 0.08 * motion;
+ 
+     const arr = pGeo.attributes.position.array;
+     for (let i = 0; i < particleCount; i++) {
+       const d = pData[i];
+-      d.angle += d.speed * 0.0055 * motion;
+-      d.burst *= 0.945;
++      if (!reduced) d.angle += d.speed * dt * 0.33;
++      d.burst *= Math.exp(-dt * 3.4);
+       const r = d.radius + d.burst * 1.25;
+       arr[i * 3] = Math.cos(d.angle) * r;
+       arr[i * 3 + 1] = d.yBase + Math.sin(t * 0.95 + i) * d.bob;
+@@ -302,27 +342,25 @@
+     pGeo.attributes.position.needsUpdate = true;
+ 
+     renderer.render(scene, camera);
+-  }
+-
+-  animate();
+-
+-  return {
+-    triggerFlap,
+-    destroy() {
+-      cancelAnimationFrame(rafId);
+-      io.disconnect();
+-      window.removeEventListener('pointermove', onPointerMove);
+-      window.removeEventListener('resize', onResize);
+-      pmrem.dispose();
+-      renderer.dispose();
+-    },
+-  };
++    if (!reduced) requestFrame();
++  }
++
++  function destroy() {
++    cancelAnimationFrame(rafId);
++    io.disconnect();
++    resizeObserver.disconnect();
++    document.removeEventListener('visibilitychange', syncVisibility);
++    window.removeEventListener('pointermove', onPointerMove);
++    motionPreference.removeEventListener('change', syncVisibility);
++    scene.environment?.dispose();
++    pmrem.dispose();
++    renderer.dispose();
++  }
++
++  return { triggerFlap, destroy };
+ }
+ 
+-function initHeroFallback(container, onInteraction) {
+-  container.innerHTML = `<div class="hero-fallback-bird" role="button" tabindex="0"><img src="assets/logo.png" alt="Логотип клуба" /></div>`;
+-  const el = container.querySelector('.hero-fallback-bird');
+-  const triggerFlap = () => { if (onInteraction) onInteraction(); };
+-  el.addEventListener('click', triggerFlap);
+-  return { triggerFlap };
++function initHeroFallback(container) {
++  container.innerHTML = `<img class="hero__loading-bird" src="assets/logo.png" alt="Логотип клуба" />`;
++  return { triggerFlap: () => {} };
+ }
 --- /dev/null
 +++ b/js/input.js
 @@ -0,0 +1,89 @@

@@ -132,6 +132,44 @@
  </body>
  </html>
 --- /dev/null
++++ b/assets/flight-wind.svg
+@@ -0,0 +1,35 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" fill="none" preserveAspectRatio="none">
++  <defs>
++    <linearGradient id="t" x1="0" x2="1" y1=".5" y2=".5">
++      <stop stop-color="#f8ffff" stop-opacity="0"/><stop offset=".18" stop-color="#61b2bc" stop-opacity=".14"/>
++      <stop offset=".29" stop-color="#fff" stop-opacity=".8"/><stop offset=".39" stop-color="#69c3bc" stop-opacity=".32"/>
++      <stop offset=".57" stop-color="#d7f2e7" stop-opacity=".1"/><stop offset=".77" stop-color="#6fbbc0" stop-opacity=".27"/>
++      <stop offset=".88" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#3c9097" stop-opacity=".36"/>
++    </linearGradient>
++    <linearGradient id="p">
++      <stop stop-color="#ffabb4" stop-opacity="0"/><stop offset=".25" stop-color="#f4b4ba" stop-opacity=".36"/>
++      <stop offset=".36" stop-color="#fff" stop-opacity=".66"/><stop offset=".5" stop-color="#ef8aa2" stop-opacity=".23"/>
++      <stop offset=".78" stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#e77d98" stop-opacity=".4"/>
++    </linearGradient>
++    <linearGradient id="g">
++      <stop stop-color="#d7b371" stop-opacity="0"/><stop offset=".2" stop-color="#d7b371"/><stop offset=".37" stop-color="#fff"/>
++      <stop offset=".46" stop-color="#eeb365"/><stop offset=".63" stop-color="#ffe2aa" stop-opacity=".2"/>
++      <stop offset=".82" stop-color="#dba85a"/><stop offset=".91" stop-color="#fff"/><stop offset="1" stop-color="#edac67"/>
++    </linearGradient>
++    <path id="a" d="M-25 572 C204 621 225 321 493 354 S792 307 1050 0"/>
++    <path id="b" d="M-25 449 C186 600 235 391 403 400 S741 561 1040 124"/>
++  </defs>
++  <path d="M-25 572 C204 621 225 321 493 354 S792 307 1050 0 L1050 179 C798 289 836 425 492 365 S237 599 -25 616Z" fill="url(#t)"/>
++  <path d="M-25 449 C186 600 235 391 403 400 S741 561 1040 124 L1040 168 C766 621 574 395 415 427 S212 655 -25 449Z" fill="url(#p)"/>
++  <g stroke-width="1.3">
++    <use href="#a" stroke="url(#g)"/><use href="#b" stroke="url(#g)"/>
++    <use href="#a" y="-24" stroke="url(#t)"/><use href="#a" y="12" stroke="url(#t)"/>
++    <use href="#b" y="13" stroke="url(#p)"/><use href="#b" y="-10" stroke="url(#p)"/>
++    <path d="M-25 657 C308 463 233 268 507 333 S762 548 1039 27" stroke="url(#t)"/>
++    <path d="M-25 622 C308 462 233 260 507 333 S762 598 1039 33" stroke="url(#t)"/>
++    <path d="M-25 586 C280 527 262 478 443 361 S793 468 1030 174" stroke="url(#g)" opacity=".64"/>
++  </g>
++  <g stroke="url(#g)" stroke-width="3.3" stroke-linecap="round" stroke-dasharray=".1 21">
++    <use href="#a" y="-10"/><use href="#b" y="22"/>
++  </g>
++</svg>
+--- /dev/null
 +++ b/assets/ornaments/price-tulip.svg
 @@ -0,0 +1,5 @@
 +<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="#28736e">
@@ -233,7 +271,7 @@
  /* -----------------------------------------------------------------------------
 --- /dev/null
 +++ b/css/club.css
-@@ -0,0 +1,257 @@
+@@ -0,0 +1,356 @@
 +/* Общие элементы и первый экран */
 +:root {--club-rule: #18495730; --club-green: #124957;}
 +:focus-visible {outline:3px solid #c17a31;outline-offset:4px}
@@ -491,6 +529,105 @@
 +
 +#merchPhotoPreview[hidden] { display: none; }
 +#merchPhotoPreview { max-height: 104px; object-fit: contain; border-radius: 8px; }
++
++/* Flight · confined to the first scene */
++#act-hero .hero__stage-wrap {isolation:isolate}
++#hero3dStage.has-flight::before {
++  content:"";
++  position:absolute;
++  pointer-events:none;
++  inset:-11% -31% -10% -38%;
++  z-index:-1;
++  background:url(../assets/flight-wind.svg) 50% 50% / 100% 100% no-repeat;
++  mask-image:linear-gradient(to right,transparent,#000 22%);
++  animation:flight-wind 10s ease-in-out infinite alternate;
++  transform-origin:55% 60%;
++}
++#hero3dStage.has-flight::after {
++  content:"";
++  position:absolute;
++  pointer-events:none;
++  z-index:-1;
++  left:20%;right:20%;bottom:-3%;height:10%;
++  background:radial-gradient(ellipse,#24575825,transparent 68%);
++  animation:flight-shadow 5.24s ease-in-out infinite;
++}
++#hero3dStage.has-flight canvas {touch-action:manipulation}
++.flight-note {
++  position:absolute;
++  display:none;
++  top:calc(100% + 15px);
++  align-items:center;
++  gap:.65em;
++  color:#345861;
++  font:500 13px/1.4 var(--font-sans);
++  letter-spacing:.01em;
++  pointer-events:none;
++  transition:opacity .32s ease;
++}
++[data-flight="bloom"] + .flight-note {opacity:0}
++.has-flight + .flight-note {display:flex;animation:flight-note .75s 2.3s backwards}
++.flight-note svg {width:18px;height:18px;color:#ac4c79}
++html:lang(ru) .flight-note .tt, html:lang(tt) .flight-note .ru {display:none}
++@keyframes flight-note {from {opacity:0;transform:translateY(6px)}}
++@keyframes flight-shadow {25%{transform:scaleX(.82);opacity:.68}75%{transform:scaleX(1.05);opacity:1}}
++@keyframes flight-wind {
++  from{transform:rotate(-4deg) scale(1.03) translateY(-2%)}
++  to{transform:rotate(5deg) scale(1.08) translateY(3%)}
++}
++@media(min-width:961px){
++  #act-hero .hero__stage-wrap {margin-bottom:28px}
++}
++@media(max-width:960px){
++  #act-hero .hero__stage-wrap {margin-bottom:34px}
++  #act-hero #hero3dStage {height:min(58vw,340px);max-height:none}
++  #hero3dStage.has-flight::before {inset:-9% -16% -2% -22%}
++  #hero3dStage.has-flight::after {left:27%;right:27%;bottom:0}
++  .flight-note {font-size:12px;top:calc(100% + 1px)}
++}
++@media(prefers-reduced-motion:reduce){
++  #hero3dStage.has-flight::before, #hero3dStage.has-flight::after,.has-flight + .flight-note {display:none}
++  #act-hero .hero__stage-wrap {margin-bottom:0}
++}
++
++/* A narrow sheen passes once, then rests between sweeps. */
++@supports (background-clip: text) or (-webkit-background-clip: text) {
++  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
++    #act-hero .hero__title em,
++    #act-unity .section-title,
++    #act-pillars .section-title,
++    #act-navigator .section-title {
++      --ink-base: #164e57;
++      --ink-edge: #187078;
++      --ink-glint: #996223;
++      background-image: linear-gradient(110deg,
++        var(--ink-base) 38%, var(--ink-edge) 46%, var(--ink-glint) 50%,
++        var(--ink-edge) 54%, var(--ink-base) 62%);
++      background-size: 300% 100%;
++      background-repeat: no-repeat;
++      -webkit-background-clip: text;
++      background-clip: text;
++      -webkit-text-fill-color: transparent;
++      animation: club-sheen 8s ease-in-out infinite;
++    }
++    #act-hero .hero__title em {
++      padding: .14em .11em .24em;
++      margin: -.08em -.11em -.24em;
++      animation-delay: 1.15s;
++    }
++    #act-unity .section-title { animation-delay: -2s; }
++    #act-pillars .section-title, #act-navigator .section-title {
++      --ink-base: #fff5e6;
++      --ink-edge: #92e3df;
++      --ink-glint: #ffd18a;
++      animation-delay: -1s;
++    }
++    @keyframes club-sheen {
++      0% { background-position: 100% 50%; }
++      43%, 100% { background-position: 0% 50%; }
++    }
++  }
++}
 --- a/css/phone.css
 +++ b/css/phone.css
 @@ -210,7 +210,6 @@
@@ -1625,7 +1762,7 @@
  
    <script defer src="vendor/gsap/gsap.min.js"></script>
    <script defer src="vendor/gsap/ScrollTrigger.min.js"></script>
-+  <link rel="stylesheet" href="css/club.css?v=20261214-bird1" />
++  <link rel="stylesheet" href="css/club.css?v=20261214-flight2" />
  </head>
  <body>
 -
@@ -1654,7 +1791,7 @@
          <button type="button" class="burger" id="navBurger" aria-label="Открыть меню" aria-controls="mobileMenu" aria-expanded="false">
            <span></span><span></span>
          </button>
-@@ -133,19 +123,15 @@
+@@ -133,30 +123,34 @@
  
        <div class="container hero__grid">
          <div class="hero__copy">
@@ -1680,7 +1817,14 @@
            </div>
          </div>
  
-@@ -156,7 +142,11 @@
+         <div class="hero__stage-wrap">
+           <div class="hero__canvas-box" id="hero3dStage" aria-label="Скульптурная 3D-птица клуба"><img class="hero__loading-bird" src="assets/logo.png" alt="" /></div>
++          <span class="flight-note" aria-hidden="true">
++            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 3Q11 12 19 13Q11 14 10 23Q9 14 1 13Q9 12 10 3M19 0Q19.5 5 24 5Q19.5 6 19 10Q18.5 6 14 5Q18.5 5 19 0"/></svg>
++            <span class="ru">Нажмите на птицу</span><span class="tt">Кошка басыгыз</span>
++          </span>
+         </div>
+       </div>
  
        <div class="container hero__bottom">
          <div class="hero__facts">
@@ -1693,7 +1837,7 @@
          </div>
        </div>
      </section>
-@@ -198,7 +188,7 @@
+@@ -198,7 +192,7 @@
            <div class="unity-stage" data-reveal data-perch>
              <div class="unity-stage__bar">
                <div class="mode-toggle" role="group" aria-label="Сравнение работы в одиночку и в клубе">
@@ -1702,7 +1846,7 @@
                  <button type="button" class="mode-toggle__btn is-active" data-unity-mode="club" aria-pressed="true" data-i18n="unity.modeClub">Вместе в клубе</button>
                </div>
                <span class="brand__sub" data-i18n="unity.graphBadge">24 узла · наведите на сферу</span>
-@@ -338,7 +328,7 @@
+@@ -338,7 +332,7 @@
              <div class="vk-perks-grid" id="vkPerksGrid"></div>
  
              <div class="vk-portal-cta-row">
@@ -1711,7 +1855,7 @@
                  <span data-i18n="vkPortal.ctaPrimary">Перейти и подписаться во ВКонтакте</span> ↗
                </a>
              </div>
-@@ -391,38 +381,13 @@
+@@ -391,38 +385,13 @@
      <section class="section section--dark door-section" id="act-navigator" data-act="8">
        <canvas class="ornament-bg" id="navigatorOrnamentCanvas" aria-hidden="true"></canvas>
        <div class="container">
@@ -1757,7 +1901,7 @@
          </div>
        </div>
      </section>
-@@ -460,7 +425,7 @@
+@@ -460,7 +429,7 @@
            <div class="footer-links">
              <span data-i18n="footer.address">г. Ижевск, ул. Азина, д. 84</span>
              <a href="tel:+79630649484">+7 (963) 064-94-84</a>
@@ -1766,12 +1910,12 @@
            </div>
          </div>
  
-@@ -492,6 +457,7 @@
+@@ -492,6 +461,7 @@
      </div>
    </div>
  
 -  <script type="module" src="js/app.js"></script>
-+  <script type="module" src="js/app.js?v=20261214-bird1"></script>
++  <script type="module" src="js/app.js?v=20261214-flight2"></script>
 +  <script type="module" src="js/club.js?v=20261214-cms4"></script>
  </body>
  </html>
@@ -2721,7 +2865,7 @@
  
    const heroStage = document.getElementById('hero3dStage');
 -  import('./hero3d.js')
-+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) import('./hero3d.js?v=20261214-bird1')
++  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) import('./hero3d.js?v=20261214-flight2')
      .then(({ initHero3D }) => initHero3D(heroStage))
      .catch(() => {
        if (heroStage && !heroStage.querySelector('img')) {
@@ -4560,6 +4704,241 @@
    });
  
 --- /dev/null
++++ b/js/flight.js
+@@ -0,0 +1,232 @@
++// Sample the front of the actual glTF once. The depth buffer keeps the ink
++// and overlapping feathers visible without a second WebGL render target.
++function birdSurface(root, size) {
++  const depth = new Float32Array(size * size).fill(-Infinity);
++  const colors = new Uint32Array(size * size);
++  const scale = size / 3.6;
++  root.updateMatrixWorld(true);
++  root.traverse(mesh => {
++    if (!mesh.isMesh) return;
++    const {index, attributes} = mesh.geometry;
++    const xyz = attributes.position;
++    const v = new xyz.array.constructor(xyz.count * 3);
++    const m = mesh.matrixWorld.elements;
++    for (let i = 0; i < xyz.count; i++) {
++      const x = xyz.getX(i), y = xyz.getY(i), z = xyz.getZ(i);
++      for (let j = 0; j < 3; j++) {
++        const val = m[j]*x + m[j+4]*y + m[j+8]*z + m[j+12];
++        v[3*i+j] = j === 2 ? val : val * scale + size / 2;
++      }
++    }
++    const ink = mesh.material.color.getHex();
++    for (let i = 0; i < (index?.count ?? xyz.count); i += 3) {
++      const a = 3*(index ? index.getX(i) : i);
++      const b = 3*(index ? index.getX(i+1) : i+1);
++      const c = 3*(index ? index.getX(i+2) : i+2);
++      const ax=v[a], ay=v[a+1], bx=v[b], by=v[b+1], cx=v[c], cy=v[c+1];
++      const det=(bx-ax)*(cy-ay)-(cx-ax)*(by-ay);
++      if (Math.abs(det)<0.00001) continue;
++      const left = Math.ceil(Math.min(ax,bx,cx)), right = Math.max(ax,bx,cx);
++      const bottom = Math.ceil(Math.min(ay,by,cy)), top = Math.max(ay,by,cy);
++      for (let y=bottom; y<=top; y++) for (let x=left; x<=right; x++) {
++        const s=((x-ax)*(cy-ay)-(y-ay)*(cx-ax))/det;
++        const u=((y-ay)*(bx-ax)-(x-ax)*(by-ay))/det;
++        if (s<0 || u<0 || s+u>1) continue;
++        const z=v[a+2]*(1-s-u)+s*v[b+2]+u*v[c+2];
++        const k=y*size+x;
++        if (z>depth[k]) { depth[k]=z; colors[k]=ink; }
++      }
++    }
++  });
++  const samples = [];
++  for(let i=0;i<depth.length;i++) if (colors[i]) samples.push(i);
++  if (!samples.length) throw Error('Empty bird silhouette');
++  return () => {
++    const k=samples[Math.floor(Math.random()*samples.length)];
++    return [(k%size-size/2+Math.random()-.5)/scale,
++      (Math.floor(k/size)-size/2+Math.random()-.5)/scale, depth[k], colors[k]];
++  };
++}
++
++// A mirrored tulip with folded petals, a gilt centre and curled leaves.
++// This little stencil is discarded once the target vertices are built.
++function tulipSurface(size) {
++  const c=document.createElement('canvas');
++  c.width=c.height=size;
++  const g=c.getContext('2d',{willReadFrequently:true});
++  g.scale(size/320,size/320);
++  g.translate(160,0);
++  const gold='#ce8b35';
++  function paint(path, colors, line=0) {
++    const p=new Path2D(path);
++    let fill=colors;
++    if(Array.isArray(colors)){
++      fill=g.createLinearGradient(0,0,0,320);
++      colors.forEach(([stop,color])=>fill.addColorStop(stop,color));
++    }
++    if(line){g.lineWidth=line;g.strokeStyle=fill;g.stroke(p);}
++    else {g.fillStyle=fill;g.fill(p);}
++  }
++  const petal=[[0,'#ffb4ad'],[.27,'#f05a83'],[.51,'#912255']];
++  const green=[[.5,'#20878e'],[.75,'#0e626e'],[1,'#48bdaf']];
++  paint('M0 16 C-8 43 -56 80 0 135 C56 80 8 43 0 16',petal);
++  paint('M0 42 Q-13 76 0 102 Q13 76 0 42',gold);
++  paint('M0 154 L0 286',green,7);
++  for (const sign of [-1,1]) {
++    g.save();
++    g.scale(sign,1);
++    paint('M3 158 C7 112 58 100 48 48 C101 84 54 150 3 158',[[.15,'#ed346a'],[.45,'#ad2968']]);
++    paint('M8 163 C98 127 49 67 132 81 C87 92 116 156 8 163',petal);
++    paint('M18 162 C73 150 86 122 95 102',gold,3.8);
++    paint('M4 203 C16 154 84 185 107 141 C105 193 35 175 4 203',green);
++    paint('M3 285 C16 206 115 251 144 166 C147 276 31 246 3 285',green);
++    paint('M12 285 C39 249 101 282 121 239 C122 289 44 259 12 285','#278e8c');
++    paint('M5 245 C26 181 86 183 78 212 C74 227 47 225 56 210 C60 204 68 208 67 214 C79 194 29 192 5 245',green);
++    paint('M15 265 Q48 238 92 237',gold,3.5);
++    g.restore();
++  }
++  paint('M0 276 L10 289 L0 303 L-10 289Z',gold);
++  const data=g.getImageData(0,0,size,size).data;
++  const samples=[];
++  for(let i=0;i<data.length;i+=4) if (data[i+3]>125) samples.push(i/4);
++  if (!samples.length) throw Error('Empty tulip silhouette');
++  return () => {
++    const k=samples[Math.floor(Math.random()*samples.length)];
++    const x=(k%size+Math.random())/size-.5;
++    const y=.5-(Math.floor(k/size)+Math.random())/size;
++    return [x*3.4,y*3.4,.15*Math.cos(x*7)+.09*Math.random(),
++      (data[4*k]<<16)|(data[4*k+1]<<8)|data[4*k+2]];
++  };
++}
++
++const vertexShader = `
++  uniform float morph, sweep, entry, clockTime, pixelSize;
++  attribute vec3 bloom, ink, silk, seed;
++  varying vec4 tint;
++  varying float shine;
++  void main() {
++    float q = smoothstep(seed.x*.075, .925+seed.x*.075, morph);
++    float fly = sin(3.141593*q);
++    vec3 p = mix(position,bloom,q);
++    float strand = ink.r > ink.g ? 0. : (ink.g > .48 ? 1. : 2.);
++    float radius = .14+1.63*sqrt(seed.z);
++    float phase = strand*2.0944+radius*2.3+seed.y*.25;
++    float angle = phase+2.6*q;
++    vec3 spiral=vec3(cos(angle)*radius, sin(angle)*radius, .51*sin(phase)+.12*seed.x);
++    p = mix(p,spiral,fly*.985);
++    p.y += q*.026*sin(clockTime*2.+seed.z*5.+p.x);
++    float e = smoothstep(.0,.79+.21*seed.z, entry);
++    float u=seed.x*2.-1.;
++    float wave = 2.0944*strand + u*2.7 + e*4.;
++    vec3 wind = vec3(u*1.72,.69*sin(wave)+u*.62+.16*(seed.y-.5),cos(wave)*.62);
++    p = mix(p,wind,e);
++    vec4 world = modelMatrix*vec4(p,1.);
++    float edge = world.y+.32*world.x+.09*sin(4.*world.x)-sweep;
++    float spark = pow(max(0.,sin(seed.z*230.+clockTime*4.)),12.);
++    float flicker = .74+.26*sin(clockTime*2.7+seed.x*120.);
++    float alpha = smoothstep(-.07,.15,edge);
++    vec3 col = mix(ink,silk,q)*(.72+seed.x*.45);
++    float hot = max(1.-smoothstep(.0,.18,abs(edge)),spark*.45);
++    col = mix(col,vec3(1.,.72,.24),hot);
++    shine = step(.976,seed.y)*spark;
++    tint = vec4(mix(col,vec3(1.),shine),alpha*flicker*(1.-e*.44));
++    vec4 mv = viewMatrix*world;
++    gl_Position = projectionMatrix*mv;
++    gl_PointSize = pixelSize*(.57+.83*seed.y+shine*2.6+hot*.27)*6./(-mv.z);
++  }
++`;
++const fragmentShader = `
++  varying vec4 tint;
++  varying float shine;
++  void main(){
++    vec2 p=abs(gl_PointCoord*2.-1.);
++    float core=1.-smoothstep(.42,1.,length(p));
++    float star=max(0.,1.-pow(p.x*p.y*52.,.65))*(1.-max(p.x,p.y));
++    gl_FragColor=vec4(tint.rgb,tint.a*mix(core,star,shine));
++  }
++`;
++
++export function createFlight(THREE, root, rig, count) {
++  const sampleBird=birdSurface(root,256);
++  const sampleBloom=tulipSurface(320);
++  const geometry=new THREE.BufferGeometry();
++  const positions=new Float32Array(count*3), targets=new Float32Array(count*3);
++  const colors=new Uint8Array(count*3), petals=new Uint8Array(count*3), seeds=new Uint8Array(count*3);
++  for(let i=0;i<count;i++) {
++    const b=sampleBird(), t=sampleBloom();
++    for(let j=0;j<3;j++){
++      const n=3*i+j;
++      positions[n]=b[j]; targets[n]=t[j];
++      colors[n]=b[3]>>((2-j)*8); petals[n]=t[3]>>((2-j)*8);
++      seeds[n]=Math.random()*256;
++    }
++  }
++  geometry.setAttribute('position',new THREE.BufferAttribute(positions,3));
++  geometry.setAttribute('bloom',new THREE.BufferAttribute(targets,3));
++  geometry.setAttribute('ink',new THREE.BufferAttribute(colors,3,true));
++  geometry.setAttribute('silk',new THREE.BufferAttribute(petals,3,true));
++  geometry.setAttribute('seed',new THREE.BufferAttribute(seeds,3,true));
++  const uniforms = {sweep:{value:-2.5},morph:{value:0},entry:{value:1},clockTime:{value:0},pixelSize:{value:1}};
++  const material=new THREE.ShaderMaterial({uniforms,vertexShader,fragmentShader,
++    transparent:true,depthWrite:false,depthTest:false});
++  const cloud=new THREE.Points(geometry,material);
++  cloud.frustumCulled=false;
++  cloud.renderOrder=5;
++  rig.add(cloud);
++
++  // The cut on the glazed model and the sparkling edge use the same world coordinates.
++  root.traverse(obj=>{
++    if(!obj.isMesh) return;
++    obj.material.onBeforeCompile=shader=>{
++      shader.uniforms.flightEdge=uniforms.sweep;
++      shader.vertexShader='varying vec2 flightXY;\n'+shader.vertexShader.replace(
++        '#include <project_vertex>', '#include <project_vertex>\nflightXY=(modelMatrix*vec4(transformed,1.)).xy;');
++      shader.fragmentShader='varying vec2 flightXY; uniform float flightEdge;\n'+shader.fragmentShader
++        .replace('#include <clipping_planes_fragment>',`
++          #include <clipping_planes_fragment>
++          float gap=flightEdge-flightXY.y-.32*flightXY.x-.09*sin(4.*flightXY.x);
++          if(gap<0.) discard;
++        `).replace('#include <opaque_fragment>',`
++          outgoingLight += vec3(1.65,.79,.24)*(1.-smoothstep(0.,.11,gap));
++          #include <opaque_fragment>
++        `);
++    };
++  });
++
++  const ease=(start,end,t)=>THREE.MathUtils.smoothstep(t,start,end);
++  let mode='arrive', elapsed=0, pending=false;
++  return {
++    play(){
++      if(mode==='arrive') {pending=true; return;}
++      if(mode==='bloom') return;
++      mode='bloom';
++      elapsed=0;
++    },
++    update(dt,reduced,time,height){
++      elapsed+=dt;
++      if(reduced || elapsed >= (mode==='arrive'?2.35:5.48)) {
++        mode=pending && !reduced ? 'bloom' : 'rest';
++        pending=false;
++        elapsed=0;
++      }
++      const t=elapsed;
++      let solid=1, morph=0, entry=0;
++      if(mode==='arrive'){
++        entry=1-ease(-.12,1.43,t);
++        solid=ease(1.18,2.35,t);
++      }else if(mode==='bloom'){
++        solid=1-ease(.25,1.05,t)+ease(4.42,5.48,t);
++        morph=ease(.92,2.04,t)-ease(3.55,4.63,t);
++      }
++      root.visible=solid>0;
++      cloud.visible=solid<1;
++      uniforms.sweep.value=solid*4.6-2.3;
++      uniforms.morph.value=morph;
++      uniforms.entry.value=entry;
++      uniforms.clockTime.value=time;
++      uniforms.pixelSize.value=Math.max(2,height*.89/Math.sqrt(count));
++      return {solid,morph,entry,mode};
++    },
++    dispose(){rig.remove(cloud);geometry.dispose();material.dispose();}
++  };
++}
+--- /dev/null
 +++ b/js/guard.js
 @@ -0,0 +1,14 @@
 +// Загружается до отрисовки страниц. Резервное изображение не перезапускает цикл загрузки.
@@ -4578,7 +4957,16 @@
 +},true);
 --- a/js/hero3d.js
 +++ b/js/hero3d.js
-@@ -8,7 +8,7 @@
+@@ -1,14 +1,15 @@
++import { createFlight } from './flight.js';
+ // =============================================================================
+ // ACT 0: Hero 3D Mascot Bird (Official Blender glTF: tatclub-symbols/glb/bird.glb)
+ // Bright studio lighting (PMREM RoomEnvironment + Hemisphere + 3-point key/rim)
+ // so turquoise & berry-pink feathers pop vibrantly, with independent spring
+-// animation on Bird_Feather_01..06 and 415 soft circular bokeh particles!
++// animation on Bird_Feather_01..06 and an interactive particle bloom.
+ // =============================================================================
+ 
  import * as THREE from '../vendor/three/build/three.module.min.js';
  import { GLTFLoader } from '../vendor/three/addons/loaders/GLTFLoader.js';
  import { RoomEnvironment } from '../vendor/three/addons/environments/RoomEnvironment.js';
@@ -4587,7 +4975,7 @@
  
  function createSoftParticleTexture() {
    const size = 64;
-@@ -92,16 +92,17 @@
+@@ -92,16 +93,17 @@
    try {
      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
    } catch {
@@ -4609,7 +4997,15 @@
    container.appendChild(renderer.domElement);
  
    const scene = new THREE.Scene();
-@@ -161,34 +162,27 @@
+@@ -138,6 +140,7 @@
+ 
+   const featherNodes = [];
+   const loader = new GLTFLoader();
++  let flight = null;
+ 
+   loader.load(
+     'assets/models/tatclub-symbols/glb/bird.glb',
+@@ -161,34 +164,34 @@
              mesh: f,
              idx: i - 1,
              baseRot: f.rotation.clone(),
@@ -4618,12 +5014,19 @@
          }
        }
        rig.add(root);
++      try {
++        flight = createFlight(THREE, root, rig, lowPower ? 5600 : touchPointer.matches ? 9200 : 22500);
++        container.classList.add('has-flight');
++      } catch (error) {
++        console.warn('Using the original 3D bird', error);
++      }
 +      renderer.domElement.tabIndex = 0;
 +      renderer.domElement.setAttribute('role', 'button');
 +      renderer.domElement.setAttribute('aria-label', 'Птица клуба. Нажмите, чтобы она взмахнула крыльями.');
++      if (flight) renderer.domElement.setAttribute('aria-label', document.documentElement.lang === 'tt'
++        ? 'Кошны лаләгә әйләндерү' : 'Превратить птицу в тюльпан');
 +      needsPaint = true;
 +      requestFrame();
-+      requestAnimationFrame(() => poster?.remove());
      },
      undefined,
 -    () => initHeroFallback(container, onInteraction)
@@ -4651,11 +5054,17 @@
    // Adaptive soft circular bokeh particles (scales cleanly on mobile / low-power devices)
    const particleTex = createSoftParticleTexture();
 -  const particleCount = Math.max(90, Math.round(340 * perf.particleScale));
-+  const particleCount = touchPointer.matches ? (lowPower ? 36 : 58) : Math.round(200 * perf.particleScale);
++  const particleCount = touchPointer.matches ? (lowPower ? 18 : 30) : Math.round(86 * perf.particleScale);
    const pPos = new Float32Array(particleCount * 3);
    const pCol = new Float32Array(particleCount * 3);
    const pData = [];
-@@ -225,75 +219,121 @@
+@@ -220,80 +223,138 @@
+   scene.add(
+     new THREE.Points(
+       pGeo,
+-      new THREE.PointsMaterial({ size: 0.14, map: particleTex, vertexColors: true, transparent: true, opacity: 0.88, depthWrite: false, alphaTest: 0.01 })
++      new THREE.PointsMaterial({ size: 0.12, map: particleTex, vertexColors: true, transparent: true, opacity: 0.88, depthWrite: false, alphaTest: 0.01 })
+     )
    );
  
    let targetMouseX = 0, targetMouseY = 0, mouseX = 0, mouseY = 0;
@@ -4667,7 +5076,7 @@
 -  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 -
 -  function onPointerMove(e) {
-+  let lastFrame = 0;
++  let lastFrame = 0, lastFlightTime = 0;
 +  let time = 0;
 +  let needsPaint = true;
 +
@@ -4690,6 +5099,7 @@
 -    pData.forEach((p) => { p.burst = 0.6 + Math.random() * 1.0; });
 +    if (!featherNodes.length || motionPreference.matches) return;
 +    flapStart = performance.now();
++    flight?.play();
 +    pData.forEach(p => { p.burst = 0.4 + Math.random() * 0.65; });
 +    needsPaint = true;
 +    requestFrame();
@@ -4709,7 +5119,7 @@
 +  renderer.domElement.addEventListener('keydown', onKeyDown);
 +
 +  function syncVisibility() {
-+    lastFrame = 0;
++    lastFrame = lastFlightTime = 0;
 +    if (visible && !document.hidden) {
 +      needsPaint = true;
 +      requestFrame();
@@ -4789,7 +5199,15 @@
 +    const flapWave = flapping ? Math.sin(flapTime * Math.PI * 8) * (1 - flapTime / 0.82) : 0;
 +    const sway = touch ? Math.sin(t * 0.94) : 0;
 +
-+    rig.position.x = sway * 0.19;
++    const state = flight?.update(lastFlightTime ? Math.min((now-lastFlightTime)/1000, .1) : 0, reduced, t, renderer.domElement.height);
++    lastFlightTime = now;
++    if (state && container.dataset.flight !== state.mode) container.dataset.flight = state.mode;
++    const solid = state?.solid ?? 1;
++    const bloom = state?.morph ?? 0;
++    const entry = state?.entry ?? 0;
++    const scale = Math.min(1,camera.aspect * (camera.position.z * .59) / 3.86);
++    rig.scale.setScalar(scale * (1 - .13*Math.sin(bloom*Math.PI) - .07*entry));
++    rig.position.x = sway * 0.19 * scale * solid;
 +    rig.position.y = Math.sin(t * 1.2) * 0.08;
 +    rig.rotation.y = -0.14 + mouseX * 0.42 + (touch ? sway * 0.13 : Math.sin(t * 0.55) * 0.08);
      rig.rotation.x = 0.04 + mouseY * 0.22;
@@ -4797,13 +5215,16 @@
 -
 -    // Clean in-plane feather flutter ONLY (ZERO rotation.y twisting so feathers NEVER intersect or flip textures!)
 +    rig.rotation.z = -mouseX * 0.08 - sway * 0.035 + flapWave * 0.085;
++    rig.rotation.y = rig.rotation.y * (1-bloom) + .13*bloom*Math.sin(t*2) - entry*.58;
++    rig.rotation.x *= 1-bloom;
++    rig.rotation.z = rig.rotation.z * (1-bloom) + entry*.24;
      featherNodes.forEach(({ mesh, idx, baseRot }) => {
 -      const idle = Math.sin(t * 1.7 + idx * 0.55) * 0.018 * motion;
 +      const idle = reduced ? 0 : Math.sin(t * 1.7 + idx * 0.55) * 0.018;
        const hoverFan = (Math.abs(mouseX) + Math.abs(mouseY)) * 0.032;
 -      mesh.rotation.z = baseRot.z + idle + flapWave * (0.11 + idx * 0.014) + hoverFan * (idx - 2.5) * 0.025;
 -      mesh.rotation.y = baseRot.y;
-+      mesh.rotation.z = baseRot.z + idle + flapWave * (0.17 + idx * 0.026) + hoverFan * (idx - 2.5) * 0.025;
++      mesh.rotation.z = baseRot.z + solid * (idle + flapWave * (0.17 + idx * 0.026) + hoverFan * (idx - 2.5) * 0.025);
      });
 -
 -    halo1.rotation.z = t * 0.11 * motion;
@@ -4820,7 +5241,7 @@
        const r = d.radius + d.burst * 1.25;
        arr[i * 3] = Math.cos(d.angle) * r;
        arr[i * 3 + 1] = d.yBase + Math.sin(t * 0.95 + i) * d.bob;
-@@ -302,27 +342,25 @@
+@@ -302,27 +363,31 @@
      pGeo.attributes.position.needsUpdate = true;
  
      renderer.render(scene, camera);
@@ -4839,6 +5260,7 @@
 -      renderer.dispose();
 -    },
 -  };
++    if (poster?.isConnected && featherNodes.length) poster.remove();
 +    if (!reduced) requestFrame();
 +  }
 +
@@ -4849,6 +5271,11 @@
 +    document.removeEventListener('visibilitychange', syncVisibility);
 +    window.removeEventListener('pointermove', onPointerMove);
 +    motionPreference.removeEventListener('change', syncVisibility);
++    renderer.domElement.removeEventListener('keydown', onKeyDown);
++    renderer.domElement.removeEventListener('click', triggerFlap);
++    delete container.dataset.flight;
++    flight?.dispose();
++    container.classList.remove('has-flight');
 +    scene.environment?.dispose();
 +    pmrem.dispose();
 +    renderer.dispose();

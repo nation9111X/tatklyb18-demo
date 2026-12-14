@@ -18,6 +18,20 @@
  </head>
  <body class="subpage page-404">
    <header class="site-header is-scrolled">
+--- /dev/null
++++ b/admin/index.html
+@@ -0,0 +1,11 @@
++<!doctype html>
++<html lang="ru">
++<head>
++  <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1">
++  <meta name="robots" content="noindex, nofollow">
++  <meta http-equiv="refresh" content="0; url=../admin.html">
++  <title>Кабинет администратора — Татарский деловой клуб</title>
++</head>
++<body><a href="../admin.html">Открыть админ-панель</a></body>
++</html>
 --- a/admin.html
 +++ b/admin.html
 @@ -2,6 +2,9 @@
@@ -1781,7 +1795,7 @@
 -  }
 -  return result.join('');
 +// Локальная блокировка интерфейса. Не даёт прав на сервере и не защищает данные на диске.
-+import { localEditor } from './input.js';
++import { hostedDemo, localEditor } from './input.js';
 +export const ADMIN_API_BASE='';
 +const SESSION_KEY='club_editor_tab_v2', CREDS_KEY='club_editor_config_v2', LOCK_KEY='club_editor_delay_v2';
 +const SESSION_TTL_MS=60*60*1000;
@@ -1881,7 +1895,7 @@
  function getLockState() {
    try {
      return JSON.parse(localStorage.getItem(LOCK_KEY) || '{"fails":0,"until":0}');
-@@ -170,43 +67,10 @@
+@@ -170,43 +67,14 @@
    const cleanLogin = String(login || '').trim().toLowerCase();
    const cleanPass = String(password || '');
  
@@ -1903,7 +1917,11 @@
 -    } catch {
 -      return { ok: false, error: 'Сервер авторизации недоступен' };
 -    }
--  }
++  if(!localEditor)return {ok:false,error:'Редактор доступен только на этом компьютере.'};
++  const stored=getStoredCreds();
++  if (!stored && (!hostedDemo || (cleanLogin === 'demo' && cleanPass === 'TatClub-Demo26'))) {
++    return setLock(cleanLogin, cleanPass);
+   }
 -
 -  const stored = getStoredCreds();
 -  const digest = await hashAdminCredentials(cleanLogin, cleanPass);
@@ -1920,16 +1938,14 @@
 -      })
 -    );
 -    return { ok: true };
--  }
++  if (stored && cleanLogin === stored.login && await digest(cleanPass, stored.salt) === stored.hash) {
++    return startSession(stored);
+   }
 -
-+  if(!localEditor)return {ok:false,error:'Редактор доступен только на этом компьютере.'};
-+  const stored=getStoredCreds();
-+  if(!stored)return setLock(cleanLogin,cleanPass);
-+  if(await digest(cleanPass,stored.salt)===stored.hash && cleanLogin===stored.login)return startSession(stored);
    const fails = (lock.fails || 0) + 1;
    const until = fails >= 5 ? Date.now() + 30 * 1000 : 0;
    saveLockState({ fails: fails >= 5 ? 0 : fails, until });
-@@ -216,44 +80,6 @@
+@@ -216,44 +84,6 @@
    };
  }
  
@@ -1974,7 +1990,7 @@
  export function guardPublicCms({
    toggleBtnId = 'toggleCmsBtn',
    adminBarId = 'cmsAdminBar',
-@@ -287,6 +113,8 @@
+@@ -287,6 +117,8 @@
      window.addEventListener('storage', enforceAuth);
    }
  
@@ -1986,7 +2002,7 @@
 --- a/js/adminPage.js
 +++ b/js/adminPage.js
 @@ -1,12 +1,15 @@
-+import {readImport,localEditor} from './input.js';
++import {hostedDemo, readImport, localEditor} from './input.js';
 +import {readJoinGoals, validateJoinGoals, JOIN_FIELDS, JOIN_GOALS} from './joinGoals.js';
  // =============================================================================
  // Единый кабинет администратора (admin.html)
@@ -2003,7 +2019,7 @@
  import { loadCompanies, loadEntrepreneurs, saveCompanies, saveEntrepreneurs } from '../data/entrepreneursModel.js';
  import {
    getEffectiveOppStatus,
-@@ -38,7 +41,16 @@
+@@ -38,7 +41,22 @@
  
    if (loginView) loginView.style.display = authed ? 'none' : '';
    if (dashView) dashView.style.display = authed ? '' : 'none';
@@ -2012,16 +2028,22 @@
 +    const form=document.getElementById('adminLoginForm');
 +    form.hidden=!localEditor;
 +    const setup=!getAdminLoginName();
-+    document.getElementById('editorNotice').textContent=!localEditor?'Редактор отключён в публичной версии.':setup?
-+    'Создайте локальный логин и пароль от 12 символов для этого браузера. Это блокировка интерфейса. Не используйте основной пароль.':'Изменения видны только в этом браузере. Вход действует час в текущей вкладке.';
-+    form.querySelector('button[type=submit]').textContent=setup?'Настроить редактор':'Войти';
-+    form.elements.password.autocomplete=setup?'new-password':'current-password';
++    const localSetup = setup && !hostedDemo;
++    document.getElementById('editorNotice').textContent = !localEditor
++      ? 'Редактор отключён по этому адресу.'
++      : hostedDemo && setup
++        ? 'Демо-доступ: demo / TatClub-Demo26. Тестовые правки видны только в этом браузере.'
++        : localSetup
++          ? 'Создайте локальный логин и пароль от 12 символов для этого браузера. Не используйте основной пароль.'
++          : 'Правки видны только в этом браузере. Вход действует час в текущей вкладке.';
++    form.querySelector('button[type=submit]').textContent = localSetup ? 'Настроить редактор' : 'Войти';
++    form.elements.password.autocomplete = localSetup ? 'new-password' : 'current-password';
 +    return;
 +  }
  
    const sess = getAdminSessionInfo();
    const badge = document.getElementById('adminUserBadge');
-@@ -53,14 +65,11 @@
+@@ -53,14 +71,11 @@
    if (newLoginInp) newLoginInp.value = getAdminLoginName();
  
    // Gather live statistics across all 4 CMS sections
@@ -2038,7 +2060,7 @@
    const activeOpps = opps.filter((o) => getEffectiveOppStatus(o) === 'published').length;
    const expiredOpps = opps.filter((o) => getEffectiveOppStatus(o) === 'expired').length;
    const draftOpps = opps.filter((o) => getEffectiveOppStatus(o) === 'draft').length;
-@@ -70,7 +79,7 @@
+@@ -70,7 +85,7 @@
      {
        icon: '👤',
        title: 'Предприниматели и компании',
@@ -2047,7 +2069,7 @@
        hint: 'Каталог участников, личные страницы и справочник компаний',
        manageUrl: 'entrepreneurs.html?cms=1',
        newUrl: 'entrepreneurs.html?cms=new',
-@@ -131,7 +140,164 @@
+@@ -131,7 +146,164 @@
    }
  }
  
@@ -2212,7 +2234,7 @@
    renderDashboard();
    window.addEventListener('pageshow', renderDashboard);
    window.addEventListener('storage', renderDashboard);
-@@ -155,7 +321,7 @@
+@@ -155,7 +327,7 @@
        if (errEl) errEl.textContent = res.error || 'Ошибка входа';
        return;
      }
@@ -2221,7 +2243,7 @@
      renderDashboard();
    });
  
-@@ -172,8 +338,11 @@
+@@ -172,8 +344,11 @@
      });
    });
  
@@ -2234,7 +2256,7 @@
      const bundle = {
        exportedAt: new Date().toISOString(),
        version: 1,
-@@ -183,6 +352,7 @@
+@@ -183,6 +358,7 @@
        opportunityCategories: loadOppCategories(),
        events: loadCmsItems('events', DEFAULT_EVENTS),
        merch: loadCmsItems('merch', DEFAULT_MERCH),
@@ -2242,7 +2264,7 @@
      };
      exportCmsJson(`tatklyb18-full-backup-${new Date().toISOString().slice(0, 10)}.json`, bundle);
      const st = document.getElementById('adminBackupStatus');
-@@ -195,13 +365,17 @@
+@@ -195,13 +371,17 @@
      if (!file) return;
      const st = document.getElementById('adminBackupStatus');
      try {
@@ -2261,7 +2283,7 @@
        if (st) st.textContent = '✓ База успешно восстановлена из файла.';
        renderDashboard();
      } catch {
-@@ -223,7 +397,7 @@
+@@ -223,7 +403,7 @@
        }
        return;
      }
@@ -4241,11 +4263,14 @@
      () => initHeroFallback(container, onInteraction)
 --- /dev/null
 +++ b/js/input.js
-@@ -0,0 +1,86 @@
+@@ -0,0 +1,89 @@
 +import { parsePrice } from './prices.js';
 +// Проверки формата на границе импорта. Не заменяют проверку данных на будущем сервере.
-+export const localEditor = typeof location!=='undefined' &&
-+  ['localhost','127.0.0.1','[::1]'].includes(location.hostname) && window.isSecureContext;
++export const hostedDemo = typeof location !== 'undefined' &&
++  location.origin === 'https://nation9111x.github.io' &&
++  location.pathname.startsWith('/tatklyb18-demo/');
++export const localEditor = typeof location !== 'undefined' && window.isSecureContext &&
++  (hostedDemo || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname));
 +const maxFile=5*1024*1024;
 +const invalid=()=>{throw new Error('Проверьте структуру записей, ссылки и размер файла.');};
 +export function webLink(value){

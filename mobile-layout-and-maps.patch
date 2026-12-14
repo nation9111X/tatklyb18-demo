@@ -271,7 +271,7 @@
  /* -----------------------------------------------------------------------------
 --- /dev/null
 +++ b/css/club.css
-@@ -0,0 +1,356 @@
+@@ -0,0 +1,341 @@
 +/* Общие элементы и первый экран */
 +:root {--club-rule: #18495730; --club-green: #124957;}
 +:focus-visible {outline:3px solid #c17a31;outline-offset:4px}
@@ -590,41 +590,26 @@
 +  #act-hero .hero__stage-wrap {margin-bottom:0}
 +}
 +
-+/* A narrow sheen passes once, then rests between sweeps. */
++/* Short, visible-only pass over the italic part of the hero. */
 +@supports (background-clip: text) or (-webkit-background-clip: text) {
 +  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-+    #act-hero .hero__title em,
-+    #act-unity .section-title,
-+    #act-pillars .section-title,
-+    #act-navigator .section-title {
-+      --ink-base: #164e57;
-+      --ink-edge: #187078;
-+      --ink-glint: #996223;
++    #act-hero .hero__title em {
++      padding: .14em .11em .24em;
++      margin: -.08em -.11em -.24em;
++    }
++    #act-hero .hero__title em.is-shimmering {
 +      background-image: linear-gradient(110deg,
-+        var(--ink-base) 38%, var(--ink-edge) 46%, var(--ink-glint) 50%,
-+        var(--ink-edge) 54%, var(--ink-base) 62%);
++        #1c5e65 38%, #187078 46%, #996223 50%, #187078 54%, #1c5e65 62%);
 +      background-size: 300% 100%;
 +      background-repeat: no-repeat;
 +      -webkit-background-clip: text;
 +      background-clip: text;
 +      -webkit-text-fill-color: transparent;
-+      animation: club-sheen 8s ease-in-out infinite;
-+    }
-+    #act-hero .hero__title em {
-+      padding: .14em .11em .24em;
-+      margin: -.08em -.11em -.24em;
-+      animation-delay: 1.15s;
-+    }
-+    #act-unity .section-title { animation-delay: -2s; }
-+    #act-pillars .section-title, #act-navigator .section-title {
-+      --ink-base: #fff5e6;
-+      --ink-edge: #92e3df;
-+      --ink-glint: #ffd18a;
-+      animation-delay: -1s;
++      animation: club-sheen 2.8s ease-in-out;
 +    }
 +    @keyframes club-sheen {
-+      0% { background-position: 100% 50%; }
-+      43%, 100% { background-position: 0% 50%; }
++      from { background-position: 100% 50%; }
++      to { background-position: 0% 50%; }
 +    }
 +  }
 +}
@@ -1762,7 +1747,7 @@
  
    <script defer src="vendor/gsap/gsap.min.js"></script>
    <script defer src="vendor/gsap/ScrollTrigger.min.js"></script>
-+  <link rel="stylesheet" href="css/club.css?v=20261214-flight2" />
++  <link rel="stylesheet" href="css/club.css?v=20261214-flight3" />
  </head>
  <body>
 -
@@ -1915,7 +1900,7 @@
    </div>
  
 -  <script type="module" src="js/app.js"></script>
-+  <script type="module" src="js/app.js?v=20261214-flight2"></script>
++  <script type="module" src="js/app.js?v=20261214-flight3"></script>
 +  <script type="module" src="js/club.js?v=20261214-cms4"></script>
  </body>
  </html>
@@ -2860,16 +2845,57 @@
  }
  
  function initHorizontalDrag(el) {
-@@ -925,7 +841,7 @@
+@@ -905,7 +821,40 @@
+ // =============================================================================
+ // BOOTSTRAP
+ // =============================================================================
++function initHeroShimmer() {
++  const title = document.querySelector('#act-hero .hero__title em');
++  if (!title || !window.IntersectionObserver) return;
++
++  const motion = matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)');
++  let visible = false;
++  let timer;
++
++  function startPass() {
++    if (visible && !document.hidden && motion.matches) title.classList.add('is-shimmering');
++  }
++
++  function sync() {
++    clearTimeout(timer);
++    title.classList.remove('is-shimmering');
++    if (visible && !document.hidden && motion.matches) timer = setTimeout(startPass, 2800);
++  }
++
++  title.addEventListener('animationend', event => {
++    if (event.animationName !== 'club-sheen') return;
++    title.classList.remove('is-shimmering');
++    if (visible && !document.hidden && motion.matches) timer = setTimeout(startPass, 8000);
++  });
++  const observer = new IntersectionObserver(([entry]) => {
++    visible = entry.intersectionRatio >= 0.6;
++    sync();
++  }, { threshold: 0.6, rootMargin: '-70px 0px 0px' });
++  observer.observe(title);
++  document.addEventListener('visibilitychange', sync);
++  motion.addEventListener('change', sync);
++}
++
+ function boot() {
++  initHeroShimmer();
+   const fromTransition = initPageTransitions();
+   window.addEventListener('pageshow', renderHomeCountdown);
+   window.addEventListener('storage', (e) => {
+@@ -925,7 +874,7 @@
    });
  
    const heroStage = document.getElementById('hero3dStage');
 -  import('./hero3d.js')
-+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) import('./hero3d.js?v=20261214-flight2')
++  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) import('./hero3d.js?v=20261214-flight3')
      .then(({ initHero3D }) => initHero3D(heroStage))
      .catch(() => {
        if (heroStage && !heroStage.querySelector('img')) {
-@@ -949,7 +865,7 @@
+@@ -949,7 +898,7 @@
      if (phoneLayout.matches || map3D || mapLoading) return;
      mapLoading = true;
      try {
@@ -2878,7 +2904,7 @@
        if (phoneLayout.matches) return;
        map3D = initUdmurtiaMap3D(
          document.getElementById('map3dStage'),
-@@ -961,24 +877,27 @@
+@@ -961,24 +910,27 @@
            renderMapCities();
          }
        );
@@ -2892,8 +2918,9 @@
 -      ornamentScene = initOrnamentScene(document.getElementById('ornamentCanvas'));
 -      ornamentScene.setPillar(I18N[state.lang].pillars.items[state.activePillarIdx].id);
 -    }
-   }
+-  }
 -  initWideScenes();
++  }
 +  const mapSection=document.getElementById('act-map');
 +  if ('IntersectionObserver' in window && mapSection) {
 +    const observer=new IntersectionObserver(entries=>{
@@ -2917,7 +2944,7 @@
    liquidStage = initLiquidStage(document.getElementById('liquidStage'), {
      onZoom: (photos, idx) => openLightbox(photos, idx),
    });
-@@ -1036,62 +955,6 @@
+@@ -1036,62 +988,6 @@
      if (liquidStage) liquidStage.next();
    });
  

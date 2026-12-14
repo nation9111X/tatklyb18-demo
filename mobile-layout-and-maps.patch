@@ -6,7 +6,7 @@
    <meta charset="UTF-8" />
 +  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' data: blob: https://nominatim.openstreetmap.org https://pp.userapi.com; media-src 'self' https:; frame-src https://yandex.ru https://www.youtube.com; object-src 'none'; form-action 'none'" />
 +  <meta name="referrer" content="no-referrer" />
-+  <script src="js/guard.js?v=20261214-cms2"></script>
++  <script src="js/guard.js?v=20261214-cms4"></script>
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
    <title>404 — Страница не найдена | Татарский деловой клуб Удмуртии</title>
    <meta name="robots" content="noindex" />
@@ -27,10 +27,10 @@
 +  <meta charset="utf-8">
 +  <meta name="viewport" content="width=device-width, initial-scale=1">
 +  <meta name="robots" content="noindex, nofollow">
-+  <meta http-equiv="refresh" content="0; url=../admin.html?v=20261214-cms3">
++  <meta http-equiv="refresh" content="0; url=../admin.html?v=20261214-cms4">
 +  <title>Кабинет администратора — Татарский деловой клуб</title>
 +</head>
-+<body><a href="../admin.html?v=20261214-cms3">Открыть админ-панель</a></body>
++<body><a href="../admin.html?v=20261214-cms4">Открыть админ-панель</a></body>
 +</html>
 --- a/admin.html
 +++ b/admin.html
@@ -40,7 +40,7 @@
    <meta charset="UTF-8" />
 +  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' data: blob: https://nominatim.openstreetmap.org https://pp.userapi.com; media-src 'self' https:; frame-src https://yandex.ru https://www.youtube.com; object-src 'none'; form-action 'none'" />
 +  <meta name="referrer" content="no-referrer" />
-+  <script src="js/guard.js?v=20261214-cms2"></script>
++  <script src="js/guard.js?v=20261214-cms4"></script>
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
    <meta name="robots" content="noindex, nofollow" />
    <title>Кабинет администратора — Татарский деловой клуб Удмуртии</title>
@@ -49,7 +49,7 @@
    <link rel="stylesheet" href="css/club-features.css" />
    <link rel="stylesheet" href="css/phone.css" />
 +  <link rel="stylesheet" href="css/club.css" />
-+  <link rel="stylesheet" href="css/admin-dashboard.css?v=20261214-cms3" />
++  <link rel="stylesheet" href="css/admin-dashboard.css?v=20261214-cms4" />
  </head>
  <body class="subpage admin-page">
  
@@ -66,7 +66,7 @@
 -      <p>Демо-доступ: <strong>demo</strong> / <strong>TatClub-Demo26</strong>. Правки сохраняются в этом браузере.</p>
 -      <form id="adminLoginForm" class="cms-form" autocomplete="on">
 +      <p id="editorNotice" role="status">Загружаем редактор…</p>
-+      <p id="adminLoadError" role="alert" hidden>Не удалось загрузить редактор. <a href="admin.html?v=20261214-cms3">Обновить админку</a></p>
++      <p id="adminLoadError" role="alert" hidden>Не удалось загрузить редактор. <a href="admin.html?v=20261214-cms4">Обновить админку</a></p>
 +      <noscript><p>Для работы редактора нужен JavaScript.</p></noscript>
 +
 +      <form method="post" id="adminLoginForm" hidden class="cms-form" autocomplete="on">
@@ -128,7 +128,7 @@
    </div>
  
 -  <script type="module" src="js/adminPage.js"></script>
-+  <script type="module" src="js/adminStart.js?v=20261214-cms2"></script>
++  <script type="module" src="js/adminStart.js?v=20261214-cms4"></script>
  </body>
  </html>
 --- /dev/null
@@ -233,7 +233,7 @@
  /* -----------------------------------------------------------------------------
 --- /dev/null
 +++ b/css/club.css
-@@ -0,0 +1,255 @@
+@@ -0,0 +1,258 @@
 +/* Общие элементы и первый экран */
 +:root {--club-rule: #18495730; --club-green: #124957;}
 +:focus-visible {outline:3px solid #c17a31;outline-offset:4px}
@@ -489,6 +489,9 @@
 +.club-dialog .join-topic {border-color:#16485335}
 +.club-dialog .join-topic[aria-pressed="true"] {border-color:#946326}
 +@media (max-width:640px) {.join-topics {grid-template-columns:1fr}}
++
++#merchPhotoPreview[hidden] { display: none; }
++#merchPhotoPreview { max-height: 104px; object-fit: contain; border-radius: 8px; }
 --- a/css/phone.css
 +++ b/css/phone.css
 @@ -210,7 +210,6 @@
@@ -986,7 +989,7 @@
 --- a/data/entrepreneursModel.js
 +++ b/data/entrepreneursModel.js
 @@ -1,14 +1,12 @@
-+import {checkedJson,localEditor,readImport} from '../js/input.js?v=20261214-cms2';
++import {checkedJson,localEditor,readImport} from '../js/input.js?v=20261214-cms4';
  // =============================================================================
  // Реляционная модель данных «Предприниматели и компании» ТДК Удмуртии (M:N + CMS)
 -// - По умолчанию содержит 1 демонстрационную карточку-образец со всеми блоками,
@@ -998,7 +1001,7 @@
  // =============================================================================
  
 -import { CLUB_LINKS, VK_PHOTOS } from './content.js';
-+import { CLUB_LINKS, DEFAULT_ENTREPRENEURS } from './content.js?v=20261214-cms2';
++import { CLUB_LINKS, DEFAULT_ENTREPRENEURS } from './content.js?v=20261214-cms4';
  
  export const ENTREPRENEURS_KEY = 'tatklyb18_cms_entrepreneurs_v3';
  export const COMPANIES_KEY = 'tatklyb18_cms_companies_v3';
@@ -1183,7 +1186,7 @@
 --- a/data/opportunitiesModel.js
 +++ b/data/opportunitiesModel.js
 @@ -1,3 +1,4 @@
-+import {checkedJson,localEditor,readImport} from '../js/input.js?v=20261214-cms2';
++import {checkedJson,localEditor,readImport} from '../js/input.js?v=20261214-cms4';
  // =============================================================================
  // Модель данных «Бизнес-возможности» (Доска деловых возможностей ТДК Удмуртии)
  // - 12 базовых категорий + создание/редактирование новых категорий через CMS
@@ -1193,8 +1196,8 @@
  
 -import { VK_PHOTOS } from './content.js';
 -import { INDUSTRY_OPTIONS, loadCompanies, loadEntrepreneurs } from './entrepreneursModel.js';
-+import { VK_PHOTOS } from './content.js?v=20261214-cms2';
-+import { INDUSTRY_OPTIONS, loadCompanies, loadEntrepreneurs } from './entrepreneursModel.js?v=20261214-cms2';
++import { VK_PHOTOS } from './content.js?v=20261214-cms4';
++import { INDUSTRY_OPTIONS, loadCompanies, loadEntrepreneurs } from './entrepreneursModel.js?v=20261214-cms4';
  
  export const OPP_ITEMS_KEY = 'tatklyb18_cms_opportunities_v1';
  export const OPP_CATS_KEY = 'tatklyb18_cms_opp_categories_v1';
@@ -1343,7 +1346,7 @@
    <meta charset="UTF-8" />
 +  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' data: blob: https://nominatim.openstreetmap.org https://pp.userapi.com; media-src 'self' https:; frame-src https://yandex.ru https://www.youtube.com; object-src 'none'; form-action 'none'" />
 +  <meta name="referrer" content="no-referrer" />
-+  <script src="js/guard.js?v=20261214-cms2"></script>
++  <script src="js/guard.js?v=20261214-cms4"></script>
    <meta name="robots" content="noindex, nofollow" />
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
    <title>Профиль предпринимателя — Татарский деловой клуб Удмуртии</title>
@@ -1357,7 +1360,7 @@
    <link rel="stylesheet" href="css/club-features.css" />
    <link rel="stylesheet" href="css/phone.css" />
 -  <script src="js/transitionBoot.js"></script>
-+  <script src="js/transitionBoot.js?v=20261214-cms2"></script>
++  <script src="js/transitionBoot.js?v=20261214-cms4"></script>
 +  <link rel="stylesheet" href="css/club.css" />
  </head>
  <body class="subpage profile-page">
@@ -1385,8 +1388,8 @@
    </footer>
  
 -  <script type="module" src="js/entrepreneurProfilePage.js"></script>
-+  <script type="module" src="js/entrepreneurProfilePage.js?v=20261214-cms2"></script>
-+  <script type="module" src="js/club.js?v=20261214-cms2"></script>
++  <script type="module" src="js/entrepreneurProfilePage.js?v=20261214-cms4"></script>
++  <script type="module" src="js/club.js?v=20261214-cms4"></script>
  </body>
  </html>
 --- a/entrepreneurs.html
@@ -1397,7 +1400,7 @@
    <meta charset="UTF-8" />
 +  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' data: blob: https://nominatim.openstreetmap.org https://pp.userapi.com; media-src 'self' https:; frame-src https://yandex.ru https://www.youtube.com; object-src 'none'; form-action 'none'" />
 +  <meta name="referrer" content="no-referrer" />
-+  <script src="js/guard.js?v=20261214-cms2"></script>
++  <script src="js/guard.js?v=20261214-cms4"></script>
    <meta name="robots" content="noindex, nofollow" />
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
    <title>Деловая витрина предпринимателей — Татарский деловой клуб Удмуртии</title>
@@ -1411,7 +1414,7 @@
    <link rel="stylesheet" href="css/club-features.css" />
    <link rel="stylesheet" href="css/phone.css" />
 -  <script src="js/transitionBoot.js"></script>
-+  <script src="js/transitionBoot.js?v=20261214-cms2"></script>
++  <script src="js/transitionBoot.js?v=20261214-cms4"></script>
 +  <link rel="stylesheet" href="css/club.css" />
  </head>
  <body class="subpage">
@@ -1467,13 +1470,23 @@
            </div>
          </div>
  
-@@ -507,6 +498,7 @@
+@@ -484,7 +475,9 @@
+               <option value="agro">Фермерство и сельхозпродукция</option>
+               <option value="services">Кооперация и деловые услуги</option>
+               <option value="public">Управление, культура и спорт</option>
++              <option value="__custom__">Свой вариант…</option>
+             </select>
++            <input name="compIndustryCustom" class="cms-input" maxlength="80" placeholder="Название отрасли" aria-label="Название отрасли" hidden disabled />
+           </label>
+           <label class="cms-field"><span>Сайт компании</span><input type="url" name="compWebsite" class="cms-input" placeholder="https://..." /></label>
+         </div>
+@@ -507,6 +500,7 @@
      </div>
    </div>
  
 -  <script type="module" src="js/entrepreneursPage.js"></script>
-+  <script type="module" src="js/entrepreneursPage.js?v=20261214-cms2"></script>
-+  <script type="module" src="js/club.js?v=20261214-cms2"></script>
++  <script type="module" src="js/entrepreneursPage.js?v=20261214-cms4"></script>
++  <script type="module" src="js/club.js?v=20261214-cms4"></script>
  </body>
  </html>
 --- a/events.html
@@ -1484,7 +1497,7 @@
    <meta charset="UTF-8" />
 +  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' data: blob: https://nominatim.openstreetmap.org https://pp.userapi.com; media-src 'self' https:; frame-src https://yandex.ru https://www.youtube.com; object-src 'none'; form-action 'none'" />
 +  <meta name="referrer" content="no-referrer" />
-+  <script src="js/guard.js?v=20261214-cms2"></script>
++  <script src="js/guard.js?v=20261214-cms4"></script>
    <meta name="robots" content="noindex, nofollow" />
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
    <title>События, календарь и новости — Татарский деловой клуб Удмуртии</title>
@@ -1498,7 +1511,7 @@
    <link rel="stylesheet" href="css/club-features.css" />
    <link rel="stylesheet" href="css/phone.css" />
 -  <script src="js/transitionBoot.js"></script>
-+  <script src="js/transitionBoot.js?v=20261214-cms2"></script>
++  <script src="js/transitionBoot.js?v=20261214-cms4"></script>
 +  <link rel="stylesheet" href="css/club.css" />
  </head>
  <body class="subpage">
@@ -1582,8 +1595,8 @@
    </div>
  
 -  <script type="module" src="js/eventsPage.js"></script>
-+  <script type="module" src="js/eventsPage.js?v=20261214-cms2"></script>
-+  <script type="module" src="js/club.js?v=20261214-cms2"></script>
++  <script type="module" src="js/eventsPage.js?v=20261214-cms4"></script>
++  <script type="module" src="js/club.js?v=20261214-cms4"></script>
  </body>
  </html>
 --- a/index.html
@@ -1594,7 +1607,7 @@
    <meta charset="UTF-8" />
 +  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' data: blob: https://nominatim.openstreetmap.org https://pp.userapi.com; media-src 'self' https:; frame-src https://yandex.ru https://www.youtube.com; object-src 'none'; form-action 'none'" />
 +  <meta name="referrer" content="no-referrer" />
-+  <script src="js/guard.js?v=20261214-cms2"></script>
++  <script src="js/guard.js?v=20261214-cms4"></script>
    <meta name="robots" content="noindex, nofollow" />
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
    <title>Татарский деловой клуб Удмуртии — Единство · Предпринимательство · Культура</title>
@@ -1609,7 +1622,7 @@
    <link rel="stylesheet" href="css/club-features.css" />
    <link rel="stylesheet" href="css/phone.css" />
 -  <script src="js/transitionBoot.js"></script>
-+  <script src="js/transitionBoot.js?v=20261214-cms2"></script>
++  <script src="js/transitionBoot.js?v=20261214-cms4"></script>
  
    <script defer src="vendor/gsap/gsap.min.js"></script>
    <script defer src="vendor/gsap/ScrollTrigger.min.js"></script>
@@ -1759,8 +1772,8 @@
    </div>
  
 -  <script type="module" src="js/app.js"></script>
-+  <script type="module" src="js/app.js?v=20261214-cms2"></script>
-+  <script type="module" src="js/club.js?v=20261214-cms2"></script>
++  <script type="module" src="js/app.js?v=20261214-cms4"></script>
++  <script type="module" src="js/club.js?v=20261214-cms4"></script>
  </body>
  </html>
 --- a/js/adminAuth.js
@@ -1856,7 +1869,7 @@
 -  }
 -  return result.join('');
 +// Локальная блокировка интерфейса. Не даёт прав на сервере и не защищает данные на диске.
-+import { hostedDemo, localEditor } from './input.js?v=20261214-cms2';
++import { hostedDemo, localEditor } from './input.js?v=20261214-cms4';
 +export const ADMIN_API_BASE='';
 +const SESSION_KEY='club_editor_tab_v2', CREDS_KEY='club_editor_config_v2', LOCK_KEY='club_editor_delay_v2';
 +const SESSION_TTL_MS=60*60*1000;
@@ -2063,8 +2076,8 @@
 --- a/js/adminPage.js
 +++ b/js/adminPage.js
 @@ -1,22 +1,25 @@
-+import {hostedDemo, readImport, localEditor} from './input.js?v=20261214-cms2';
-+import {readJoinGoals, validateJoinGoals, JOIN_FIELDS, JOIN_GOALS} from './joinGoals.js?v=20261214-cms2';
++import {hostedDemo, readImport, localEditor} from './input.js?v=20261214-cms4';
++import {readJoinGoals, validateJoinGoals, JOIN_FIELDS, JOIN_GOALS} from './joinGoals.js?v=20261214-cms4';
  // =============================================================================
  // Единый кабинет администратора (admin.html)
 -// - Вход по логину/паролю (SHA-256 + готовность к серверной авторизации РФ)
@@ -2076,10 +2089,10 @@
 -import { DEFAULT_EVENTS } from '../data/content.js';
 -import { DEFAULT_MERCH } from '../data/merchData.js';
 -import { loadCompanies, loadEntrepreneurs, saveCompanies, saveEntrepreneurs } from '../data/entrepreneursModel.js';
-+import { DEFAULT_EVENTS } from '../data/content.js?v=20261214-cms2';
-+import { validatePriceField } from './prices.js?v=20261214-cms2';
-+import { DEFAULT_MERCH, hydrateProduct } from '../data/merchData.js?v=20261214-cms2';
-+import { loadCompanies, loadEntrepreneurs, saveCompanies, saveEntrepreneurs } from '../data/entrepreneursModel.js?v=20261214-cms2';
++import { DEFAULT_EVENTS } from '../data/content.js?v=20261214-cms4';
++import { validatePriceField } from './prices.js?v=20261214-cms4';
++import { DEFAULT_MERCH, hydrateProduct } from '../data/merchData.js?v=20261214-cms4';
++import { loadCompanies, loadEntrepreneurs, saveCompanies, saveEntrepreneurs } from '../data/entrepreneursModel.js?v=20261214-cms4';
  import {
    getEffectiveOppStatus,
    loadOppCategories,
@@ -2089,9 +2102,9 @@
 -} from '../data/opportunitiesModel.js';
 -import { loadCmsItems, saveCmsItems, exportCmsJson } from './cmsStore.js';
 -import { getCountdownSnapshot } from './eventCountdown.js';
-+} from '../data/opportunitiesModel.js?v=20261214-cms2';
-+import { loadCmsItems, saveCmsItems, exportCmsJson } from './cmsStore.js?v=20261214-cms2';
-+import { getCountdownSnapshot } from './eventCountdown.js?v=20261214-cms2';
++} from '../data/opportunitiesModel.js?v=20261214-cms4';
++import { loadCmsItems, saveCmsItems, exportCmsJson } from './cmsStore.js?v=20261214-cms4';
++import { getCountdownSnapshot } from './eventCountdown.js?v=20261214-cms4';
  import {
    ADMIN_API_BASE,
    getAdminLoginName,
@@ -2100,7 +2113,7 @@
    logoutAdmin,
    updateAdminCredentials,
 -} from './adminAuth.js';
-+} from './adminAuth.js?v=20261214-cms2';
++} from './adminAuth.js?v=20261214-cms4';
  
  function esc(s = '') {
    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -2380,7 +2393,7 @@
 --- /dev/null
 +++ b/js/adminStart.js
 @@ -0,0 +1,7 @@
-+import('./adminPage.js?v=20261214-cms2').catch(() => {
++import('./adminPage.js?v=20261214-cms4').catch(() => {
 +  document.getElementById('adminDashView').style.display = 'none';
 +  document.getElementById('adminLoginView').style.display = '';
 +  document.getElementById('editorNotice').hidden = true;
@@ -2394,7 +2407,7 @@
  // =============================================================================
  
 -import { spawnFeatherBurst } from './featherFx.js';
-+import { spawnFeatherBurst } from './featherFx.js?v=20261214-cms2';
++import { spawnFeatherBurst } from './featherFx.js?v=20261214-cms4';
  
  function createBirdMarkup() {
    return `
@@ -2417,18 +2430,18 @@
 -import { initFeatherHoverFX, spawnFeatherBurst } from './featherFx.js';
 -import { initAmbientBirds } from './ambientBirds.js';
 -import { initPageTransitions, navigateWithSharedPortrait } from './pageTransition.js';
-+import { CLUB_LINKS, DEFAULT_EVENTS, I18N, VK_PHOTOS } from '../data/content.js?v=20261214-cms2';
-+import { DEFAULT_MERCH, hydrateProduct } from '../data/merchData.js?v=20261214-cms2';
-+import { loadCmsItems } from './cmsStore.js?v=20261214-cms2';
-+import { initTreeCinema, TREE_TOUCH_QUERY } from './treeCinema.js?v=20261214-cms2';
-+import { syncAllCartBadges } from './cart.js?v=20261214-cms2';
-+import { initUnityGraph, playTatarChime, speakTatarWord } from './unityGraph.js?v=20261214-cms2';
-+import { initOrnamentScene } from './ornamentScene.js?v=20261214-cms2';
-+import { initLiquidStage } from './liquidStage.js?v=20261214-cms2';
-+import { openLightbox } from './lightbox.js?v=20261214-cms2';
-+import { initFeatherHoverFX, spawnFeatherBurst } from './featherFx.js?v=20261214-cms2';
-+import { initAmbientBirds } from './ambientBirds.js?v=20261214-cms2';
-+import { initPageTransitions } from './pageTransition.js?v=20261214-cms2';
++import { CLUB_LINKS, DEFAULT_EVENTS, I18N, VK_PHOTOS } from '../data/content.js?v=20261214-cms4';
++import { DEFAULT_MERCH, hydrateProduct } from '../data/merchData.js?v=20261214-cms4';
++import { loadCmsItems } from './cmsStore.js?v=20261214-cms4';
++import { initTreeCinema, TREE_TOUCH_QUERY } from './treeCinema.js?v=20261214-cms4';
++import { syncAllCartBadges } from './cart.js?v=20261214-cms4';
++import { initUnityGraph, playTatarChime, speakTatarWord } from './unityGraph.js?v=20261214-cms4';
++import { initOrnamentScene } from './ornamentScene.js?v=20261214-cms4';
++import { initLiquidStage } from './liquidStage.js?v=20261214-cms4';
++import { openLightbox } from './lightbox.js?v=20261214-cms4';
++import { initFeatherHoverFX, spawnFeatherBurst } from './featherFx.js?v=20261214-cms4';
++import { initAmbientBirds } from './ambientBirds.js?v=20261214-cms4';
++import { initPageTransitions } from './pageTransition.js?v=20261214-cms4';
  import {
    pickPriorityHomeCountdown,
    renderCountdownBannerHtml,
@@ -2436,9 +2449,9 @@
 -} from './eventCountdown.js';
 -import { mountAdminFloatingRibbon } from './adminAuth.js';
 -import { initMobileNavigation } from './mobileNavigation.js';
-+} from './eventCountdown.js?v=20261214-cms2';
-+import { mountAdminFloatingRibbon } from './adminAuth.js?v=20261214-cms2';
-+import { initMobileNavigation } from './mobileNavigation.js?v=20261214-cms2';
++} from './eventCountdown.js?v=20261214-cms4';
++import { mountAdminFloatingRibbon } from './adminAuth.js?v=20261214-cms4';
++import { initMobileNavigation } from './mobileNavigation.js?v=20261214-cms4';
  
  const state = {
    lang: localStorage.getItem('tatklyb18_lang') || 'ru',
@@ -2709,7 +2722,7 @@
  
    const heroStage = document.getElementById('hero3dStage');
 -  import('./hero3d.js')
-+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) import('./hero3d.js?v=20261214-cms2')
++  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) import('./hero3d.js?v=20261214-cms4')
      .then(({ initHero3D }) => initHero3D(heroStage))
      .catch(() => {
        if (heroStage && !heroStage.querySelector('img')) {
@@ -2718,7 +2731,7 @@
      mapLoading = true;
      try {
 -      const { initUdmurtiaMap3D } = await import('./udmurtiaMap3d.js');
-+      const { initUdmurtiaMap3D } = await import('./udmurtiaMap3d.js?v=20261214-cms2');
++      const { initUdmurtiaMap3D } = await import('./udmurtiaMap3d.js?v=20261214-cms4');
        if (phoneLayout.matches) return;
        map3D = initUdmurtiaMap3D(
          document.getElementById('map3dStage'),
@@ -2838,9 +2851,9 @@
    validateCartList,
 -} from './cartStore.js';
 -import { hydrateProduct } from '../data/merchData.js';
-+} from './cartStore.js?v=20261214-cms2';
-+import { priceTag } from './prices.js?v=20261214-cms2';
-+import { hydrateProduct } from '../data/merchData.js?v=20261214-cms2';
++} from './cartStore.js?v=20261214-cms4';
++import { priceTag } from './prices.js?v=20261214-cms4';
++import { hydrateProduct } from '../data/merchData.js?v=20261214-cms4';
  
  function esc(s = '') {
    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -2990,9 +3003,9 @@
 --- a/js/cartStore.js
 +++ b/js/cartStore.js
 @@ -1,3 +1,7 @@
-+import { checkedJson } from './input.js?v=20261214-cms2';
-+import { loadCmsItems } from './cmsStore.js?v=20261214-cms2';
-+import { formatRub } from './prices.js?v=20261214-cms2';
++import { checkedJson } from './input.js?v=20261214-cms4';
++import { loadCmsItems } from './cmsStore.js?v=20261214-cms4';
++import { formatRub } from './prices.js?v=20261214-cms4';
 +export { formatRub };
  // =============================================================================
  // Чистая логика корзины и формирования SKU / сообщений ВКонтакте (v2)
@@ -3002,7 +3015,7 @@
  // =============================================================================
  
 -import { buildVariantSku, hydrateProduct } from '../data/merchData.js';
-+import { DEFAULT_MERCH, buildVariantSku, hydrateProduct } from '../data/merchData.js?v=20261214-cms2';
++import { DEFAULT_MERCH, buildVariantSku, hydrateProduct } from '../data/merchData.js?v=20261214-cms4';
  
  export const CART_STORAGE_KEY = 'tatklyb18_merch_cart_v2';
  export const VK_COMMUNITY_CHAT_URL = 'https://vk.com/im?sel=-221099109';
@@ -3069,8 +3082,8 @@
 --- /dev/null
 +++ b/js/club.js
 @@ -0,0 +1,200 @@
-+import { VK_COMMUNITY_CHAT_URL } from './cartStore.js?v=20261214-cms2';
-+import { readJoinGoals } from './joinGoals.js?v=20261214-cms2';
++import { VK_COMMUNITY_CHAT_URL } from './cartStore.js?v=20261214-cms4';
++import { readJoinGoals } from './joinGoals.js?v=20261214-cms4';
 +
 +const $ = selector => document.querySelector(selector);
 +const strings = {
@@ -3276,7 +3289,7 @@
  // =============================================================================
  
 -import { renderEventLocationMapHtml, parseCoordinates } from './eventMap.js';
-+import { renderEventLocationMapHtml, parseCoordinates, resolveEventLocation } from './eventMap.js?v=20261214-cms2';
++import { renderEventLocationMapHtml, parseCoordinates, resolveEventLocation } from './eventMap.js?v=20261214-cms4';
  
  export const QUICK_CLUB_PLACES = [
    {
@@ -3542,7 +3555,7 @@
 --- a/js/cmsStore.js
 +++ b/js/cmsStore.js
 @@ -1,3 +1,4 @@
-+import {checkedJson,localEditor,readImport} from '../js/input.js?v=20261214-cms2';
++import {checkedJson,localEditor,readImport} from '../js/input.js?v=20261214-cms4';
  // =============================================================================
  // Универсальное хранилище CMS для «Предприниматели», «События» и «Мерч»
  // Поддерживает localStorage, экспорт и импорт JSON, сжатие фото.
@@ -3603,10 +3616,50 @@
          if (width > maxDim || height > maxDim) {
            const ratio = Math.min(maxDim / width, maxDim / height);
            width = Math.round(width * ratio);
+--- /dev/null
++++ b/js/customChoice.js
+@@ -0,0 +1,37 @@
++const custom = '__custom__';
++
++function sync(select) {
++  const input = select.form.elements[select.name + 'Custom'];
++  const active = select.value === custom;
++  input.hidden = input.disabled = !active;
++  input.required = active;
++  return input;
++}
++
++export function initCustomChoice(select) {
++  if (!select) return;
++  select.addEventListener('change', () => {
++    const input = sync(select);
++    if (!input.disabled) input.focus();
++  });
++  select.form.addEventListener('reset', () => queueMicrotask(() => sync(select)));
++  sync(select);
++}
++
++export function setCustomChoice(select, id, label) {
++  select.value = [...select.options].some(option => option.value === id) ? id : custom;
++  sync(select).value = select.value === custom ? label || id : '';
++}
++
++export function readCustomChoice(select) {
++  if (select.value !== custom) return { id: select.value, label: '' };
++  const input = sync(select);
++  const label = input.value.trim().normalize('NFC');
++  if (!label || /[<>]/.test(label)) {
++    input.setCustomValidity('Введите название без угловых скобок.');
++    input.reportValidity();
++    input.setCustomValidity('');
++    return null;
++  }
++  return { id: 'custom-' + label.toLocaleLowerCase('ru'), label };
++}
 --- a/js/entrepreneurProfilePage.js
 +++ b/js/entrepreneurProfilePage.js
 @@ -1,3 +1,4 @@
-+import {webLink} from './input.js?v=20261214-cms2';
++import {webLink} from './input.js?v=20261214-cms4';
  // =============================================================================
  // Индивидуальная страница-профиль предпринимателя (entrepreneur.html?slug=...)
  // - Полноценный персональный мини-сайт внутри цифрового представительства клуба
@@ -3615,7 +3668,7 @@
  // =============================================================================
  
 -import { CLUB_LINKS, DEFAULT_EVENTS } from '../data/content.js';
-+import { CLUB_LINKS, DEFAULT_EVENTS } from '../data/content.js?v=20261214-cms2';
++import { CLUB_LINKS, DEFAULT_EVENTS } from '../data/content.js?v=20261214-cms4';
  import {
    DEFAULT_BLOCK_ORDER,
    INDUSTRY_OPTIONS,
@@ -3628,11 +3681,11 @@
 -import { openLightbox } from './lightbox.js';
 -import { initFeatherHoverFX } from './featherFx.js';
 -import { initAmbientBirds } from './ambientBirds.js';
-+} from '../data/entrepreneursModel.js?v=20261214-cms2';
-+import { loadCmsItems } from './cmsStore.js?v=20261214-cms2';
-+import { openLightbox } from './lightbox.js?v=20261214-cms2';
-+import { initFeatherHoverFX } from './featherFx.js?v=20261214-cms2';
-+import { initAmbientBirds } from './ambientBirds.js?v=20261214-cms2';
++} from '../data/entrepreneursModel.js?v=20261214-cms4';
++import { loadCmsItems } from './cmsStore.js?v=20261214-cms4';
++import { openLightbox } from './lightbox.js?v=20261214-cms4';
++import { initFeatherHoverFX } from './featherFx.js?v=20261214-cms4';
++import { initAmbientBirds } from './ambientBirds.js?v=20261214-cms4';
  import {
    consumeSharedPortraitTransition,
    initPageTransitions,
@@ -3642,11 +3695,11 @@
 -import { shareContent } from './shareUtils.js';
 -import { isAdminAuthenticated, mountAdminFloatingRibbon } from './adminAuth.js';
 -import { initMobileNavigation } from './mobileNavigation.js';
-+} from './pageTransition.js?v=20261214-cms2';
-+import { syncAllCartBadges } from './cart.js?v=20261214-cms2';
-+import { shareContent } from './shareUtils.js?v=20261214-cms2';
-+import { isAdminAuthenticated, mountAdminFloatingRibbon } from './adminAuth.js?v=20261214-cms2';
-+import { initMobileNavigation } from './mobileNavigation.js?v=20261214-cms2';
++} from './pageTransition.js?v=20261214-cms4';
++import { syncAllCartBadges } from './cart.js?v=20261214-cms4';
++import { shareContent } from './shareUtils.js?v=20261214-cms4';
++import { isAdminAuthenticated, mountAdminFloatingRibbon } from './adminAuth.js?v=20261214-cms4';
++import { initMobileNavigation } from './mobileNavigation.js?v=20261214-cms4';
  
  let lang = localStorage.getItem('tatklyb18_lang') || 'ru';
  const companies = loadCompanies();
@@ -3754,22 +3807,23 @@
                <button type="button" class="btn btn--ghost btn--lg" id="profShareBtn">↗ ${lang === 'tt' ? 'Уртаклашу' : 'Поделиться профилем'}</button>
 --- a/js/entrepreneursPage.js
 +++ b/js/entrepreneursPage.js
-@@ -1,3 +1,5 @@
-+import {webLink} from './input.js?v=20261214-cms2';
-+import {readImport} from './input.js?v=20261214-cms2';
+@@ -1,3 +1,6 @@
++import { initCustomChoice, setCustomChoice, readCustomChoice } from './customChoice.js?v=20261214-cms4';
++import {webLink} from './input.js?v=20261214-cms4';
++import {readImport} from './input.js?v=20261214-cms4';
  // =============================================================================
  // Деловая витрина «Предприниматели и компании клуба» (entrepreneurs.html)
  // - Премиальные карточки (фото, ФИО, компания + лого, город, отрасль, роль,
-@@ -7,7 +9,7 @@
+@@ -7,7 +10,7 @@
  // - Полноценный 4-вкладочный CMS-конструктор профиля + Справочник компаний (M:N)
  // =============================================================================
  
 -import { CLUB_LINKS, DEFAULT_EVENTS } from '../data/content.js';
-+import { CLUB_LINKS, DEFAULT_EVENTS } from '../data/content.js?v=20261214-cms2';
++import { CLUB_LINKS, DEFAULT_EVENTS } from '../data/content.js?v=20261214-cms4';
  import {
    BLOCK_LABELS,
    DEFAULT_BLOCK_ORDER,
-@@ -23,17 +25,16 @@
+@@ -23,17 +26,16 @@
    saveEntrepreneurs,
    savePreviewDraft,
    slugifyText,
@@ -3784,20 +3838,20 @@
 -import { VK_COMMUNITY_CHAT_URL } from './cartStore.js';
 -import { guardPublicCms, isAdminAuthenticated } from './adminAuth.js';
 -import { initMobileNavigation } from './mobileNavigation.js';
-+} from '../data/entrepreneursModel.js?v=20261214-cms2';
-+import { compressImageFile, exportCmsJson, loadCmsItems } from './cmsStore.js?v=20261214-cms2';
-+import { openLightbox } from './lightbox.js?v=20261214-cms2';
-+import { initFeatherHoverFX, spawnFeatherBurst } from './featherFx.js?v=20261214-cms2';
-+import { initAmbientBirds } from './ambientBirds.js?v=20261214-cms2';
-+import { initPageTransitions, navigateWithSharedPortrait } from './pageTransition.js?v=20261214-cms2';
-+import { initSmartSearch } from './smartSearch.js?v=20261214-cms2';
-+import { syncAllCartBadges } from './cart.js?v=20261214-cms2';
-+import { guardPublicCms, isAdminAuthenticated } from './adminAuth.js?v=20261214-cms2';
-+import { initMobileNavigation } from './mobileNavigation.js?v=20261214-cms2';
++} from '../data/entrepreneursModel.js?v=20261214-cms4';
++import { compressImageFile, exportCmsJson, loadCmsItems } from './cmsStore.js?v=20261214-cms4';
++import { openLightbox } from './lightbox.js?v=20261214-cms4';
++import { initFeatherHoverFX, spawnFeatherBurst } from './featherFx.js?v=20261214-cms4';
++import { initAmbientBirds } from './ambientBirds.js?v=20261214-cms4';
++import { initPageTransitions, navigateWithSharedPortrait } from './pageTransition.js?v=20261214-cms4';
++import { initSmartSearch } from './smartSearch.js?v=20261214-cms4';
++import { syncAllCartBadges } from './cart.js?v=20261214-cms4';
++import { guardPublicCms, isAdminAuthenticated } from './adminAuth.js?v=20261214-cms4';
++import { initMobileNavigation } from './mobileNavigation.js?v=20261214-cms4';
  
  let companies = loadCompanies();
  let profiles = loadEntrepreneurs({ includeAllStatuses: true });
-@@ -64,7 +65,7 @@
+@@ -64,7 +66,7 @@
  function imgTag(photo, alt = '', cls = '') {
    const src = photo?.src || 'assets/logo.png';
    const fb = photo?.fallback || src;
@@ -3806,7 +3860,7 @@
  }
  
  function visibleProfiles() {
-@@ -108,7 +109,7 @@
+@@ -108,7 +110,7 @@
    if (citySelect) {
      const cities = Array.from(new Set(list.map((i) => i.city).filter(Boolean)));
      citySelect.innerHTML =
@@ -3815,7 +3869,7 @@
        cities.map((c) => `<option value="${esc(c)}" ${c === activeCity ? 'selected' : ''}>${esc(c)}</option>`).join('');
    }
  
-@@ -174,11 +175,11 @@
+@@ -174,11 +176,11 @@
  
    const filtered = getFilteredSummaries();
    if (countEl) {
@@ -3829,7 +3883,7 @@
      return;
    }
  
-@@ -233,7 +234,7 @@
+@@ -233,7 +235,7 @@
              <a href="${esc(card.url)}" class="btn btn--primary btn--sm biz-card-v2__open" data-shared-link data-profile-go="${esc(card.url)}" data-profile-name="${esc(card.name)}">
                ${lang === 'tt' ? 'Якынрак танышу' : 'Познакомиться ближе'} →
              </a>
@@ -3838,7 +3892,7 @@
                ВК ↗
              </a>
            </div>
-@@ -741,14 +742,14 @@
+@@ -741,14 +743,14 @@
    if (!host) return;
    host.innerHTML = companies
      .map((c) => {
@@ -3855,7 +3909,22 @@
              </div>
            </div>
            <div style="display:flex;gap:6px">
-@@ -811,6 +812,8 @@
+@@ -767,7 +769,7 @@
+       f.compId.value = c.id;
+       f.compName.value = c.name;
+       f.compCity.value = c.city;
+-      f.compIndustry.value = c.industryId || 'services';
++      setCustomChoice(f.compIndustry, c.industryId || 'services', c.industryLabel);
+       f.compWebsite.value = c.website || '';
+       f.compLogoUrl.value = c.logo || '';
+       f.compDesc.value = c.description || '';
+@@ -806,11 +808,14 @@
+ }
+ 
+ function boot() {
++  initCustomChoice(document.getElementById('companyEditForm')?.elements.compIndustry);
+   initPageTransitions();
+   syncAllCartBadges();
  
    // Apply initial URL filters if navigated from Home Ecosystem Portal (?industry=... or ?audience=B2B|B2C)
    const urlParams = new URLSearchParams(window.location.search);
@@ -3864,7 +3933,7 @@
    const initInd = urlParams.get('industry');
    const initAud = urlParams.get('audience');
    if (initInd) activeCat = initInd;
-@@ -922,7 +925,7 @@
+@@ -922,7 +927,7 @@
      const file = e.target.files?.[0];
      if (!file) return;
      try {
@@ -3873,7 +3942,23 @@
        if (Array.isArray(parsed)) {
          profiles = saveEntrepreneurs(parsed);
        } else if (parsed && Array.isArray(parsed.entrepreneurs)) {
-@@ -1094,40 +1097,6 @@
+@@ -1059,11 +1064,14 @@
+     e.preventDefault();
+     const f = e.currentTarget.elements;
+     const cid = f.compId.value.trim();
++    const industry = readCustomChoice(f.compIndustry);
++    if (!industry) return;
+     const rec = hydrateCompany({
+       id: cid || `comp-${Date.now()}`,
+       name: f.compName.value.trim(),
+       city: f.compCity.value.trim(),
+-      industryId: f.compIndustry.value,
++      industryId: industry.id,
++      industryLabel: industry.label,
+       website: f.compWebsite.value.trim(),
+       logo: f.compLogoUrl.value.trim() || draftCompanyLogo,
+       description: f.compDesc.value.trim(),
+@@ -1094,40 +1102,6 @@
    }
  
    initMobileNavigation();
@@ -3917,7 +4002,7 @@
 --- a/js/eventCountdown.js
 +++ b/js/eventCountdown.js
 @@ -1,3 +1,4 @@
-+import {webLink} from './input.js?v=20261214-cms2';
++import {webLink} from './input.js?v=20261214-cms4';
  // =============================================================================
  // Управляемый обратный отсчёт до мероприятий ТДК Удмуртии
  // - Строго часовой пояс Удмуртской Республики: Asia/Samara (UTC+4)
@@ -3957,9 +4042,9 @@
 -import { shareContent } from './shareUtils.js';
 -import { spawnFeatherBurst } from './featherFx.js';
 -import { isCountdownVisibleInScope, renderCompactCountdownHtml } from './eventCountdown.js';
-+import { shareContent } from './shareUtils.js?v=20261214-cms2';
-+import { spawnFeatherBurst } from './featherFx.js?v=20261214-cms2';
-+import { isCountdownVisibleInScope, renderCompactCountdownHtml } from './eventCountdown.js?v=20261214-cms2';
++import { shareContent } from './shareUtils.js?v=20261214-cms4';
++import { spawnFeatherBurst } from './featherFx.js?v=20261214-cms4';
++import { isCountdownVisibleInScope, renderCompactCountdownHtml } from './eventCountdown.js?v=20261214-cms4';
  
  const MONTHS_RU = [
    'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
@@ -4114,8 +4199,8 @@
 --- a/js/eventsPage.js
 +++ b/js/eventsPage.js
 @@ -1,41 +1,44 @@
-+import {webLink} from './input.js?v=20261214-cms2';
-+import {readImport} from './input.js?v=20261214-cms2';
++import {webLink} from './input.js?v=20261214-cms4';
++import {readImport} from './input.js?v=20261214-cms4';
  // =============================================================================
 -// Страница «События, календарь и новости клуба» (events.html)
 +// Страница «События клуба клуба» (events.html)
@@ -4126,7 +4211,7 @@
  // =============================================================================
  
 -import { CLUB_LINKS, DEFAULT_EVENTS } from '../data/content.js';
-+import { CLUB_LINKS, DEFAULT_EVENTS } from '../data/content.js?v=20261214-cms2';
++import { CLUB_LINKS, DEFAULT_EVENTS } from '../data/content.js?v=20261214-cms4';
  import {
    compressImageFile,
    exportCmsJson,
@@ -4143,16 +4228,16 @@
 -import { createEventsCalendar, downloadEventIcs } from './eventsCalendar.js';
 -import { renderEventLocationMapHtml } from './eventMap.js';
 -import { createCmsMapPicker } from './cmsMapPicker.js';
-+} from './cmsStore.js?v=20261214-cms2';
-+import { openLightbox } from './lightbox.js?v=20261214-cms2';
-+import { initFeatherHoverFX, spawnFeatherBurst } from './featherFx.js?v=20261214-cms2';
-+import { initAmbientBirds } from './ambientBirds.js?v=20261214-cms2';
-+import { initPageTransitions } from './pageTransition.js?v=20261214-cms2';
-+import { initSmartSearch } from './smartSearch.js?v=20261214-cms2';
-+import { syncAllCartBadges } from './cart.js?v=20261214-cms2';
-+import { createEventsCalendar, downloadEventIcs, parseEventDate, dateLabel, upcoming, todayInIzhevsk } from './eventsCalendar.js?v=20261214-cms2';
-+import { renderEventLocationMapHtml } from './eventMap.js?v=20261214-cms2';
-+import { createCmsMapPicker } from './cmsMapPicker.js?v=20261214-cms2';
++} from './cmsStore.js?v=20261214-cms4';
++import { openLightbox } from './lightbox.js?v=20261214-cms4';
++import { initFeatherHoverFX, spawnFeatherBurst } from './featherFx.js?v=20261214-cms4';
++import { initAmbientBirds } from './ambientBirds.js?v=20261214-cms4';
++import { initPageTransitions } from './pageTransition.js?v=20261214-cms4';
++import { initSmartSearch } from './smartSearch.js?v=20261214-cms4';
++import { syncAllCartBadges } from './cart.js?v=20261214-cms4';
++import { createEventsCalendar, downloadEventIcs, parseEventDate, dateLabel, upcoming, todayInIzhevsk } from './eventsCalendar.js?v=20261214-cms4';
++import { renderEventLocationMapHtml } from './eventMap.js?v=20261214-cms4';
++import { createCmsMapPicker } from './cmsMapPicker.js?v=20261214-cms4';
  import {
    isCountdownVisibleInScope,
    normalizeCountdownConfig,
@@ -4163,10 +4248,10 @@
 -import { shareContent } from './shareUtils.js';
 -import { guardPublicCms } from './adminAuth.js';
 -import { initMobileNavigation } from './mobileNavigation.js';
-+} from './eventCountdown.js?v=20261214-cms2';
-+import { shareContent } from './shareUtils.js?v=20261214-cms2';
-+import { guardPublicCms } from './adminAuth.js?v=20261214-cms2';
-+import { initMobileNavigation } from './mobileNavigation.js?v=20261214-cms2';
++} from './eventCountdown.js?v=20261214-cms4';
++import { shareContent } from './shareUtils.js?v=20261214-cms4';
++import { guardPublicCms } from './adminAuth.js?v=20261214-cms4';
++import { initMobileNavigation } from './mobileNavigation.js?v=20261214-cms4';
  
  const EV_I18N = {
    ru: {
@@ -4499,7 +4584,7 @@
  import { GLTFLoader } from '../vendor/three/addons/loaders/GLTFLoader.js';
  import { RoomEnvironment } from '../vendor/three/addons/environments/RoomEnvironment.js';
 -import { getPerfProfile } from './deviceAdapt.js';
-+import { getPerfProfile } from './deviceAdapt.js?v=20261214-cms2';
++import { getPerfProfile } from './deviceAdapt.js?v=20261214-cms4';
  
  function createSoftParticleTexture() {
    const size = 64;
@@ -4523,7 +4608,7 @@
 --- /dev/null
 +++ b/js/input.js
 @@ -0,0 +1,89 @@
-+import { parsePrice } from './prices.js?v=20261214-cms2';
++import { parsePrice } from './prices.js?v=20261214-cms4';
 +// Проверки формата на границе импорта. Не заменяют проверку данных на будущем сервере.
 +export const hostedDemo = typeof location !== 'undefined' &&
 +  location.origin === 'https://nation9111x.github.io' &&
@@ -4615,7 +4700,7 @@
 --- /dev/null
 +++ b/js/joinGoals.js
 @@ -0,0 +1,32 @@
-+import { loadCmsItems } from './cmsStore.js?v=20261214-cms2';
++import { loadCmsItems } from './cmsStore.js?v=20261214-cms4';
 +
 +export const JOIN_GOALS = 'joinGoals';
 +export const JOIN_FIELDS = { ru: 120, tt: 120, messageRu: 1200, messageTt: 1200 };
@@ -4660,7 +4745,7 @@
        .join('');
 --- a/js/merchPage.js
 +++ b/js/merchPage.js
-@@ -3,7 +3,6 @@
+@@ -3,39 +3,40 @@
  // - Постоянные артикулы и уникальные SKU для каждой комбинации (цвет + размер)
  // - Клик «В корзину» в каталоге спрашивает размер, цвет и количество
  // - Клик «Добавить в корзину» внутри карточки возвращает в каталог с полётом в корзину
@@ -4668,13 +4753,16 @@
  // - Полная совместимость с CMS (артикулы, цвета, размеры, цены, наличие)
  // =============================================================================
  
-@@ -12,30 +11,30 @@
++import { initCustomChoice, setCustomChoice, readCustomChoice } from './customChoice.js?v=20261214-cms4';
+ import {
+   DEFAULT_MERCH,
    MERCH_CATEGORIES,
    buildVariantSku,
    hydrateProduct,
 -} from '../data/merchData.js';
-+} from '../data/merchData.js?v=20261214-cms2';
++} from '../data/merchData.js?v=20261214-cms4';
  import {
++  compressImageFile,
    exportCmsJson,
    importCmsJson,
    loadCmsItems,
@@ -4688,15 +4776,15 @@
 -import { guardPublicCms } from './adminAuth.js';
 -import { initSmartSearch } from './smartSearch.js';
 -import { createCartItem, formatRub } from './cartStore.js';
-+} from './cmsStore.js?v=20261214-cms2';
-+import { openLightbox } from './lightbox.js?v=20261214-cms2';
-+import { initFeatherHoverFX } from './featherFx.js?v=20261214-cms2';
-+import { initAmbientBirds } from './ambientBirds.js?v=20261214-cms2';
-+import { initPageTransitions } from './pageTransition.js?v=20261214-cms2';
-+import { guardPublicCms, isAdminAuthenticated } from './adminAuth.js?v=20261214-cms2';
-+import { initSmartSearch } from './smartSearch.js?v=20261214-cms2';
-+import { priceTag, formatRub, validatePriceField } from './prices.js?v=20261214-cms2';
-+import { imageLink } from './input.js?v=20261214-cms2';
++} from './cmsStore.js?v=20261214-cms4';
++import { openLightbox } from './lightbox.js?v=20261214-cms4';
++import { initFeatherHoverFX } from './featherFx.js?v=20261214-cms4';
++import { initAmbientBirds } from './ambientBirds.js?v=20261214-cms4';
++import { initPageTransitions } from './pageTransition.js?v=20261214-cms4';
++import { guardPublicCms, isAdminAuthenticated } from './adminAuth.js?v=20261214-cms4';
++import { initSmartSearch } from './smartSearch.js?v=20261214-cms4';
++import { priceTag, formatRub, validatePriceField } from './prices.js?v=20261214-cms4';
++import { imageLink } from './input.js?v=20261214-cms4';
  import {
    addToCart,
    flyToCartEffect,
@@ -4706,20 +4794,30 @@
    showCartToast,
 -} from './cart.js';
 -import { initMobileNavigation } from './mobileNavigation.js';
-+} from './cart.js?v=20261214-cms2';
-+import { initMobileNavigation } from './mobileNavigation.js?v=20261214-cms2';
++} from './cart.js?v=20261214-cms4';
++import { initMobileNavigation } from './mobileNavigation.js?v=20261214-cms4';
  
  let items = loadCmsItems('merch', DEFAULT_MERCH).map(hydrateProduct);
  let lang = localStorage.getItem('tatklyb18_lang') || 'ru';
-@@ -43,6 +42,7 @@
+@@ -43,6 +44,17 @@
  let searchQuery = '';
  let cmsMode = false;
  let editingId = null;
++let uploadedPhoto = '';
++let photoLoad = null;
++
++function renderMerchPhoto(src, status = '') {
++  const preview = document.getElementById('merchPhotoPreview');
++  preview.hidden = !imageLink(src);
++  if (preview.hidden) preview.removeAttribute('src');
++  else preview.src = src;
++  document.getElementById('merchPhotoStatus').textContent = status;
++}
 +const merchViewMedia = matchMedia('(max-width: 640px), (max-width: 960px) and (pointer: coarse) and (orientation: landscape)');
  
  const MERCH_I18N = {
    ru: {
-@@ -53,15 +53,16 @@
+@@ -53,15 +65,16 @@
      navFaq: 'Спроси у своих',
      eyebrow: 'ФИРМЕННАЯ КОЛЛЕКЦИЯ КЛУБА',
      title: 'Мерч Татарского делового клуба',
@@ -4740,7 +4838,7 @@
      cats: {
        all: 'Вся коллекция',
        classic: 'Классическая линия',
-@@ -80,13 +81,14 @@
+@@ -80,13 +93,14 @@
      title: 'Татар эшлекле клубы мерчы',
      lead: 'Көндәлек классик һәм тренд киемнәре, орнаментлы капсула һәм чигелгән түбәтәйләр. Үлчәм сайлау һәм заказ бирү өчен теләсә кайсы модельне ачыгыз.',
      howTitle: 'Ничек заказ бирергә',
@@ -4758,7 +4856,7 @@
      cats: {
        all: 'Бөтен коллекция',
        classic: 'Классик линия',
-@@ -105,7 +107,14 @@
+@@ -105,7 +119,14 @@
      if (t[k]) el.textContent = t[k];
    });
    const searchEl = document.getElementById('merchSearch');
@@ -4774,7 +4872,25 @@
    document.querySelectorAll('[data-merch-lang]').forEach((btn) => {
      btn.classList.toggle('is-active', btn.dataset.merchLang === lang);
    });
-@@ -181,13 +190,12 @@
+@@ -119,8 +140,15 @@
+   const t = MERCH_I18N[lang] || MERCH_I18N.ru;
+   const host = document.getElementById('merchCatFilters');
+   if (!host) return;
+-  host.innerHTML = MERCH_CATEGORIES.map(
+-    (c) => `<button type="button" class="filter-pill ${c.id === activeCat ? 'is-active' : ''}" data-mcat="${c.id}">${t.cats[c.id] || c.label}</button>`
++  const categories = new Map(MERCH_CATEGORIES.map(c => [c.id, c]));
++  for (const product of items) {
++    if (product.line && !categories.has(product.line)) {
++      categories.set(product.line, { id: product.line, label: product.lineLabel || product.line });
++    }
++  }
++  if (!categories.has(activeCat)) activeCat = 'all';
++  host.innerHTML = [...categories.values()].map(
++    (c) => `<button type="button" class="filter-pill ${c.id === activeCat ? 'is-active' : ''}" data-mcat="${esc(c.id)}">${esc(t.cats[c.id] || c.label)}</button>`
+   ).join('');
+ 
+   host.querySelectorAll('[data-mcat]').forEach((btn) => {
+@@ -181,13 +209,12 @@
            <h3 class="merch-card__title">${esc(it.name)}</h3>
  
            <div class="merch-card__price-row">
@@ -4789,7 +4905,7 @@
            </div>
  
            ${
-@@ -211,6 +219,7 @@
+@@ -211,6 +238,7 @@
      };
      card.addEventListener('click', open);
      card.addEventListener('keydown', (e) => {
@@ -4797,7 +4913,7 @@
        if (e.key === 'Enter' || e.key === ' ') {
          e.preventDefault();
          openProductModal(card.dataset.openWb);
-@@ -241,18 +250,6 @@
+@@ -241,18 +269,6 @@
      });
    });
  
@@ -4816,7 +4932,7 @@
    // CMS edit / delete
    grid.querySelectorAll('[data-edit-merch]').forEach((btn) => {
      btn.addEventListener('click', (e) => {
-@@ -264,9 +261,10 @@
+@@ -264,9 +280,10 @@
      btn.addEventListener('click', (e) => {
        e.stopPropagation();
        if (!confirm('Удалить эту модель из каталога?')) return;
@@ -4830,7 +4946,7 @@
      });
    });
  }
-@@ -313,7 +311,7 @@
+@@ -313,7 +330,7 @@
            </div>
            <h2 class="wb-product__title">${esc(prod.name)}</h2>
            <div class="wb-product__price-line">
@@ -4839,7 +4955,7 @@
              ${prod.availability ? `<span class="wb-product__avail">${esc(prod.availability)}</span>` : ''}
            </div>
  
-@@ -358,7 +356,6 @@
+@@ -358,7 +375,6 @@
  
            <div class="wb-product__cta-row">
              <button type="button" class="btn btn--primary btn--lg" id="wbAddCartBtn">Добавить в корзину</button>
@@ -4847,7 +4963,7 @@
            </div>
  
            <div class="merch-specs">
-@@ -415,16 +412,6 @@
+@@ -415,16 +431,6 @@
        showCartToast(`В корзине: ${prod.name} (${chosenSize} × ${qty} шт.)`);
      });
  
@@ -4864,7 +4980,7 @@
    }
  
    renderDetail();
-@@ -464,9 +451,20 @@
+@@ -464,9 +470,20 @@
    });
  }
  
@@ -4886,18 +5002,27 @@
    const title = document.getElementById('merchCmsModalTitle');
    if (!modal || !form) return;
  
-@@ -476,7 +474,9 @@
+@@ -475,10 +492,16 @@
+   form.article.value = existing?.article || `TDK-${String(items.length + 1).padStart(3, '0')}`;
    form.name.value = existing?.name || '';
    form.type.value = existing?.type || 'Футболка';
-   form.line.value = existing?.line || 'capsule';
+-  form.line.value = existing?.line || 'capsule';
 -  form.price.value = existing?.price ? String(existing.price) : '';
++  setCustomChoice(form.line, existing?.line || 'capsule', existing?.lineLabel);
 +  originalPrice = existing?.price ?? null;
 +  form.price.value = originalPrice == null ? '' : String(originalPrice).replace('.', ',');
 +  previewPrice();
    form.availability.value = existing?.availability || '';
-   form.image.value = existing?.image || 'assets/merch/f01.jpg';
+-  form.image.value = existing?.image || 'assets/merch/f01.jpg';
++  uploadedPhoto = existing?.image?.startsWith('data:') ? existing.image : '';
++  photoLoad = null;
++  form.image.value = uploadedPhoto ? '' : existing?.image || '';
++  form.merchPhotoFile.value = '';
++  renderMerchPhoto(uploadedPhoto || form.image.value, uploadedPhoto ? 'Фото из CMS' : '');
    form.colorsSpec.value = existing ? serializeColorsForCms(existing.colors) : 'Молочный:ML:#EFECE4';
-@@ -496,7 +496,38 @@
+   form.sizes.value = (existing?.sizes || ['S', 'M', 'L', 'XL']).join(', ');
+   form.cut.value = existing?.cut || '';
+@@ -496,7 +519,65 @@
    modal.setAttribute('aria-hidden', 'true');
  }
  
@@ -4927,16 +5052,43 @@
 +  const refreshCatalog = () => {
 +    items = loadCmsItems('merch', DEFAULT_MERCH).map(hydrateProduct);
 +    if (document.getElementById('merchProductModal')?.classList.contains('is-open')) closeProductModal();
++    renderFilters();
 +    renderGrid();
 +  };
 +  window.addEventListener('tdk:catalog-updated', refreshCatalog);
 +  window.addEventListener('pageshow', event => { if (event.persisted) refreshCatalog(); });
++  const merchFields = document.getElementById('merchCmsForm').elements;
++  initCustomChoice(merchFields.line);
++  merchFields.image.addEventListener('input', () => {
++    photoLoad = null;
++    uploadedPhoto = '';
++    merchFields.merchPhotoFile.value = '';
++    renderMerchPhoto(merchFields.image.value.trim());
++  });
++  merchFields.merchPhotoFile.addEventListener('change', async () => {
++    const file = merchFields.merchPhotoFile.files[0];
++    if (!file) return;
++    const pending = compressImageFile(file, 1100, 0.78);
++    photoLoad = pending;
++    renderMerchPhoto(uploadedPhoto || merchFields.image.value, 'Подготавливаем фото…');
++    try {
++      const photo = await pending;
++      if (photoLoad !== pending) return;
++      uploadedPhoto = photo.src;
++      merchFields.image.value = '';
++      renderMerchPhoto(uploadedPhoto, 'Фото готово к сохранению');
++    } catch (error) {
++      if (photoLoad === pending) renderMerchPhoto(uploadedPhoto || merchFields.image.value, error.message);
++    } finally {
++      if (photoLoad === pending) photoLoad = null;
++    }
++  });
 +  initMerchView();
 +  merchViewMedia.addEventListener('change', applyMerchLang);
    initPageTransitions();
    applyMerchLang();
    renderFilters();
-@@ -528,7 +559,7 @@
+@@ -528,7 +609,7 @@
        image: m.image,
        title: m.name,
        sub: `Арт. ${m.article} · ${m.type}`,
@@ -4945,7 +5097,7 @@
      }),
      onQueryChange: (val) => {
        searchQuery = val;
-@@ -564,29 +595,46 @@
+@@ -564,29 +645,50 @@
      onAutoNew: () => openCmsModal(null),
    });
    if (isAdmin) {
@@ -4973,7 +5125,10 @@
 +    const f = e.currentTarget.elements;
 +    const price = validatePriceField(f.price);
 +    if (!f.price.reportValidity()) return;
-+    const image = f.image.value.trim() || 'assets/merch/f01.jpg';
++    if (photoLoad) return;
++    const line = readCustomChoice(f.line);
++    if (!line) return;
++    const image = uploadedPhoto || f.image.value.trim() || 'assets/merch/f01.jpg';
 +    if (!imageLink(image)) return alert('Проверьте путь к фото модели.');
 +    const current = loadCmsItems('merch', DEFAULT_MERCH).map(hydrateProduct);
 +    const existing = editingId ? current.find((x) => x.id === editingId) : null;
@@ -4988,8 +5143,10 @@
        article: f.article.value.trim().toUpperCase() || existing?.article || `TDK-${items.length + 1}`,
        name: f.name.value.trim(),
        type: f.type.value.trim() || 'Коллекция ТДК',
-       line: f.line.value,
+-      line: f.line.value,
 -      price: Number.isFinite(rawPrice) && rawPrice > 0 ? rawPrice : null,
++      line: line.id,
++      lineLabel: line.label,
 +      price: existing && price === originalPrice ? existing.price : price,
        availability: f.availability.value.trim() || null,
 -      photos: [f.image.value.trim() || 'assets/merch/f01.jpg'],
@@ -4997,7 +5154,7 @@
        colors: parseColorsFromCms(f.colorsSpec.value),
        sizes: f.sizes.value.split(',').map((s) => s.trim()).filter(Boolean),
        cut: f.cut.value.trim(),
-@@ -594,14 +642,10 @@
+@@ -594,14 +696,10 @@
        branding: f.branding.value.trim(),
      });
  
@@ -5015,7 +5172,7 @@
    });
  
    document.getElementById('cmsExportMerchBtn')?.addEventListener('click', () => exportCmsJson('tatklyb18-merch.json', items));
-@@ -609,17 +653,18 @@
+@@ -609,17 +707,18 @@
      const file = e.target.files?.[0];
      if (!file) return;
      try {
@@ -5052,21 +5209,22 @@
        setOpen(false, true);
 --- a/js/opportunitiesPage.js
 +++ b/js/opportunitiesPage.js
-@@ -1,3 +1,4 @@
-+import {readImport} from './input.js?v=20261214-cms2';
+@@ -1,3 +1,5 @@
++import { initCustomChoice, setCustomChoice, readCustomChoice } from './customChoice.js?v=20261214-cms4';
++import {readImport} from './input.js?v=20261214-cms4';
  // =============================================================================
  // Страница «Бизнес-возможности» (opportunities.html)
  // - Премиальная деловая витрина с совместными фильтрами, избранным и RU/TAT
-@@ -24,23 +25,23 @@
+@@ -24,23 +26,23 @@
    saveOpportunities,
    toggleOppFavorite,
    upsertOppCategory,
 -} from '../data/opportunitiesModel.js';
 -import { INDUSTRY_OPTIONS, loadCompanies, loadEntrepreneurs } from '../data/entrepreneursModel.js';
 -import { compressImageFile, exportCmsJson } from './cmsStore.js';
-+} from '../data/opportunitiesModel.js?v=20261214-cms2';
-+import { INDUSTRY_OPTIONS, loadCompanies, loadEntrepreneurs } from '../data/entrepreneursModel.js?v=20261214-cms2';
-+import { compressImageFile, exportCmsJson } from './cmsStore.js?v=20261214-cms2';
++} from '../data/opportunitiesModel.js?v=20261214-cms4';
++import { INDUSTRY_OPTIONS, loadCompanies, loadEntrepreneurs } from '../data/entrepreneursModel.js?v=20261214-cms4';
++import { compressImageFile, exportCmsJson } from './cmsStore.js?v=20261214-cms4';
  import {
    buildNewProposalRequestText,
    buildOpportunityResponseText,
@@ -5081,19 +5239,19 @@
 -import { shareContent } from './shareUtils.js';
 -import { guardPublicCms } from './adminAuth.js';
 -import { initMobileNavigation } from './mobileNavigation.js';
-+} from './opportunitiesVk.js?v=20261214-cms2';
-+import { openLightbox } from './lightbox.js?v=20261214-cms2';
-+import { initFeatherHoverFX, spawnFeatherBurst } from './featherFx.js?v=20261214-cms2';
-+import { initAmbientBirds } from './ambientBirds.js?v=20261214-cms2';
-+import { initPageTransitions } from './pageTransition.js?v=20261214-cms2';
-+import { syncAllCartBadges } from './cart.js?v=20261214-cms2';
-+import { shareContent } from './shareUtils.js?v=20261214-cms2';
-+import { guardPublicCms } from './adminAuth.js?v=20261214-cms2';
-+import { initMobileNavigation } from './mobileNavigation.js?v=20261214-cms2';
++} from './opportunitiesVk.js?v=20261214-cms4';
++import { openLightbox } from './lightbox.js?v=20261214-cms4';
++import { initFeatherHoverFX, spawnFeatherBurst } from './featherFx.js?v=20261214-cms4';
++import { initAmbientBirds } from './ambientBirds.js?v=20261214-cms4';
++import { initPageTransitions } from './pageTransition.js?v=20261214-cms4';
++import { syncAllCartBadges } from './cart.js?v=20261214-cms4';
++import { shareContent } from './shareUtils.js?v=20261214-cms4';
++import { guardPublicCms } from './adminAuth.js?v=20261214-cms4';
++import { initMobileNavigation } from './mobileNavigation.js?v=20261214-cms4';
  
  const OPP_I18N = {
    ru: {
-@@ -54,7 +55,7 @@
+@@ -54,7 +56,7 @@
      navJoin: 'Вступить в ВК ↗',
      eyebrow: 'ДЕЛОВАЯ ВИТРИНА СООБЩЕСТВА · ТДК УДМУРТИИ',
      title: 'Бизнес-возможности',
@@ -5102,7 +5260,24 @@
      heroCardBadge: 'Живая кооперация внутри клуба',
      heroCardText: 'Ищете партнёра, поставщика, подрядчика или хотите предложить свои товары и помещение участникам клуба?',
      submitProposalBtn: '+ Разместить предложение',
-@@ -405,7 +406,7 @@
+@@ -230,9 +232,15 @@
+   }
+ 
+   if (indSel) {
++    const industries = new Map(INDUSTRY_OPTIONS.map(industry => [industry.id, industry]));
++    for (const item of items) {
++      if (item.industryId && item.industryLabel && !industries.has(item.industryId)) {
++        industries.set(item.industryId, { id: item.industryId, label: item.industryLabel, tt: item.industryLabel });
++      }
++    }
+     indSel.innerHTML =
+       `<option value="all">${esc(dict.allIndustries)}</option>` +
+-      INDUSTRY_OPTIONS.map(
++      [...industries.values()].map(
+         (i) =>
+           `<option value="${esc(i.id)}" ${filters.industryId === i.id ? 'selected' : ''}>${esc(
+             lang === 'tt' ? i.tt : i.label
+@@ -405,7 +413,7 @@
  
            <div class="opp-card__actions">
              <button type="button" class="btn btn--ghost btn--sm" data-opp-open="${esc(item.id)}">${esc(dict.detailsBtn)} →</button>
@@ -5111,7 +5286,7 @@
            </div>
  
            ${
-@@ -604,7 +605,7 @@
+@@ -604,7 +612,7 @@
            isPreview
              ? `<button type="button" class="btn btn--ghost" data-preview-back>← Вернуться в редактор и внести правки</button>
                 <button type="button" class="btn btn--primary" data-preview-publish>Сохранить и опубликовать ✓</button>`
@@ -5120,7 +5295,53 @@
                 <a href="opportunity.html?id=${encodeURIComponent(item.code || item.id)}" class="btn btn--primary">${esc(dict.fullPageBtn)}</a>
                 <button type="button" class="btn btn--ghost" id="qvShareBtn">↗ ${isTt ? 'Уртаклашу' : 'Поделиться'}</button>`
          }
-@@ -1051,7 +1052,7 @@
+@@ -761,7 +769,8 @@
+   if (iSel) {
+     iSel.innerHTML =
+       `<option value="">— Не указана —</option>` +
+-      INDUSTRY_OPTIONS.map((i) => `<option value="${esc(i.id)}">${esc(i.label)}</option>`).join('');
++      INDUSTRY_OPTIONS.map((i) => `<option value="${esc(i.id)}">${esc(i.label)}</option>`).join('') +
++      '<option value="__custom__">Свой вариант…</option>';
+   }
+ }
+ 
+@@ -800,7 +809,7 @@
+   f.personName.value = ex?.personName || '';
+   f.companyName.value = ex?.companyName || '';
+   f.city.value = ex?.city || 'Ижевск';
+-  f.industryId.value = ex?.industryId || '';
++  setCustomChoice(f.industryId, ex?.industryId || '', ex?.industryLabel);
+ 
+   f.titleTt.value = ex?.titleTt || '';
+   f.summaryTt.value = ex?.summaryTt || '';
+@@ -830,6 +839,8 @@
+   const f = document.getElementById('oppCmsForm')?.elements;
+   if (!f) return null;
+   const ex = editingId ? items.find((x) => x.id === editingId) : null;
++  const industry = readCustomChoice(f.industryId);
++  if (!industry) return null;
+   return {
+     id: editingId || `opp-${Date.now()}`,
+     code: f.code.value.trim() || generateNextOppCode(items),
+@@ -856,7 +867,8 @@
+     companyId: f.companyId.value,
+     companyName: f.companyName.value.trim(),
+     city: f.city.value.trim() || 'Ижевск',
+-    industryId: f.industryId.value,
++    industryId: industry.id,
++    industryLabel: industry.label,
+     photos: draftPhotos,
+     publishedAt: f.publishedAt.value || getSamaraTodayYmd(),
+     expiresAt: f.expiresAt.value || '',
+@@ -932,6 +944,7 @@
+ }
+ 
+ function boot() {
++  initCustomChoice(document.getElementById('oppCmsIndustrySelect'));
+   initPageTransitions();
+   syncAllCartBadges();
+   renderAll();
+@@ -1051,7 +1064,7 @@
      const file = e.target.files?.[0];
      if (!file) return;
      try {
@@ -5129,6 +5350,24 @@
        if (Array.isArray(parsed)) {
          items = parsed;
          saveOpportunities(items);
+@@ -1079,7 +1092,7 @@
+     if (!p || !f) return;
+     f.personName.value = p.name || '';
+     if (p.city) f.city.value = p.city;
+-    if (p.industryId) f.industryId.value = p.industryId;
++    if (p.industryId) setCustomChoice(f.industryId, p.industryId, p.industryLabel);
+     if (p.companyIds?.[0] && !f.companyId.value) {
+       f.companyId.value = p.companyIds[0];
+       const co = companies.find((c) => c.id === p.companyIds[0]);
+@@ -1093,7 +1106,7 @@
+     if (!co || !f) return;
+     f.companyName.value = co.name || '';
+     if (co.city) f.city.value = co.city;
+-    if (co.industryId) f.industryId.value = co.industryId;
++    if (co.industryId) setCustomChoice(f.industryId, co.industryId, co.industryLabel);
+   });
+ 
+   // Photos upload + URL add
 --- a/js/opportunitiesVk.js
 +++ b/js/opportunitiesVk.js
 @@ -5,8 +5,8 @@
@@ -5137,8 +5376,8 @@
  
 -import { VK_COMMUNITY_CHAT_URL } from './cartStore.js';
 -import { showCartToast } from './cart.js';
-+import { VK_COMMUNITY_CHAT_URL } from './cartStore.js?v=20261214-cms2';
-+import { showCartToast } from './cart.js?v=20261214-cms2';
++import { VK_COMMUNITY_CHAT_URL } from './cartStore.js?v=20261214-cms4';
++import { showCartToast } from './cart.js?v=20261214-cms4';
  
  function esc(s = '') {
    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -5158,8 +5397,8 @@
    toggleOppFavorite,
 -} from '../data/opportunitiesModel.js';
 -import { loadCompanies, loadEntrepreneurs } from '../data/entrepreneursModel.js';
-+} from '../data/opportunitiesModel.js?v=20261214-cms2';
-+import { loadCompanies, loadEntrepreneurs } from '../data/entrepreneursModel.js?v=20261214-cms2';
++} from '../data/opportunitiesModel.js?v=20261214-cms4';
++import { loadCompanies, loadEntrepreneurs } from '../data/entrepreneursModel.js?v=20261214-cms4';
  import {
    buildOpportunityResponseText,
    buildOpportunityUrl,
@@ -5172,14 +5411,14 @@
 -import { shareContent } from './shareUtils.js';
 -import { mountAdminFloatingRibbon } from './adminAuth.js';
 -import { initMobileNavigation } from './mobileNavigation.js';
-+} from './opportunitiesVk.js?v=20261214-cms2';
-+import { openLightbox } from './lightbox.js?v=20261214-cms2';
-+import { initPageTransitions } from './pageTransition.js?v=20261214-cms2';
-+import { initFeatherHoverFX, spawnFeatherBurst } from './featherFx.js?v=20261214-cms2';
-+import { syncAllCartBadges } from './cart.js?v=20261214-cms2';
-+import { shareContent } from './shareUtils.js?v=20261214-cms2';
-+import { mountAdminFloatingRibbon } from './adminAuth.js?v=20261214-cms2';
-+import { initMobileNavigation } from './mobileNavigation.js?v=20261214-cms2';
++} from './opportunitiesVk.js?v=20261214-cms4';
++import { openLightbox } from './lightbox.js?v=20261214-cms4';
++import { initPageTransitions } from './pageTransition.js?v=20261214-cms4';
++import { initFeatherHoverFX, spawnFeatherBurst } from './featherFx.js?v=20261214-cms4';
++import { syncAllCartBadges } from './cart.js?v=20261214-cms4';
++import { shareContent } from './shareUtils.js?v=20261214-cms4';
++import { mountAdminFloatingRibbon } from './adminAuth.js?v=20261214-cms4';
++import { initMobileNavigation } from './mobileNavigation.js?v=20261214-cms4';
  
  const OD_I18N = {
    ru: {
@@ -5473,7 +5712,7 @@
  // =============================================================================
  
 -import { showCartToast } from './cart.js';
-+import { showCartToast } from './cart.js?v=20261214-cms2';
++import { showCartToast } from './cart.js?v=20261214-cms4';
  
  export async function shareContent({ title = '', text = '', url = window.location.href, lang = 'ru' } = {}) {
    const shareUrl = url || window.location.href;
@@ -5684,8 +5923,8 @@
  import { RoomEnvironment } from '../vendor/three/addons/environments/RoomEnvironment.js';
 -import { preparePinState } from './pinStates.js';
 -import { getPerfProfile } from './deviceAdapt.js';
-+import { preparePinState } from './pinStates.js?v=20261214-cms2';
-+import { getPerfProfile } from './deviceAdapt.js?v=20261214-cms2';
++import { preparePinState } from './pinStates.js?v=20261214-cms4';
++import { getPerfProfile } from './deviceAdapt.js?v=20261214-cms4';
  
  function createUniversalTerrainTexture(isTatarstan = false) {
    const size = 512;
@@ -5721,7 +5960,7 @@
    <meta charset="UTF-8" />
 +  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' data: blob: https://nominatim.openstreetmap.org https://pp.userapi.com; media-src 'self' https:; frame-src https://yandex.ru https://www.youtube.com; object-src 'none'; form-action 'none'" />
 +  <meta name="referrer" content="no-referrer" />
-+  <script src="js/guard.js?v=20261214-cms2"></script>
++  <script src="js/guard.js?v=20261214-cms4"></script>
    <meta name="robots" content="noindex, nofollow" />
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
    <title>Мерч клуба — Фирменная коллекция ТДК Удмуртии</title>
@@ -5735,8 +5974,8 @@
    <link rel="stylesheet" href="css/club-features.css" />
    <link rel="stylesheet" href="css/phone.css" />
 -  <script src="js/transitionBoot.js"></script>
-+  <script src="js/transitionBoot.js?v=20261214-cms2"></script>
-+  <link rel="stylesheet" href="css/club.css" />
++  <script src="js/transitionBoot.js?v=20261214-cms4"></script>
++  <link rel="stylesheet" href="css/club.css?v=20261214-cms4" />
  </head>
  <body class="subpage">
  
@@ -5811,9 +6050,13 @@
            <label class="cms-field"><span>Тип</span><input name="type" class="cms-input" placeholder="Футболка" /></label>
            <label class="cms-field">
              <span>Линия</span>
-@@ -235,7 +249,17 @@
+@@ -233,16 +247,35 @@
+               <option value="trend">Трендовая</option>
+               <option value="capsule">Орнаментальная капсула</option>
                <option value="headwear">Тюбетейки и кепки</option>
++              <option value="__custom__">Свой вариант…</option>
              </select>
++              <input name="lineCustom" class="cms-input" maxlength="80" placeholder="Название своей линии" aria-label="Название своей линии" hidden disabled />
            </label>
 -          <label class="cms-field"><span>Цена (₽, пусто — уточнить)</span><input name="price" type="number" min="0" step="10" class="cms-input" placeholder="Например, 3900" /></label>
 +        </div>
@@ -5830,13 +6073,28 @@
          </div>
          <div class="cms-two-col">
            <label class="cms-field"><span>Цвета (Название:КОД:#HEX через запятую)</span><input name="colorsSpec" class="cms-input" placeholder="Молочный:ML:#EAE4D7, Тёмно-синий:NS:#1E2A44" /></label>
-@@ -255,6 +279,7 @@
+           <label class="cms-field"><span>Размеры (через запятую)</span><input name="sizes" class="cms-input" placeholder="S, M, L, XL, XXL" /></label>
+         </div>
+         <div class="cms-two-col">
+-          <label class="cms-field"><span>Путь к фото / URL</span><input name="image" class="cms-input" /></label>
++          <div class="cms-photo-inputs">
++            <label class="cms-field"><span>Загрузить фото с устройства</span>
++              <input type="file" id="merchPhotoFile" class="cms-input" accept="image/jpeg,image/png,image/webp" />
++            </label>
++            <label class="cms-field"><span>Путь к фото или ссылка</span><input name="image" class="cms-input" /></label>
++            <img id="merchPhotoPreview" alt="Предпросмотр фото модели" width="104" hidden />
++            <span id="merchPhotoStatus" role="status"></span>
++          </div>
+           <label class="cms-field"><span>Статус наличия (если есть данные)</span><input name="availability" class="cms-input" placeholder="Оставьте пустым, если под заказ" /></label>
+         </div>
+         <label class="cms-field"><span>Крой</span><input name="cut" class="cms-input" /></label>
+@@ -255,6 +288,7 @@
      </div>
    </div>
  
 -  <script type="module" src="js/merchPage.js"></script>
-+  <script type="module" src="js/merchPage.js?v=20261214-cms2"></script>
-+  <script type="module" src="js/club.js?v=20261214-cms2"></script>
++  <script type="module" src="js/merchPage.js?v=20261214-cms4"></script>
++  <script type="module" src="js/club.js?v=20261214-cms4"></script>
  </body>
  </html>
 --- a/opportunities.html
@@ -5847,7 +6105,7 @@
    <meta charset="UTF-8" />
 +  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' data: blob: https://nominatim.openstreetmap.org https://pp.userapi.com; media-src 'self' https:; frame-src https://yandex.ru https://www.youtube.com; object-src 'none'; form-action 'none'" />
 +  <meta name="referrer" content="no-referrer" />
-+  <script src="js/guard.js?v=20261214-cms2"></script>
++  <script src="js/guard.js?v=20261214-cms4"></script>
    <meta name="robots" content="noindex, nofollow" />
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
    <title>Бизнес-возможности — Татарский деловой клуб Удмуртии</title>
@@ -5861,7 +6119,7 @@
    <link rel="stylesheet" href="css/club-features.css" />
    <link rel="stylesheet" href="css/phone.css" />
 -  <script src="js/transitionBoot.js"></script>
-+  <script src="js/transitionBoot.js?v=20261214-cms2"></script>
++  <script src="js/transitionBoot.js?v=20261214-cms4"></script>
 +  <link rel="stylesheet" href="css/club.css" />
  </head>
  <body class="subpage opp-page">
@@ -5884,13 +6142,21 @@
            </div>
          </div>
  
-@@ -415,6 +419,7 @@
+@@ -354,6 +358,7 @@
+             <label class="cms-field">
+               <span>Отрасль бизнеса</span>
+               <select name="industryId" id="oppCmsIndustrySelect" class="cms-input"></select>
++              <input name="industryIdCustom" class="cms-input" maxlength="80" placeholder="Название отрасли" aria-label="Название отрасли" hidden disabled />
+             </label>
+           </div>
+         </div>
+@@ -415,6 +420,7 @@
      </div>
    </div>
  
 -  <script type="module" src="js/opportunitiesPage.js"></script>
-+  <script type="module" src="js/opportunitiesPage.js?v=20261214-cms2"></script>
-+  <script type="module" src="js/club.js?v=20261214-cms2"></script>
++  <script type="module" src="js/opportunitiesPage.js?v=20261214-cms4"></script>
++  <script type="module" src="js/club.js?v=20261214-cms4"></script>
  </body>
  </html>
 --- a/opportunity.html
@@ -5901,7 +6167,7 @@
    <meta charset="UTF-8" />
 +  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' data: blob: https://nominatim.openstreetmap.org https://pp.userapi.com; media-src 'self' https:; frame-src https://yandex.ru https://www.youtube.com; object-src 'none'; form-action 'none'" />
 +  <meta name="referrer" content="no-referrer" />
-+  <script src="js/guard.js?v=20261214-cms2"></script>
++  <script src="js/guard.js?v=20261214-cms4"></script>
    <meta name="robots" content="noindex, nofollow" />
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
    <title>Деловое предложение — Татарский деловой клуб Удмуртии</title>
@@ -5915,7 +6181,7 @@
    <link rel="stylesheet" href="css/club-features.css" />
    <link rel="stylesheet" href="css/phone.css" />
 -  <script src="js/transitionBoot.js"></script>
-+  <script src="js/transitionBoot.js?v=20261214-cms2"></script>
++  <script src="js/transitionBoot.js?v=20261214-cms4"></script>
 +  <link rel="stylesheet" href="css/club.css" />
  </head>
  <body class="subpage opp-page">
@@ -5942,8 +6208,8 @@
    </footer>
  
 -  <script type="module" src="js/opportunityDetailPage.js"></script>
-+  <script type="module" src="js/opportunityDetailPage.js?v=20261214-cms2"></script>
-+  <script type="module" src="js/club.js?v=20261214-cms2"></script>
++  <script type="module" src="js/opportunityDetailPage.js?v=20261214-cms4"></script>
++  <script type="module" src="js/club.js?v=20261214-cms4"></script>
  </body>
  </html>
 --- a/privacy.html
@@ -5954,7 +6220,7 @@
    <meta charset="UTF-8" />
 +  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' data: blob: https://nominatim.openstreetmap.org https://pp.userapi.com; media-src 'self' https:; frame-src https://yandex.ru https://www.youtube.com; object-src 'none'; form-action 'none'" />
 +  <meta name="referrer" content="no-referrer" />
-+  <script src="js/guard.js?v=20261214-cms2"></script>
++  <script src="js/guard.js?v=20261214-cms4"></script>
    <meta name="robots" content="noindex, nofollow" />
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
    <title>Политика конфиденциальности — Татарский деловой клуб Удмуртии</title>
@@ -5996,7 +6262,7 @@
        </div>
      </div>
    </footer>
-+  <script type="module" src="js/club.js?v=20261214-cms2"></script>
++  <script type="module" src="js/club.js?v=20261214-cms4"></script>
  </body>
  </html>
 --- a/sitemap.xml

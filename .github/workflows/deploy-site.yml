@@ -6,6 +6,7 @@ on:
       - '.github/workflows/deploy-site.yml'
       - '.github/workflows/tatklyb18-github-update/**'
       - 'mobile-layout-and-maps.patch'
+      - 'join-goals.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -78,6 +79,11 @@ jobs:
           patch --batch --fuzz=0 -p1 < "$GITHUB_WORKSPACE/mobile-layout-and-maps.patch"
           if grep -Eiq 'leaflet|core-renderer-tiles' js/cmsMapPicker.js css/club-features.css; then
             exit 1
+          fi
+      - name: Apply published CMS topic configuration
+        run: |
+          if [ -f join-goals.json ]; then
+            python3 -m json.tool join-goals.json public/data/join-goals.json
           fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
